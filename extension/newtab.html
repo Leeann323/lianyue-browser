@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <!--
+    内联兜底层：万一外部 newtab.css 没加载成功（被拦、文件缺失、路径变了），
+    控件也必须保持「白底 + 可见描边」，绝不允许再退回「和背景同一个颜色」。
+  -->
+  <style>
+    html, body { background: #eef3f5; color: #1f2937; }
+    #q, a.tile, button {
+      background: #fff;
+      border: 1px solid #b6c2cc;
+      border-radius: 10px;
+      color: #334155;
+    }
+  </style>
+  <link rel="stylesheet" href="newtab.css">
+  <title>新标签页</title>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="62" height="62">
+        <defs>
+          <linearGradient id="lyTile" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#e9f5f3"/>
+          </linearGradient>
+          <linearGradient id="lyPetal" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#2c6a93"/>
+            <stop offset="1" stop-color="#3fb3a6"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lyTile)" stroke="#dbece9" stroke-width="1"/>
+        <g transform="translate(32 55) scale(0.16)" fill="url(#lyPetal)">
+          <path transform="rotate(-64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".8"/>
+          <path transform="rotate(64) scale(0.58)"  d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".8"/>
+          <path transform="rotate(-32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".9"/>
+          <path transform="rotate(32) scale(0.82)"  d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".9"/>
+          <path d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <form id="searchForm" action="https://www.bing.com/search" method="get" autocomplete="off">
+      <input id="q" name="q" type="search" placeholder="莲阅搜索" spellcheck="false" autofocus>
+    </form>
+
+    <nav class="grid" id="grid"></nav>
+
+    <div class="editbar">
+      <button id="editBtn" type="button">编辑</button>
+    </div>
+  </main>
+
+  <footer>莲阅浏览器 · 净心阅览，精准检索，无杂无扰</footer>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

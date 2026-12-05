@@ -1,0 +1,166 @@
+/* ===========================================================
+   莲阅浏览器 —— 白色主题
+   结构走 Waterfox 默认（标签栏在顶部、无自定义侧栏），
+   只把配色压成浅色。
+   =========================================================== */
+
+:root {
+  --ly-bg:     #f7f8fa;
+  --ly-panel:  #ffffff;
+  --ly-border: #e3e6ea;
+  --ly-text:   #1f2328;
+  --ly-dim:    #6b7280;
+  --ly-accent: #2f8f86;
+
+  --toolbar-bgcolor:  #f7f8fa !important;
+  --toolbar-color:    #1f2328 !important;
+  --toolbox-bgcolor:  #f7f8fa !important;
+  --lwt-accent-color: #f7f8fa !important;
+  --lwt-text-color:   #1f2328 !important;
+  --tab-selected-bgcolor:   #ffffff !important;
+  --tab-selected-textcolor: #1f2328 !important;
+  --tabpanel-background-color: #ffffff !important;
+  --arrowpanel-background:   #ffffff !important;
+  --arrowpanel-color:        #1f2328 !important;
+  --arrowpanel-border-color: var(--ly-border) !important;
+
+  --toolbar-field-background-color:       #ffffff !important;
+  --toolbar-field-color:                  #1f2328 !important;
+  --toolbar-field-border-color:           var(--ly-border) !important;
+  --toolbar-field-focus-background-color: #ffffff !important;
+  --toolbar-field-focus-color:            #1f2328 !important;
+  --toolbar-field-focus-border-color:     var(--ly-accent) !important;
+  --lwt-toolbar-field-background-color:   #ffffff !important;
+  --lwt-toolbar-field-color:              #1f2328 !important;
+  --lwt-toolbar-field-border-color:       var(--ly-border) !important;
+  --lwt-toolbar-field-focus:              #ffffff !important;
+  --lwt-toolbar-field-focus-color:        #1f2328 !important;
+  --lwt-toolbar-field-highlight:          #cfe9e4 !important;
+  --lwt-toolbar-field-highlight-text:     #1f2328 !important;
+}
+
+/* ---------- 顶部工具区：浅灰底 + 细边框 ---------- */
+#navigator-toolbox {
+  background: var(--ly-bg) !important;
+  border-bottom: 1px solid var(--ly-border) !important;
+}
+
+/* 原厂在「非最大化窗口」给工具箱加了一条 0.5px 的 ActiveBorder 顶线
+   （browser.css 里 Win10 那条 bug 1961257 的补丁），它的颜色跟系统主题走，
+   深色系统下就是一条近黑的细线。这里只把颜色改成外圈同色，宽度不动。 */
+:root[customtitlebar][sizemode="normal"] #navigator-toolbox {
+  border-top-color: var(--ly-bg) !important;
+}
+
+/* ---------- 标签栏：浅色，选中标签用白底 ---------- */
+#TabsToolbar {
+  background: var(--ly-bg) !important;
+  color: var(--ly-text) !important;
+}
+.tabbrowser-tab {
+  color: var(--ly-dim) !important;
+}
+.tabbrowser-tab[selected] {
+  color: var(--ly-text) !important;
+}
+.tab-background:is([selected], [multiselected]) {
+  background-color: #ffffff !important;
+  border: 1px solid var(--ly-border) !important;
+}
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  background-color: rgba(16, 24, 40, 0.05) !important;
+}
+
+/* ---------- 地址栏 ---------- */
+#nav-bar {
+  background: var(--ly-bg) !important;
+  box-shadow: none !important;
+  color: var(--ly-text) !important;
+}
+#urlbar,
+#urlbar-container,
+#urlbar-input-container,
+.urlbar-input-container,
+moz-input-box {
+  background: transparent !important;
+  color: var(--ly-text) !important;
+}
+#urlbar-background,
+.urlbar-background {
+  background-color: var(--ly-panel) !important;
+  background-image: none !important;
+  border: 1px solid var(--ly-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+#urlbar:is([focused], [open], [breakout]) > #urlbar-background,
+#urlbar:is([focused], [open], [breakout]) > .urlbar-background {
+  background-color: var(--ly-panel) !important;
+  border-color: var(--ly-accent) !important;
+  outline: none !important;
+}
+#urlbar-input::placeholder {
+  color: var(--ly-dim) !important;
+}
+#nav-bar toolbarbutton {
+  color: var(--ly-dim) !important;
+}
+#nav-bar toolbarbutton:hover {
+  background: rgba(16, 24, 40, 0.06) !important;
+  color: var(--ly-text) !important;
+}
+
+/* ---------- 内容区：外圈与工具栏同色，内容块只留浅色细边 ----------
+   Nova 布局（browser.nova.enabled）下原厂结构是：
+     #browser      → padding: var(--chrome-window-gap) 的一圈「外框」
+     .browserContainer → 1px solid var(--chrome-content-separator-color) 的圆角卡片
+   之前把 #browser 强制成 #ffffff，于是窗口四周出现 4px 纯白外圈；
+   而分隔色继承的是系统深色主题的 #08121f，卡片边就成了一条黑线。
+   这里只改颜色，不动外框宽度/圆角，所以布局仍是原厂的。
+   --------------------------------------------------------------- */
+:root,
+body {
+  /* 干掉窗口最顶部那条 3px 深色（body 底色来自深色主题） */
+  background-color: var(--ly-bg) !important;
+  /* 内容卡片的 1px 边 + 各处分隔线统一成浅灰 */
+  --chrome-content-separator-color: var(--ly-border) !important;
+}
+
+#browser {
+  /* 外圈与工具栏同色，白圈消失 */
+  background: var(--ly-bg) !important;
+}
+
+/* 卡片以外的地方不要用自己的底色，否则圆角处会露出白角 */
+#appcontent,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels {
+  background: transparent !important;
+}
+
+/* 网页默认底色 */
+browser[type="content"] {
+  background: #ffffff !important;
+}
+
+/* ---------- 菜单/面板统一白 ---------- */
+panel,
+menupopup,
+#urlbar-results {
+  --panel-background: #ffffff !important;
+  --panel-color: #1f2328 !important;
+}
+
+/* ===========================================================
+   工具栏图标颜色（2026-12 收敛版）
+   -----------------------------------------------------------
+   只保留「原厂机制」这一条：上游浅色主题本来就用变量
+   --toolbarbutton-icon-fill 给图标上色，这里只把它调深一点，
+   不碰 fill-opacity / 不碰失焦状态 / 不碰禁用态 / 不碰 hover，
+   所以不会再和 Firefox 自己的状态样式打架。
+   翻页/刷新/「+」/窗口三键的可见度由浏览器自己决定，
+   哪颗真看不见就单独改，不再整车重写。
+   =========================================================== */
+:root {
+  --toolbarbutton-icon-fill: #3a4550 !important;
+}

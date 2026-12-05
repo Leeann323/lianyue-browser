@@ -1,0 +1,22 @@
+<svg width="1800" height="1361" viewBox="0 0 1800 1361" xmlns="http://www.w3.org/2000/svg">
+  <!-- 莲阅浏览器 about 对话框背景：浅色（白主题），清莲青 + 静谧深蓝柔光 -->
+  <defs>
+    <linearGradient id="lyBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FDFC"/>
+      <stop offset="0.55" stop-color="#EFF7F8"/>
+      <stop offset="1" stop-color="#E3F0F4"/>
+    </linearGradient>
+    <radialGradient id="lyGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8CEBD9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8CEBD9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lyDeep" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2C6A93" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2C6A93" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1800" height="1361" fill="url(#lyBase)"/>
+  <ellipse cx="1430" cy="180" rx="880" ry="760" fill="url(#lyGlow)"/>
+  <ellipse cx="240" cy="1250" rx="820" ry="700" fill="url(#lyDeep)"/>
+  <ellipse cx="900" cy="680" rx="900" ry="620" fill="url(#lyGlow)" opacity="0.45"/>
+</svg>

@@ -1,0 +1,97 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFeedbackCommands": true,
+    "DisableSetDesktopBackground": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "SearchBar": "unified",
+    "SearchEngines": {
+      "Default": "Bing"
+    },
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Locked": true,
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "EmailTracking": true
+    },
+    "Cookies": {
+      "Behavior": "reject-tracker-and-partition-foreign",
+      "Locked": true
+    },
+    "OfferToSaveLogins": false,
+    "PasswordManagerEnabled": false,
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "Locked": true
+    },
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "Snippets": false,
+      "Locked": true
+    },
+    "Preferences": {
+      "toolkit.legacyUserProfileCustomizations.stylesheets": { "Value": true, "Status": "locked" },
+      "xpinstall.signatures.required": { "Value": false, "Status": "locked" },
+      "extensions.autoDisableScopes": { "Value": 0, "Status": "locked" },
+      "extensions.pocket.enabled": { "Value": false, "Status": "locked" },
+      "browser.newtabpage.activity-stream.showSponsored": { "Value": false, "Status": "locked" },
+      "browser.newtabpage.activity-stream.showSponsoredTopSites": { "Value": false, "Status": "locked" },
+      "browser.newtabpage.activity-stream.feeds.section.topstories": { "Value": false, "Status": "locked" },
+      "browser.startup.homepage": { "Value": "about:newtab", "Status": "locked" },
+
+      "ui.systemUsesDarkTheme": { "Value": 0, "Status": "locked" },
+      "browser.theme.toolbar-theme": { "Value": 1, "Status": "locked" },
+      "browser.theme.content-theme": { "Value": 1, "Status": "locked" },
+      "browser.theme.native-theme": { "Value": false, "Status": "locked" },
+      "layout.css.prefers-color-scheme.content-override": { "Value": 1, "Status": "locked" },
+      "widget.windows.mica": { "Value": false, "Status": "locked" },
+
+      "startup.homepage_welcome_url": { "Value": "", "Status": "locked" },
+      "startup.homepage_welcome_url.additional": { "Value": "", "Status": "locked" },
+      "browser.startup.homepage_override.mstone": { "Value": "ignore", "Status": "locked" },
+      "browser.aboutwelcome.enabled": { "Value": false, "Status": "locked" },
+      "browser.messaging-system.whatsNewPanel.enabled": { "Value": false, "Status": "locked" },
+      "browser.startup.firstrunSkipsHomepage": { "Value": true, "Status": "locked" },
+      "trailhead.firstrun.didSeeAboutWelcome": { "Value": true, "Status": "locked" },
+      "browser.discovery.enabled": { "Value": false, "Status": "locked" },
+
+      "app.update.auto": { "Value": false, "Status": "locked" },
+      "app.update.enabled": { "Value": false, "Status": "locked" },
+      "app.update.service.enabled": { "Value": false, "Status": "locked" },
+      "app.update.background.enabled": { "Value": false, "Status": "locked" },
+
+      "browser.tabs.insertAfterCurrent": { "Value": true, "Status": "default" },
+      "browser.tabs.insertRelatedAfterCurrent": { "Value": true, "Status": "default" },
+      "browser.tabs.closeWindowWithLastTab": { "Value": false, "Status": "default" },
+      "browser.search.suggest.enabled": { "Value": false, "Status": "default" },
+      "browser.urlbar.suggest.searches": { "Value": false, "Status": "default" },
+      "browser.urlbar.trimURLs": { "Value": false, "Status": "default" },
+      "browser.compactmode.show": { "Value": true, "Status": "default" },
+      "browser.toolbars.bookmarks.visibility": { "Value": "never", "Status": "default" },
+      "browser.tabs.drawInTitlebar": { "Value": true, "Status": "default" },
+      "privacy.donottrackheader.enabled": { "Value": true, "Status": "default" },
+      "privacy.globalprivacycontrol.enabled": { "Value": true, "Status": "default" },
+      "privacy.trackingprotection.emailtracking.enabled": { "Value": true, "Status": "default" },
+      "intl.locale.requested": { "Value": "zh-CN", "Status": "default" },
+      "intl.accept_languages": { "Value": "zh-CN, zh, en-US, en", "Status": "default" },
+      "sidebar.revamp": { "Value": false, "Status": "default" },
+      "sidebar.visibility": { "Value": "hide-sidebar", "Status": "default" }
+    }
+  }
+}

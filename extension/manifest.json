@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "莲阅",
+  "version": "0.3.0",
+  "description": "莲阅浏览器内置：纯净新标签页",
+  "icons": {
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": ["tabs", "search", "menus"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lianyue@lianyue.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

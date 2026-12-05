@@ -1,0 +1,6 @@
+# 莲阅浏览器 —— branding/lianyue/moz.build
+
+DIRS += ["content"]
+
+# 品牌资源随构建进 dist/bin
+FINAL_TARGET_FILES.defaults.pref += []

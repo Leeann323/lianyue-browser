@@ -1,0 +1,17 @@
+# 构建产物与工作区（不要提交）
+dist/
+.cache/
+obj-*/
+*.zip
+*.7z
+*.orig
+
+# 上游解包出来的基座 / mach 编译输出
+.cache/wf-extract/
+build/out/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
