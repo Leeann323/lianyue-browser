@@ -2,6 +2,17 @@
 
 ## v0.8.3 — B 方案：omni.ja 全量品牌化 + 中文界面补齐
 
+### 首页：解压到别的目录不再变死页面
+- **问题**：`distribution\policies.json` 里 `browser.startup.homepage` 被写成了**构建机的绝对路径** `file:///D:/English_Road/.../dist/LianYue-0.8.3/newtab/newtab.html`，而且是 `locked`。别人把 zip 解压到任何别的目录，这个路径不存在 → 开窗就是错误页，且因为被锁定，用户改不回来。
+- **根因**：`scripts/rebrand.ps1` 在打包收尾时用 `$out`（构建机输出目录）拼出 `$homeUrl` 再写进 policies.json，每打一次包就把源文件里正确的 `about:newtab` 覆盖掉。所以「手改源文件」的修法下次构建会失效。
+- **修法**：
+  - `scripts/rebrand.ps1` 不再拼绝对路径，固定写 `about:newtab`（内置新标签页已被我们的扩展用 `chrome_url_overrides.newtab` 接管，所以 `about:newtab` 就是莲阅新标签页，且可移植）；
+  - `dist\LianYue-0.8.3\distribution\policies.json` 已改回 `about:newtab`；
+  - 打包排除清单里补了 `profile\compatibility.ini`（记录构建机 `LastAppDir`）与 4 个运行期 sqlite（`formhistory` / `protections` / `storage` / `storage-sync-v2`，打包时被进程占用，且属于个人数据）。
+- **验证**：把 zip 解压到全新目录（`.cache\ziptest3`）双击 `lianyue.exe` → 直接是莲阅新标签页（搜索框 / 8 个快捷方块 / 「编辑」/ 页脚标语），不是错误页；再把 `profile\extensions.json` 里的扩展路径改成不存在的盘符模拟「另一台机器」→ Firefox 自己修复路径，页面照常。
+
+
+
 ### 窗口边框：去掉四周白圈和顶上那条黑线
 - **现象**：窗口四边各有一条 4px 的纯白圈，白圈内侧还有一条近黑（`#08121f`）的 1px 线；窗口最顶上另有一条 3px 深色带。
 - **根因**（`browser.nova.enabled` 新布局）：

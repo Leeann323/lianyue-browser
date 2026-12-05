@@ -221,7 +221,12 @@ New-Item -ItemType Directory -Force -Path $ntDir | Out-Null
 foreach ($f in @("newtab.html", "newtab.css", "newtab.js")) {
   Copy-Item (Join-Path $root ("extension\" + $f)) $ntDir -Force
 }
-$homeUrl = "file:///" + ((Join-Path $ntDir "newtab.html") -replace "\\", "/")
+# NOTE: never bake an absolute file:/// path in here. The build directory does
+# not exist on the machine that unpacks the zip, and this policy is locked, so
+# the window would open on an error page ("dead page"). Our extension already
+# replaces the built-in new tab page (chrome_url_overrides.newtab), therefore
+# about:newtab is both correct and portable.
+$homeUrl = "about:newtab"
 
 $json = Get-Content $polPath -Raw | ConvertFrom-Json
 $json.policies.Preferences | Add-Member -NotePropertyName "browser.startup.homepage" `

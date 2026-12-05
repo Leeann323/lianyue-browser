@@ -7,7 +7,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.8.3-win64.zip` | 160.13 MB | `9F80F7198D60C6E5F2069FE489EB06B32ACCA83276203A6D779C092FDCC4F341` |
+| `LianYue-0.8.3-win64.zip` | 160.13 MB | `B1DAE7C0E959D5189DCC9782CAB33037E5B8CCE27C37DC101541D0A89F8AE5CE` |
 
 解压后直接双击 **`lianyue.exe`** 即可，无需安装、不写注册表。想放桌面就给它建个快捷方式。
 
@@ -54,6 +54,13 @@
 - 去掉窗口四周的 4px 白圈和内侧那条 `#08121f` 黑线：`#browser` / `:root` / `body` 底色改成与工具栏同色，`--chrome-content-separator-color` 改成浅灰 `#e3e6ea`
 - 去掉非最大化窗口顶上那条 0.5px 深色 `ActiveBorder` 线（Waterfox Lepton 主题的 Win10 兼容补丁，用 `userChrome.compatibility.os` 关掉；作者 `!important` 盖不住用户样式表）
 - 布局仍是原厂 Nova 结构（4px 外框 + 圆角内容块），只改颜色，不动宽度与圆角
+
+
+**首页可移植性（死页面）**
+
+- `distribution\policies.json` 里锁定的 `browser.startup.homepage` 之前是构建机的绝对路径（`file:///D:/…/dist/LianYue-0.8.3/newtab/newtab.html`），解压到别的目录就成了改不回来的错误页；现在固定为 `about:newtab`（内置新标签页由我们的扩展接管，等于莲阅新标签页）
+- 顺手修掉 `scripts/rebrand.ps1` 里「每次打包又把绝对路径写回去」的问题，避免下次构建复发
+- 打包排除 `profile\compatibility.ini`（构建机路径）与 4 个占用中的运行期 sqlite
 
 
 ## 系统要求
