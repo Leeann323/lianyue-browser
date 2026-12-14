@@ -1,29 +1,27 @@
 # 变更记录
 
-## v0.9.1 — 锁死莲阅插件 + 随包 4 个插件
+## v0.9.1 — 撤掉第三方插件 + 线一（修干净）
 
-### 为什么要有这一版
-0.9 发出去之后发现一个真问题：**莲阅插件被 Gecko 自动禁用了**。`extensions.json` 里 `userDisabled: true`、`active: false`，新标签页于是退回水狐默认页（必应大图 + 「网上搜索」），莲阅自己的卡片式新标签页不出现。根因是 Gecko 对「侧载进来的未签名扩展」默认自动禁用（`extensions.autoDisableScopes` 默认 15），profile 换目录/换版本时最容易触发。
+### 这一版的核心
+0.9.1 试用期装过 4 个 GitHub 插件（沉浸式翻译 / SingleFile / MarkDownload / Dark Reader），**全部撤掉**：包体回到 133.96 MB，`profile\extensions\` 只剩莲阅新标签页插件一个。同时把「线一：修干净」做掉一半。
 
-### 这一版改了什么
-- **莲阅插件锁死**：随包预置在 `profile\extensions\`，`lianyue.cfg` 锁 `extensions.autoDisableScopes = 0`、`extensions.enabledScopes = 15`、`xpinstall.signatures.required = false`；冷启动即 `active=true`，用户不用去 `about:addons` 手动开。
-- **随包 4 个插件**（GitHub 发行版直取，星数最高的开源项目）：
-  - 沉浸式翻译 1.36.4（`immersive-translate/immersive-translate`，20.0k★）—— 中英对照翻译整页/PDF
-  - SingleFile 1.47.1（`gildas-lormeau/SingleFile`，23.2k★）—— 整页存单 HTML，内容提取/存档
-  - MarkDownload 3.4.0（`deathau/markdownload`，4.1k★）—— 网页正文转 Markdown
-  - Dark Reader 4.9.137（`darkreader/darkreader`，22.7k★）—— 夜间模式
-- **版本号 0.9.1**：目录、`build-info.json`、PE 资源（0.9.1.0）、快捷方式对齐；0.9 的界面改动与「不做自动更新」全部保留。
+### 做了什么
+- **只留内置插件**：删掉 4 个第三方 xpi（连同 `distribution\extensions\` 那条不生效的路线）。
+- **莲阅插件锁死 + 两个真 bug**：
+  - 随包预置 + `extensions.autoDisableScopes=0` + `extensions.enabledScopes=15` + `xpinstall.signatures.required=false`，冷启动即 `active=true`。
+  - **UUID 断链**：清理脚本的正则里带了 `probe2/probe3` 两个测试插件 id，而 `extensions.webextensions.uuids` 是一整行 JSON，于是整行被删 → 插件重启后拿到新 UUID，首页 `moz-extension://8a015735…/newtab.html` 指向不存在的地址 → **冷启动白页**。修法：把 `8a015735-e046-4e3a-90e8-519bc860c0a5` 固定写回出厂 `prefs.js`，并修掉清理脚本的误伤正则。
+  - **后台脚本崩溃**：manifest 少了 `storage` 权限，`background.js` 第一行 `browser.storage.local` 就抛 `TypeError`，后面的「接管新标签页 / 右键菜单」全没跑 → 补上 `storage`。
+- **默认搜索引擎回莲阅**：`policies.json` 的 `SearchEngines.Default` 从 `Bing` 改成 `莲阅`。
+- **清水狐残留**：`waterfox.VisualElementsManifest.xml` → `lianyue.VisualElementsManifest.xml`（背景 `#20123a` 水狐紫 → `#ffffff` 纯白、深色字）；`application.ini` 的 `RemotingName=waterfox` → `lianyue`。
+- **插件白名单**：`policies.json` 加 `ExtensionSettings`：`*` → `blocked`，只放行 `lianyue@lianyue.local`。
 
-### 卡点与坑（都是踩出来的）
-1. `distribution\extensions\` 这条企业部署路线在**全新 profile** 上根本不安装 —— Firefox 153 只在已有 `extensions.json` 时做差异更新，空 profile 冷启动一个都不装。改用 profile 作用域预置。
-2. **xpi 文件名必须等于 manifest 的 `browser_specific_settings.gecko.id`**，否则 Gecko 静默跳过、连 `extensions.json` 记录都不写。排查时一度误判为「不支持 MV2」，用最小 MV2/MV3 对照插件才排除（MV2 是支持的）。
-3. `<安装目录>\browser\extensions\`（应用作用域）在这套 Gecko 上不扫描，放了不加载。
-4. `taskkill /F` 会留下 `profile\parent.lock`，下次启动静默退出 —— 打包前必须删。
-5. AMO（addons.mozilla.org）在本机网络返回 **451**，插件只能从 GitHub Release 取；下载走 `ghfast.top` 镜像（几十秒下完 15 MB）。
+### 线一剩余（未做）
+- 设置页「隐私状态」只读卡片（要改 `overrides/omni/preferences.xhtml` + 重打 omni.ja）
+- 「关于莲阅」显示产品版本（aboutDialog 在 omni.ja 里，且产品版本与扩展 `strict_min_version` 有耦合，需先设计版本策略）
 
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **79 文件 / 13 目录，158,912,920 字节（151.55 MB）**，`sha256 = 5BB15A113E84CCD49B1757350EF5392A5D560BC0156B1B4EF1406E0A984B9958`，`7z t` → `Everything is Ok`
-- 解压冷启动实测：5 个插件全 `active=True`，新标签页是莲阅页，无更新弹窗
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,466,282 字节（133.96 MB）**，`sha256 = C6D974E84A9B06122A23056C67A9B85CA346521B0771204A1B7C3A1A64DA93F8`，`7z t` → `Everything is Ok`
+- 冷启动实测：莲阅新标签页 + 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
 
