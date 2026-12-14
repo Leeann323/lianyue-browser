@@ -20,7 +20,7 @@
 
 ## 现在到哪一步了
 
-- 当前产物：`LianYue-0.9.1-win64\` + `LianYue-0.9.1-win64.zip`（**151.55 MB / 158,912,920 字节**，便携，解压双击 `lianyue.exe` 即用）
+- 当前产物：`LianYue-0.9.1-win64\` + `LianYue-0.9.1-win64.zip`（**133.96 MB / 140,466,282 字节**，便携，解压双击 `lianyue.exe` 即用）
 - **没有自动更新**（设计如此）：上游更新通道三层锁死，自己也不做更新器；升级靠作者手动发新的完整包，用户解压覆盖程序文件、`profile\` 原地保留即可。原因见 [`CHANGELOG.md`](CHANGELOG.md) 的 v0.9 一节
 - zip 打包规则：在应用目录内打包（根目录扁平，不会多套一层 `dist\LianYue-<版本>\`），并排除 `profile` 下的 `cache2` / `startupCache` / `storage` / `waterfox-blocker` 与 `places.sqlite` 等缓存及个人数据；发布包不会夹带构建机的历史、收藏、Cookie、密码
 - 基座：Waterfox 6.7.9 / Gecko 153.8.0
@@ -57,8 +57,7 @@ lianyue/
 ├─ defaults/pref/lianyue-autoconfig.js
 ├─ distribution/policies.json       企业策略：遥测 / Studies / Pocket / 账号全关，严格跟踪保护，白主题锁定，字体…
 ├─ chrome/userChrome.css            白主题 + 去书签栏 + 扁平化（靠 CSS 变量与 !important）
-├─ extension/                       内置扩展：纯净新标签页（莲花 + 莲阅搜索 + 九宫格）
-│                                  0.9.1 起另有 4 个随包插件（沉浸式翻译 / SingleFile / MarkDownload / Dark Reader）
+├─ extension/                       内置扩展：纯净新标签页（莲花 + 莲阅搜索 + 九宫格）；0.9.1 起不再随包第三方插件
 └─ docs/
    ├─ P2-SETUP.md                   P2 编译手册
    └─ RELEASE-0.9.md                当前版本的发布说明
