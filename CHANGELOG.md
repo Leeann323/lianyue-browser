@@ -17,8 +17,9 @@
 - **启动器精简**：`LianYueLauncher.cs` 去掉 `TryUpdate()` / `RunAndWait()` / `*.old` 清理，只保留「用 `-profile` 拉起内核 + 转发参数」，`lianyue.exe` 45.5 KB → 44.5 KB，启动不再等网络。
 - **出厂 profile 再清一轮**：`app.update.lastUpdateTime.*`、`toolkit.telemetry.cachedClientID` / `cachedProfileGroupID`、`datareporting.dau.*`、`browser.region.update.updated`、`browser.startup.couldRestoreSession.count`、`.startup-incomplete`、`times.json`、`sessionCheckpoints.json`；`sidebar.backupState` 保持启动即展开。
 - **版本号 0.9**：目录 `LianYue-0.9-win64`、`build-info.json`、`profile\extensions.json` 路径、快捷方式、`lianyue.exe` 的 PE 资源（0.9.0.0）对齐。
-- **构建脚本**：`scripts\make-dist-zip.ps1`（`7z -mx=5` 出成品包，排除缓存 / 会话 / sqlite / 日志 / `_updates\*` / `*.old`，不传参数自动取 `D:\English_Road` 下最新的 `LianYue-*-win64`）；`build-launcher.ps1` / `build-updater.ps1` 参数化（`-App` / `-Version`，不传就读 `build-info.json`）。
+- **构建脚本**：`scripts\make-dist-zip.ps1`（`7z -mx=5` 出成品包，排除缓存 / 会话 / sqlite / 日志 / `_updates\*` / `*.old`，不传参数自动取 `D:\English_Road` 下最新的 `LianYue-*-win64`）；`build-launcher.ps1` 参数化（`-App` / `-Version`，不传就读 `build-info.json`）；更新器专用的 `build-updater.ps1` / `make-update-package.ps1` / `make-latest-json.ps1` 已随更新器一起删掉。
   - 踩坑：PowerShell 的 `param()` 必须是脚本里第一个语句（前面不能有 `$ErrorActionPreference = 'Stop'`），否则报「赋值表达式中出现意外标记」。
+- **build-info.json 文案**：`notes` 原来写着「首个带自带更新器的版本」，改成「不做自动更新、升级靠作者发新包、覆盖时保留 `profile\`」；为此重新打包（140,470,106 → 140,470,158 字节）并重新上传，`sha256` 随之更新为 `B1C67D6F…95DBCC`。
 - **产物**：`LianYue-0.9-win64.zip` = **81 文件 / 24 目录，140,470,158 字节（133.96 MB）**，`sha256 = B1C67D6F8740F0D8B13251E84144F9B7331CBCF461A02946CBCD716F9095DBCC`，`7z t` → `Everything is Ok`。
 - **GitHub Release v0.9** 只保留一个资产：`LianYue-0.9-win64.zip`（更新包 / `latest.json` 已删除）。
 - 验证：解压到空目录冷启动，侧栏展开、新标签页正常、无任何更新弹窗；启动 ~2 秒。
