@@ -12,9 +12,16 @@
     "newtab": "newtab.html"
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": [
+      "background.js"
+    ]
   },
-  "permissions": ["tabs", "search", "menus"],
+  "permissions": [
+    "storage",
+    "tabs",
+    "search",
+    "menus"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "lianyue@lianyue.local",
