@@ -36,13 +36,19 @@
 | 默认引擎 | 冷启动 `defaultEngineId=bing`；写成 `google` 后再冷启动仍为 `google` |
 | 控制台 | 无扩展报错（仅剩官方政策 `Preference not allowed for stability reasons` 提示，无害） |
 
-### 线一剩余（未做）
-- 设置页「隐私状态」只读卡片（要改 `overrides/omni/preferences.xhtml` + 重打 omni.ja）
-- 「关于莲阅」显示产品版本（aboutDialog 在 omni.ja 里，且产品版本与扩展 `strict_min_version` 有耦合，需先设计版本策略）
+### 本轮新增：主页 / 隐私页搜索切换 + 隐私状态卡片 + 关于页莲阅版本
+
+- **主页（莲阅新标签页）加搜索引擎切换条**：搜索框下方一排胶囊按钮（内置引擎 Qwant / Bing / DuckDuckGo / Google / Mojeek，隐藏 Ecosia——其官网会 301 到 Bing，切了看起来仍像必应）。点按钮即切换默认引擎：扩展页面没有 `search.setDefault` API，发一个 `https://lianyue-search.invalid/set-engine?name=...` 请求，由 `lianyue.cfg` 的 `http-on-modify-request` observer 拦截取消并调用 `SearchService.setDefault()`。manifest 增加对应 `host_permissions`。
+- **设置 → 隐私页同样加默认搜索引擎卡片**：放在「隐私与安全」标题下方（新版设置页的隐私面板是 `setting-pane[data-category="panePrivacy"]`，内容渲染在其内部 `<section>` 里，卡片插在 `moz-page-header` 后），按钮样式与主页一致，点击直接 `SearchService.setDefault(engine, CHANGE_REASON.USER)`。
+- **设置 → 搜索页隐藏默认引擎切换组**：`setting-group[groupid="defaultEngine"] { display: none !important; }`（CSS 追加到 `preferences.css`）；**「添加搜索引擎」按钮与搜索快捷方式列表等其它搜索设置保持原样可见**（`searchShortcuts` 组含 `addEngineButton` 实测可见可用），新添加的引擎也会出现在主页/隐私页切换条里。
+- **隐私页只读隐私状态卡片**：实时读取 `browser.contentblocking.category`、`privacy.trackingprotection.enabled`、`network.cookie.cookieBehavior`、`dom.security.https_only_mode`、DNT/GPC、保存密码、遥测、自动更新、扩展安装策略共 8 行，只读展示。
+- **关于页显示莲阅版本**：`about-firefox.mjs` 新增 `lianyueAbout` 组（排在关于页首位），显示「莲阅版本 0.9.1」+「内核 Gecko 153.8.0 · 作者手动发版」，版本读 `lianyue.version` pref（`lianyue.cfg` 里 `pref("lianyue.version", "0.9.1")`）。
+- 中英文 FTL（`zh-CN/en-US-preferences.ftl`）补齐以上全部字符串；`apply-omni-overrides.ps1` 补上 `about-firefox.mjs` 映射与卡片 CSS（幂等）。
+- 出厂 `profile\prefs.js` 清掉旧 4 插件残留（`installedDistroAddon.*`、旧 `uuids` 条目、工具栏残留按钮、旧 `sidebar.installed.extensions`）、删掉旧的 `browser.urlbar.placeholderName=Qwant` 与失效的 `browser.policies.runOncePerModification.setDefaultSearchEngine="莲阅"`；`build-info.json` notes 改成准确描述。
 
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,466,102 字节（133.96 MB）**，`sha256 = 6166E4B313F2D30133F198861DB7789009722E825E66A240A1158945A8A27F1F`，`7z t` → `Everything is Ok`
-- 冷启动实测：莲阅新标签页 + 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎用内置引擎（不新建「莲阅」定制引擎），用户改哪个算哪个
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,471,445 字节（133.96 MB）**，`sha256 = 97C626A242D7A4358B4014CEC779DD604A82533571A48E285DC786020DD0CE73`，`7z t` → `Everything is Ok`
+- 冷启动实测：莲阅新标签页带引擎切换条（Bing 高亮）+ 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎 `defaultEngineId=bing`；设置隐私页显示搜索引擎卡片（切 DuckDuckGo 后 `search.json` 变为 ddg）、只读隐私状态卡片 8 行；关于页显示「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏、添加搜索引擎按钮仍可见；控制台无 JS 报错
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
 
