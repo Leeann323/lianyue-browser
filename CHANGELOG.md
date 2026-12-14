@@ -11,17 +11,38 @@
   - 随包预置 + `extensions.autoDisableScopes=0` + `extensions.enabledScopes=15` + `xpinstall.signatures.required=false`，冷启动即 `active=true`。
   - **UUID 断链**：清理脚本的正则里带了 `probe2/probe3` 两个测试插件 id，而 `extensions.webextensions.uuids` 是一整行 JSON，于是整行被删 → 插件重启后拿到新 UUID，首页 `moz-extension://8a015735…/newtab.html` 指向不存在的地址 → **冷启动白页**。修法：把 `8a015735-e046-4e3a-90e8-519bc860c0a5` 固定写回出厂 `prefs.js`，并修掉清理脚本的误伤正则。
   - **后台脚本崩溃**：manifest 少了 `storage` 权限，`background.js` 第一行 `browser.storage.local` 就抛 `TypeError`，后面的「接管新标签页 / 右键菜单」全没跑 → 补上 `storage`。
-- **默认搜索引擎回莲阅**：`policies.json` 的 `SearchEngines.Default` 从 `Bing` 改成 `莲阅`。
+- **默认搜索引擎**：出厂默认引擎设为 `bing`（`profile\search.json.mozlz4` 的 `metaData.defaultEngineId`）；`policies.json` 里**不再写 `SearchEngines`**，用户在设置里改成哪个引擎就用哪个（见下方「0.9.1 修补」）。
 - **清水狐残留**：`waterfox.VisualElementsManifest.xml` → `lianyue.VisualElementsManifest.xml`（背景 `#20123a` 水狐紫 → `#ffffff` 纯白、深色字）；`application.ini` 的 `RemotingName=waterfox` → `lianyue`。
 - **插件白名单**：`policies.json` 加 `ExtensionSettings`：`*` → `blocked`，只放行 `lianyue@lianyue.local`。
+
+### 0.9.1 修补：三个真 bug（用户反馈后修的）
+
+0.9.1 首次发布后暴露了三个 bug，根因都在上面「修好了两个真 bug」之后才显形：
+
+1. **主页点「设置」没反应 / 弹回主页面**
+   - 根因：补上 `storage` 权限后 `background.js` 终于跑起来了，里面 `tabs.onCreated` 监听对每个新建标签等 80ms，发现还没 URL 就把它改成新标签页——`about:preferences`（设置）和 `target=_blank` 链接打开的新标签页都被劫持。
+   - 修法：`background.js` 改成**保守接管**——只在标签 URL 真的是 `about:newtab` / `about:home` 时才换成莲阅新标签页，删掉 `onCreated` 的 80ms 超时劫持；新标签页优先由 `chrome_url_overrides.newtab` 接管。
+2. **默认搜索引擎改成别的却还是必应**
+   - 根因：`policies.json` 的 `SearchEngines.Default` 写成了 `莲阅`，但搜索引擎列表里**根本没有叫「莲阅」的引擎**（地址栏「使用 莲阅 搜索」只是 FTL 静态文案）。政策指向不存在的引擎 → 默认引擎被清空 → 一律回落列表第一个 Bing，用户改 Google 也没用。
+   - 修法：删掉 `policies.SearchEngines`；出厂 `search.json.mozlz4` 默认设 `bing`。实测把默认改成 `google` 后重启仍是 `google`。
+3. **点开一个网页后再点另一个会弹出新标签页**
+   - 根因同第 1 条：`onCreated` 劫持把链接新开的标签改成了新标签页。
+   - 修法同第 1 条。新标签页内搜索不再硬编码必应，统一走 `browser.search.search()` 使用用户当前默认引擎。
+
+| 项目 | 结果 |
+| --- | --- |
+| 新标签页 | `newtab.html` 表单 `action` 去掉必应；`newtab.js` 用 `browser.search.search` + `CURRENT_TAB` |
+| 设置页 | 启动加参数 `about:preferences` 实测保持打开，不被劫持（会话恢复里 `newtab.html` + `about:preferences` 两标签并存） |
+| 默认引擎 | 冷启动 `defaultEngineId=bing`；写成 `google` 后再冷启动仍为 `google` |
+| 控制台 | 无扩展报错（仅剩官方政策 `Preference not allowed for stability reasons` 提示，无害） |
 
 ### 线一剩余（未做）
 - 设置页「隐私状态」只读卡片（要改 `overrides/omni/preferences.xhtml` + 重打 omni.ja）
 - 「关于莲阅」显示产品版本（aboutDialog 在 omni.ja 里，且产品版本与扩展 `strict_min_version` 有耦合，需先设计版本策略）
 
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,466,282 字节（133.96 MB）**，`sha256 = C6D974E84A9B06122A23056C67A9B85CA346521B0771204A1B7C3A1A64DA93F8`，`7z t` → `Everything is Ok`
-- 冷启动实测：莲阅新标签页 + 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,466,102 字节（133.96 MB）**，`sha256 = 6166E4B313F2D30133F198861DB7789009722E825E66A240A1158945A8A27F1F`，`7z t` → `Everything is Ok`
+- 冷启动实测：莲阅新标签页 + 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎用内置引擎（不新建「莲阅」定制引擎），用户改哪个算哪个
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
 
