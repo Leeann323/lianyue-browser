@@ -1730,3 +1730,46 @@ security-privacy-issue-warning-proxy-autodetection =
 lianyue-pane-browser-title = 浏览器
     .heading = 浏览器
     .title = 浏览器
+
+# 莲阅：隐私页的搜索引擎切换卡片
+lianyue-search-card-title = 默认搜索引擎
+lianyue-search-card-note = 在主页或这里切换后，地址栏、主页搜索和隐私窗口都会使用它
+
+# 莲阅：隐私页的只读隐私状态卡片
+lianyue-privacy-card-title = 隐私状态
+lianyue-privacy-card-note = 只读 · 实时读取当前设置
+lianyue-privacy-label-tracking = 增强跟踪保护
+lianyue-privacy-value-tracking-standard = 已开启（标准）
+lianyue-privacy-value-tracking-strict = 已开启（严格）
+lianyue-privacy-value-tracking-custom = 已开启（自定义）
+lianyue-privacy-value-tracking-off = 未开启
+lianyue-privacy-label-cookies = Cookie 与跨站跟踪
+lianyue-privacy-value-cookies-all = 全部阻止
+lianyue-privacy-value-cookies-partition = 拒绝跟踪器与跨站 Cookie
+lianyue-privacy-value-cookies-trackers = 仅阻止已知跟踪器
+lianyue-privacy-value-cookies-none = 未限制
+lianyue-privacy-label-https = 仅 HTTPS 模式
+lianyue-privacy-label-dnt = Do Not Track / GPC
+lianyue-privacy-value-dnt-on = 已发送隐私信号
+lianyue-privacy-value-dnt-off = 未发送
+lianyue-privacy-value-on = 已开启
+lianyue-privacy-value-off = 未开启
+lianyue-privacy-label-passwords = 保存密码
+lianyue-privacy-value-passwords-on = 已开启
+lianyue-privacy-value-passwords-off = 已关闭
+lianyue-privacy-label-telemetry = 遥测与数据上报
+lianyue-privacy-value-telemetry-on = 已开启
+lianyue-privacy-value-telemetry-off = 已关闭
+lianyue-privacy-label-update = 自动更新
+lianyue-privacy-value-update-on = 已开启
+lianyue-privacy-value-update-off = 已关闭（作者手动发版）
+lianyue-privacy-label-extensions = 扩展安装
+lianyue-privacy-value-extensions-locked = 仅允许内置莲阅插件
+
+# 莲阅：关于页的版本信息
+lianyue-about-group =
+    .label = 莲阅浏览器
+    .description = 版本与内核信息
+lianyue-about-version-row =
+    .label = 莲阅版本 { $version }
+    .description = 内核 Gecko { $gecko } · 作者手动发版
