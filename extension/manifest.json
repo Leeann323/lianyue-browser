@@ -27,5 +27,8 @@
       "id": "lianyue@lianyue.local",
       "strict_min_version": "115.0"
     }
-  }
+  },
+  "host_permissions": [
+    "https://lianyue-search.invalid/*"
+  ]
 }
