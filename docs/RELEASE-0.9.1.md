@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.96 MB（140,466,282 字节） | `C6D974E84A9B06122A23056C67A9B85CA346521B0771204A1B7C3A1A64DA93F8` |
+| `LianYue-0.9.1-win64.zip` | 133.96 MB（140,466,102 字节） | `6166E4B313F2D30133F198861DB7789009722E825E66A240A1158945A8A27F1F` |
 
 ## 这一版做了什么
 
@@ -26,14 +26,22 @@
 
 | 项目 | 结果 |
 | --- | --- |
-| 默认搜索引擎 | `policies.json` 的 `SearchEngines.Default` 改回 **莲阅**，地址栏占位符恢复「使用 莲阅 搜索，或者输入网址」 |
+| 默认搜索引擎 | 不新建「莲阅」定制引擎，直接用内置引擎列表（Bing / DuckDuckGo / Ecosia / Google / Mojeek / Qwant）；出厂默认 `bing`，`policies.json` 不再写 `SearchEngines`，设置里改成哪个就用哪个 |
 | 水狐残留 | `waterfox.VisualElementsManifest.xml` → `lianyue.VisualElementsManifest.xml`（配色同时由水狐紫 `#20123a` 改为纯白 `#ffffff` / 深色字）；`application.ini` 的 `RemotingName=waterfox` → `lianyue` |
 | 插件白名单 | `policies.json` 加 `ExtensionSettings`：`*` 一律 `blocked`，只放行 `lianyue@lianyue.local`（防止用户从网页装上任意扩展） |
+
+### 4. 修补 0.9.1 初版的三个 bug
+
+- **主页点设置没反应 / 弹回主页面**、**点开网页后再点一个弹出新标签页**：根因是 `background.js` 的 `tabs.onCreated` 80ms 超时劫持——新建标签还没 URL 就被改成新标签页，`about:preferences` 和链接新标签都被劫持。现改为保守接管：只在 URL 真的是 `about:newtab` / `about:home` 时才替换，删掉 `onCreated` 劫持。
+- **改默认搜索引擎仍出必应**：根因是 `policies.json` 的 `SearchEngines.Default` 写了不存在的引擎名「莲阅」，默认引擎被清空后一律回落 Bing。现删除该政策，默认引擎设为内置的 Bing；用户改 Google 等后会正常持久化。
+- 新标签页内搜索不再硬编码必应，统一走 `browser.search.search()` 用当前默认引擎。
 
 ## 验证记录
 
 - `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
+- 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
+- 启动参数 `about:preferences` 实测保持打开，不被劫持
 - 控制台无 `browser.storage is undefined` 报错；包内 `updat*` 命中 0（自动更新链路依旧不存在）
 
 ## 怎么升级到新版本（手动）
