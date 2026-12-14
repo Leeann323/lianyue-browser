@@ -25,8 +25,11 @@ async function search(raw) {
 }
 
 function goSearch(q) {
+  // 兜底：browser.search 不可用时再试一次 API，仍失败就停在原地（不再硬编码必应）
   if (!q.trim()) return;
-  window.location.href = "https://www.bing.com/search?q=" + encodeURIComponent(q.trim());
+  if (typeof browser !== "undefined" && browser.search && browser.search.search) {
+    browser.search.search({ query: q.trim(), disposition: "CURRENT_TAB" }).catch(() => {});
+  }
 }
 
 if (form) {
