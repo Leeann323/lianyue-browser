@@ -225,7 +225,7 @@ const CONFIG_PANES = Object.freeze({
   about: {
     l10nId: "about-firefox-header",
     iconSrc: "chrome://branding/content/about-logo.svg",
-    groupIds: ["updates", "support"],
+    groupIds: ["lianyueAbout", "updates", "support"],
     module: "chrome://browser/content/preferences/config/about-firefox.mjs",
     visible: () => srdSectionPrefs.all,
   },
@@ -591,6 +591,7 @@ function init_all() {
   });
 
   maybeDisplayPoliciesNotice();
+  setupLianyueExtras();
 
   window.addEventListener("hashchange", onHashChange);
   window.addEventListener("beforeunload", onBeforeunload);
@@ -1071,4 +1072,341 @@ function maybeDisplayPoliciesNotice() {
   // 莲阅：出厂 policies.json 只用来预置默认值，不是企业托管，
   // 所以不向用户展示「您的浏览器正由组织管理」横幅。
   return;
+}
+
+/* ===== 莲阅：设置页「隐私状态」只读卡片 ===== */
+
+const LIANYUE_HTML_NS = "http://www.w3.org/1999/xhtml";
+
+function lyPrefBool(name, fallback) {
+  try {
+    return Services.prefs.getBoolPref(name, fallback);
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function lyPrefInt(name, fallback) {
+  try {
+    return Services.prefs.getIntPref(name, fallback);
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function lyPrefString(name, fallback) {
+  try {
+    return Services.prefs.getStringPref(name, fallback);
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function lyEl(tag, cls) {
+  const el = document.createElementNS(LIANYUE_HTML_NS, tag);
+  if (cls) {
+    el.setAttribute("class", cls);
+  }
+  return el;
+}
+
+function lyPrivacyRows() {
+  const category = lyPrefString("browser.contentblocking.category", "standard");
+  const trackingOn = lyPrefBool("privacy.trackingprotection.enabled", false);
+  let trackingValue = "lianyue-privacy-value-tracking-off";
+  if (trackingOn) {
+    trackingValue =
+      category === "strict"
+        ? "lianyue-privacy-value-tracking-strict"
+        : category === "custom"
+          ? "lianyue-privacy-value-tracking-custom"
+          : "lianyue-privacy-value-tracking-standard";
+  }
+
+  const cookieBehavior = lyPrefInt("network.cookie.cookieBehavior", 0);
+  let cookieValue = "lianyue-privacy-value-cookies-none";
+  if (cookieBehavior === 5) {
+    cookieValue = "lianyue-privacy-value-cookies-partition";
+  } else if (cookieBehavior === 1) {
+    cookieValue = "lianyue-privacy-value-cookies-all";
+  } else if (cookieBehavior === 4) {
+    cookieValue = "lianyue-privacy-value-cookies-trackers";
+  }
+
+  const httpsOn = lyPrefBool("dom.security.https_only_mode", false);
+  const dntOn =
+    lyPrefBool("privacy.donottrackheader.enabled", false) ||
+    lyPrefBool("privacy.globalprivacycontrol.enabled", false);
+  const passwordsOn = lyPrefBool("signon.rememberSignons", true);
+  const telemetryOn =
+    lyPrefBool("toolkit.telemetry.enabled", false) ||
+    lyPrefBool("datareporting.healthreport.uploadEnabled", false);
+  const updateOn =
+    lyPrefBool("app.update.enabled", false) ||
+    lyPrefBool("app.update.auto", false);
+
+  return [
+    { label: "lianyue-privacy-label-tracking", value: trackingValue },
+    { label: "lianyue-privacy-label-cookies", value: cookieValue },
+    {
+      label: "lianyue-privacy-label-https",
+      value: httpsOn ? "lianyue-privacy-value-on" : "lianyue-privacy-value-off",
+    },
+    {
+      label: "lianyue-privacy-label-dnt",
+      value: dntOn
+        ? "lianyue-privacy-value-dnt-on"
+        : "lianyue-privacy-value-dnt-off",
+    },
+    {
+      label: "lianyue-privacy-label-passwords",
+      value: passwordsOn
+        ? "lianyue-privacy-value-passwords-on"
+        : "lianyue-privacy-value-passwords-off",
+    },
+    {
+      label: "lianyue-privacy-label-telemetry",
+      value: telemetryOn
+        ? "lianyue-privacy-value-telemetry-on"
+        : "lianyue-privacy-value-telemetry-off",
+    },
+    {
+      label: "lianyue-privacy-label-update",
+      value: updateOn
+        ? "lianyue-privacy-value-update-on"
+        : "lianyue-privacy-value-update-off",
+    },
+    {
+      label: "lianyue-privacy-label-extensions",
+      value: "lianyue-privacy-value-extensions-locked",
+    },
+  ];
+}
+
+async function lyCreateStatusCard(titleId, noteId, rows) {
+  const l10nIds = [{ id: titleId }];
+  if (noteId) {
+    l10nIds.push({ id: noteId });
+  }
+  for (const row of rows) {
+    l10nIds.push({ id: row.label }, { id: row.value });
+  }
+  let texts;
+  try {
+    texts = await document.l10n.formatValues(l10nIds);
+  } catch (e) {
+    return null;
+  }
+  let at = 0;
+  const title = texts[at++];
+  const note = noteId ? texts[at++] : "";
+
+  const card = lyEl("div", "lianyue-card");
+  const head = lyEl("div", "lianyue-card-head");
+  const titleEl = lyEl("h2", "lianyue-card-title");
+  titleEl.textContent = title;
+  head.appendChild(titleEl);
+  if (note) {
+    const noteEl = lyEl("span", "lianyue-card-note");
+    noteEl.textContent = note;
+    head.appendChild(noteEl);
+  }
+  card.appendChild(head);
+
+  const list = lyEl("div", "lianyue-rows");
+  for (const row of rows) {
+    const key = texts[at++];
+    const value = texts[at++];
+    const rowEl = lyEl("div", "lianyue-row");
+    const keyEl = lyEl("span", "lianyue-key");
+    keyEl.textContent = key;
+    const valEl = lyEl("span", "lianyue-val");
+    valEl.textContent = value;
+    rowEl.appendChild(keyEl);
+    rowEl.appendChild(valEl);
+    list.appendChild(rowEl);
+  }
+  card.appendChild(list);
+  return card;
+}
+
+const LIANYUE_HIDDEN_ENGINES = new Set(["Ecosia"]);
+
+let lySearchService = null;
+function lyGetSearchService() {
+  if (!lySearchService) {
+    lySearchService = ChromeUtils.importESModule(
+      "moz-src:///toolkit/components/search/SearchService.sys.mjs"
+    ).SearchService;
+  }
+  return lySearchService;
+}
+
+async function lyBuildEngineCard() {
+  let engines = [];
+  let defaultName = "";
+  try {
+    const search = lyGetSearchService();
+    engines = await search.getVisibleEngines();
+    const def = await search.getDefault();
+    defaultName = def?.name || "";
+  } catch (e) {
+    return null;
+  }
+  engines = (engines || []).filter(e => !LIANYUE_HIDDEN_ENGINES.has(e.name));
+  if (!engines.length) {
+    return null;
+  }
+
+  let texts;
+  try {
+    texts = await document.l10n.formatValues([
+      { id: "lianyue-search-card-title" },
+      { id: "lianyue-search-card-note" },
+    ]);
+  } catch (e) {
+    return null;
+  }
+
+  const card = lyEl("div", "lianyue-card");
+  const head = lyEl("div", "lianyue-card-head");
+  const titleEl = lyEl("h2", "lianyue-card-title");
+  titleEl.textContent = texts[0];
+  const noteEl = lyEl("span", "lianyue-card-note");
+  noteEl.textContent = texts[1];
+  head.appendChild(titleEl);
+  head.appendChild(noteEl);
+  card.appendChild(head);
+
+  const list = lyEl("div", "lianyue-engines");
+  const render = () => {
+    list.textContent = "";
+    for (const engine of engines) {
+      const btn = lyEl("button", "lianyue-engine-btn");
+      btn.setAttribute("type", "button");
+      if (engine.name === defaultName) {
+        btn.classList.add("active");
+      }
+      btn.textContent = engine.name;
+      btn.title = engine.name;
+      btn.addEventListener("click", async () => {
+        if (btn.disabled) {
+          return;
+        }
+        btn.disabled = true;
+        try {
+          const search = lyGetSearchService();
+          const reason = search.CHANGE_REASON?.USER;
+          await search.setDefault(engine, reason);
+          defaultName = engine.name;
+        } catch (e) {}
+        btn.disabled = false;
+        render();
+      });
+      list.appendChild(btn);
+    }
+  };
+  render();
+  card.appendChild(list);
+  return card;
+}
+
+let lyPrivacyCardsBusy = false;
+
+async function lyEnsurePrivacyCards() {
+  if (
+    document.getElementById("lianyuePrivacyCard") &&
+    document.getElementById("lianyueEngineCard")
+  ) {
+    return;
+  }
+  if (lyPrivacyCardsBusy) {
+    return;
+  }
+  // 新版设置页的隐私面板是 setting-pane[data-category="panePrivacy"]，
+  // 内容渲染在它内部的 <section> 里（旧版 template-panePrivacy 模板不会被替换）。
+  let host = null;
+  let anchor = null;
+  const pane = document.querySelector(
+    'setting-pane[data-category="panePrivacy"]'
+  );
+  if (pane) {
+    host = pane.querySelector("section") || pane;
+    anchor = host.querySelector("moz-page-header");
+  } else {
+    // 旧版（template 被 replaceWith 的版本）兜底：卡片作为 mainPrefPane 直接子元素。
+    anchor = document.getElementById("browserPrivacyCategory");
+    if (!anchor) {
+      return;
+    }
+    host = anchor.parentNode;
+  }
+  if (!host) {
+    return;
+  }
+  const insert = el => {
+    if (anchor) {
+      anchor.after(el);
+    } else {
+      host.prepend(el);
+    }
+    anchor = el;
+  };
+  lyPrivacyCardsBusy = true;
+  try {
+    const existingEngine = document.getElementById("lianyueEngineCard");
+    if (existingEngine) {
+      anchor = existingEngine;
+    } else {
+      const engineCard = await lyBuildEngineCard();
+      if (engineCard) {
+        engineCard.id = "lianyueEngineCard";
+        insert(engineCard);
+      }
+    }
+    if (!document.getElementById("lianyuePrivacyCard")) {
+      const card = await lyCreateStatusCard(
+        "lianyue-privacy-card-title",
+        "lianyue-privacy-card-note",
+        lyPrivacyRows()
+      );
+      if (card) {
+        card.id = "lianyuePrivacyCard";
+        insert(card);
+      }
+    }
+  } finally {
+    lyPrivacyCardsBusy = false;
+  }
+}
+
+function setupLianyueExtras() {
+  let lyPrivacyTries = 0;
+  const schedule = () => {
+    if (
+      document.getElementById("lianyuePrivacyCard") &&
+      document.getElementById("lianyueEngineCard")
+    ) {
+      return;
+    }
+    if (lyPrivacyTries < 30) {
+      lyPrivacyTries++;
+      setTimeout(() => {
+        lyEnsurePrivacyCards().finally(() => {
+          if (
+            !document.getElementById("lianyuePrivacyCard") ||
+            !document.getElementById("lianyueEngineCard")
+          ) {
+            schedule();
+          }
+        });
+      }, lyPrivacyTries === 1 ? 0 : 150);
+    }
+  };
+  document.addEventListener("paneshown", event => {
+    if (event.detail?.category === "panePrivacy") {
+      lyPrivacyTries = 0;
+      schedule();
+    }
+  });
 }
