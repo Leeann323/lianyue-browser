@@ -1,67 +1,42 @@
-/* 莲阅 · 新标签页接管（强兜底）
+/* 莲阅 · 新标签页接管（保守版）
  *
- * 背景：Firefox 153 下 chrome_url_overrides.newtab 未生效，
- * 所以改由 tabs API 主动接管，覆盖三条路径：
- *   1. 启动时扫描已有标签
- *   2. 新建标签（含创建时还没有 url 的情况）
- *   3. 标签导航到 about:newtab / about:home
- *
- * 配合 pref browser.newtabpage.enabled=false，火狐自己的新标签页不再渲染。
+ * 只做一件事：把「还停在 about:newtab / about:home」的标签换成莲阅新标签页。
+ * 绝对不碰「新建的空白标签」——那会把 about:preferences（设置）和
+ * 链接新开的标签一起劫持成新标签页（0.9.1 首个包的真实 bug）。
  */
 
 const NEWTAB = browser.runtime.getURL("newtab.html");
 
-// 自检标记：写进 storage，便于外部确认后台脚本确实跑起来了
 browser.storage.local.set({ lianyueBgStartedAt: Date.now() }).catch(() => {});
 
 function isNativeNewTab(url) {
-  if (!url) return true;
   return (
-    url === "about:newtab" ||
-    url === "about:home" ||
-    url.startsWith("about:newtab") ||
-    url.startsWith("about:home")
+    typeof url === "string" &&
+    (url === "about:newtab" || url === "about:newtab#" ||
+     url === "about:home" || url === "about:home#")
   );
 }
 
-async function take(tabId, url, allowBlank) {
-  if (!isNativeNewTab(url)) {
-    if (!(allowBlank && (url === "about:blank" || url === ""))) return;
-  }
+async function take(tabId, url) {
+  if (!isNativeNewTab(url)) return;
   try {
     await browser.tabs.update(tabId, { url: NEWTAB });
-  } catch (e) {
-    /* 标签可能已关闭 */
-  }
+  } catch (e) {}
 }
 
-/* 1. 启动扫描 */
+/* 1. 启动扫描：只处理停在原生新标签页的标签 */
 (async () => {
   try {
     const tabs = await browser.tabs.query({});
     for (const t of tabs) {
-      if (isNativeNewTab(t.url)) await take(t.id, t.url, false);
+      if (isNativeNewTab(t.url)) await take(t.id, t.url);
     }
   } catch (e) {}
 })();
 
-/* 2. 新建标签 */
-browser.tabs.onCreated.addListener((tab) => {
-  if (!tab.url && !tab.pendingUrl) {
-    setTimeout(async () => {
-      try {
-        const t = await browser.tabs.get(tab.id);
-        await take(t.id, t.url, true);
-      } catch (e) {}
-    }, 80);
-    return;
-  }
-  take(tab.id, tab.url || tab.pendingUrl, true);
-});
-
-/* 3. 导航到原生新标签页 */
+/* 2. 标签导航到原生新标签页（用户按 Ctrl+T / 点 + 时 url 会先落到这里） */
 browser.tabs.onUpdated.addListener((tabId, info) => {
-  if (info.url) take(tabId, info.url, false);
+  if (info.url) take(tabId, info.url);
 });
 
 /* 4. 右键菜单（叠加层功能，不依赖内核改动）
