@@ -1,6 +1,197 @@
 # 变更记录
 
+## v0.9 — 去掉自动更新，回到作者手动发版
+
+### 这一版的核心决定
+自动更新**不做**。做过一版更新器（见下），能跑通，但下载通道在这边的网络环境下不可用，塞进包里只是给人一个用不了的按钮，所以整块删掉。
+
+### 做过又被删掉的「莲阅更新器」
+给后来的人省点事，记录一下这条路走过哪、卡在哪：
+- 实现：`LianYueUpdater.exe`（`--check` / `--ui` / `--apply` / `--rollback`），读自己的 `latest.json`（`version` / `url` / `mirrors` / `sha256` / `size` / `pubDate` / `notes`），校验 SHA-256，只替换程序文件并硬跳过 `profile\`、`_updates\`、`_update_backup\`、`update-feed.json`、`*.old`，更新前备份到 `_update_backup\` 可回滚；启动器启动时 `--check`（上限 1.5 秒）+ 发现新版 `--ui`；还加了多源镜像回退、断点续传、以及「源太慢（15 秒不到 48 KB）就换源」的保护。
+- 功能验证通过：沙盒里 0.8.3 → 0.9，`--check`=2 → `--apply` `replaced=67 failed=0`，`profile\` 逐字节未变，`update-feed.json` 保留，再 `--check`=0；`--ui` 对话框、`--rollback` 都验过。
+- 卡点：**下载通道**。实测（同一台机器、同一时段）GitHub release 直连 **15–19 KB/s**，`ghfast.top` 镜像 77–207 KB/s，其余常用镜像连不上；整包 134 MB，等于十几分钟到两小时，而且长连接容易中途被掐。要真正可用得自建国内 CDN（对象存储），为一个自用浏览器不值当。
+- 顺带修掉的真 bug：.NET Framework 默认不开 TLS 1.2，更新器拉 `https://github.com/...` 会报「未能创建 SSL/TLS 安全通道」→ 加 `ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072`。
+- 结论：**作者手动发版，用户解压覆盖**。已经发出去的 0.9 包里不含更新器、不含 `update-feed.json`，GitHub Release 也只保留成品包一个资产。
+
+### 这一版实际改动
+- **启动器精简**：`LianYueLauncher.cs` 去掉 `TryUpdate()` / `RunAndWait()` / `*.old` 清理，只保留「用 `-profile` 拉起内核 + 转发参数」，`lianyue.exe` 45.5 KB → 44.5 KB，启动不再等网络。
+- **出厂 profile 再清一轮**：`app.update.lastUpdateTime.*`、`toolkit.telemetry.cachedClientID` / `cachedProfileGroupID`、`datareporting.dau.*`、`browser.region.update.updated`、`browser.startup.couldRestoreSession.count`、`.startup-incomplete`、`times.json`、`sessionCheckpoints.json`；`sidebar.backupState` 保持启动即展开。
+- **版本号 0.9**：目录 `LianYue-0.9-win64`、`build-info.json`、`profile\extensions.json` 路径、快捷方式、`lianyue.exe` 的 PE 资源（0.9.0.0）对齐。
+- **构建脚本**：`scripts\make-dist-zip.ps1`（`7z -mx=5` 出成品包，排除缓存 / 会话 / sqlite / 日志 / `_updates\*` / `*.old`，不传参数自动取 `D:\English_Road` 下最新的 `LianYue-*-win64`）；`build-launcher.ps1` / `build-updater.ps1` 参数化（`-App` / `-Version`，不传就读 `build-info.json`）。
+  - 踩坑：PowerShell 的 `param()` 必须是脚本里第一个语句（前面不能有 `$ErrorActionPreference = 'Stop'`），否则报「赋值表达式中出现意外标记」。
+- **产物**：`LianYue-0.9-win64.zip` = **81 文件 / 24 目录，140,470,158 字节（133.96 MB）**，`sha256 = B1C67D6F8740F0D8B13251E84144F9B7331CBCF461A02946CBCD716F9095DBCC`，`7z t` → `Everything is Ok`。
+- **GitHub Release v0.9** 只保留一个资产：`LianYue-0.9-win64.zip`（更新包 / `latest.json` 已删除）。
+- 验证：解压到空目录冷启动，侧栏展开、新标签页正常、无任何更新弹窗；启动 ~2 秒。
+
+## v0.8.4 — 默认竖直标签页 + 侧栏字体根因 + 只留中英语言包
+
+### 默认竖直标签页（启动就是展开的标签列表）
+- `distribution\policies.json`（全部 `Status: "default"`，用户仍可改）：
+  ```json
+  "sidebar.revamp": true,
+  "sidebar.verticalTabs": true,
+  "sidebar.visibility": "always-show",
+  "sidebar.autoHide": false,
+  "sidebar.width": 260
+  ```
+- **启动即展开**：`SidebarState.launcherExpanded` 不跨会话持久化，默认值是 `false`，所以哪怕上面五个 pref 都对了，新装 / 清过 profile 的第一次启动仍然是 **95px 图标 rail**（只有 favicon，没有标题）。真正被读取的是 `sidebar.backupState` 这个 JSON 串（`SidebarManager.getBackupState()` → `SidebarState.loadCurrentState()`），所以把它钉成展开：
+  ```json
+  "sidebar.backupState": {
+    "Value": "{\"command\":\"\",\"panelOpen\":false,\"bookmarksExpandedFolders\":[],\"launcherExpanded\":true,\"launcherVisible\":true,\"launcherWidth\":260,\"expandedLauncherWidth\":260}",
+    "Status": "default"
+  }
+  ```
+  `profile\prefs.js` 里也写了同一份（user 值），双保险；用户自己折叠后浏览器写回的 user 值优先。
+- `browser.newtab.preload = false`（default）：启动时预加载 about:newtab 的浏览器与首标签换位会偶发白屏（实测 3 次里 1 次），关掉预加载后连续多次启动均正常。
+
+### 「竖直标签页字体显示不出来」的两个根因
+1. **配色**：系统是深色时，侧栏/标签条按 `light-dark()` 取深底；旧 `userChrome.css` 给**横向**标签条定的 `#6b7280` 浅灰字被 `!important` 一起套到竖直标签条上 → 灰字压黑底，标题等于消失。
+2. **根本没有字**：侧栏停在 95px 折叠 rail，只画 favicon，不画标题（见上一节）。
+
+修法（`profile\chrome\userChrome.css`，用户样式表的 `!important` 能压过 Lepton 作者 sheet 的 `!important`）：
+```css
+:root {
+  color-scheme: light !important;
+  --win-sidebar-bgcolor: #f7f8fa !important;
+  --win-text-color: #1f2328 !important;
+  --sidebar-background-color: #f7f8fa !important;
+  --sidebar-text-color: #1f2328 !important;
+}
+#sidebar-main, #sidebar-box, #sidebar, .sidebar-panel { background-color: var(--ly-bg) !important; color: var(--ly-text) !important; }
+#vertical-tabs, #tabbrowser-tabs[orient="vertical"] { --tab-color: #44505c !important; --tab-selected-textcolor: #1f2328 !important; background-color: var(--ly-bg) !important; }
+```
+实测（系统深色 `AppsUseLightTheme=0`）：侧栏纯白、标签标题「新标签页」黑字清晰、右键菜单中文正常。
+
+### 首屏：真正打开莲阅新标签页（不是内置 Activity Stream）
+- 上一版把 `browser.startup.homepage` 锁成 `about:newtab`，以为扩展的 `chrome_url_overrides.newtab` 会接管。**实测这个构建并不会**：`about:newtab` 走 `AboutNewTabRedirector.newChannel()`，直接吐内置 Activity Stream 页；扩展的 override 只是把 `AboutNewTab.newTabURL` 改掉，只有「Ctrl+T / 新建标签页」这类调用方读 `newTabURL` 时才生效。结果首屏是内置页（我们又锁了 topsites/highlights/snippets，看起来就是一片深色空白）。
+- 修法：homepage 锁成
+  ```json
+  "browser.startup.homepage": "moz-extension://8a015735-e046-4e3a-90e8-519bc860c0a5/newtab.html"
+  ```
+  这个 UUID 在 `profile\prefs.js` 的 `extensions.webextensions.uuids` 里已固定（不含绝对路径，换目录/换机器都可用）。
+- 地址栏观感：新增两条 userChrome 规则 `#identity-box.extensionPage { display: none !important; }` 和 `#urlbar[pageproxystate="invalid"] #identity-box`，去掉首屏那个「扩…)」扩展标识。
+- 顺手修占位符：`browser.urlbar.placeholderName` 从「莲阅搜索」改成「莲阅」——模板本身是「使用 {name} 搜索」，原来显示成「使用莲阅搜索搜索」。
+
+### 语言包裁剪：只留中文 + 英文
+- 两个 `omni.ja` 只保留 `localization/zh-CN` 与 `localization/en-US`，其余 140 个语言目录全部删除（按条目 NoCompression 逐条重建）：
+  | 文件 | 条目 | 体积 |
+  | --- | --- | --- |
+  | `omni.ja` | 23013 → **9153** | 146,264,527 → **70,106,544**（-72.63 MB） |
+  | `browser/omni.ja` | 32951 → **12091** | 155,188,603 → **93,389,544**（-58.94 MB） |
+- 合计 **省 131.6 MB**；`7z t` 两个 jar 均 `Everything is Ok`；启动、设置页（账户与同步 / 默认浏览器）中文正常。
+
+### 出厂 profile 清理
+- 删掉 51 条测试/自动化残留 pref（`focusmanager.testmode`、`dom.max_script_run_time=0`、`dom.disable_open_during_load=false`、`%(server)s` 假遥测/扩展 URL、`geo.provider.testing`、`sanity-test.*`、`security.fileuri.strict_origin_policy=false` 等），这些会让浏览器「允许弹窗 / 不报卡死 / 连假服务器」，不该随包发出去。
+- 默认窗口尺寸 1280×820（原 xulstore 是 720×491）。
+- 删除 `profile\sessionstore-backups`、`sessionCheckpoints.json`、测试用的 `diag.html`，出厂是干净的首启状态。
+
+### 版本号 0.8.4
+- 目录 `LianYue-0.8.3-win64` → `LianYue-0.8.4-win64`；`build-info.json` 版本 0.8.4 并写 notes；`profile\extensions.json` 里 `path` / `rootURI` 同步改新目录；`莲阅浏览器.lnk` 重新指向新目录的 `lianyue.exe`。
+
+### 出厂 profile 深度清理 + 地址栏占位符锁定
+- `profile\prefs.js` 再清掉 77 条「机器专属 / 每次启动都会变」的值：`sanity-test.*`、`app.update.lastUpdateTime.*`、`app.update.migrated.updateDir3.*`、`toolkit.telemetry.cachedClientID/ProfileGroupID`、`datareporting.dau.*`、`browser.contextual-services.contextId*`、`browser.newtabpage.activity-stream.impressionId`、`dom.push.userAgentID`、`identity.fxaccounts.account.device.name`（里面是「<机器名> 在 … 上使用的莲阅」，不该跟着分发包走）、`waterfox.blocker.globalStats`、`security.notification_enable_delay` 等。分发包里不再带别人的画像/机器名。
+- 删掉运行期目录：`jumpListCache`、`settings`、`shader-cache`、`storage`、`datareporting`、`extension-store*`、`gmp-gmpopenh264`、`security_state`、`safebrowsing`、`bookmarkbackups`、`waterfox-blocker`、`sessionstore-backups`、`*_cache.json`、`addonStartup.json.lz4`、`AlternateServices.bin`、`SiteSecurityServiceState.bin` 等（首次启动自动重建）。`extensions/`、`extensions.json`、`prefs.js`、`xulstore.json`、`search.json.mozlz4` 保留。
+- **占位符被策略改回 Bing 的坑**：policies 里 `"SearchEngines": {"Default": "Bing"}` 会在启动后把 `browser.urlbar.placeholderName` 写成 `"Bing"`，于是地址栏变成「使用 Bing 搜索，或者输入网址」。只改 user 值 / `lianyue.cfg` 默认值都会被盖掉 → 改成在 policies 里 **locked**：
+  ```json
+  "browser.urlbar.placeholderName": { "Value": "莲阅", "Status": "locked" },
+  "browser.urlbar.placeholderName.private": { "Value": "莲阅", "Status": "locked" }
+  ```
+- 打包：`7z a -tzip -mx=5` 加上更严的 `-xr!` 排除（缓存 / 会话 / sqlite-wal / jumpListCache / 上述运行期文件），产出 **81 文件夹条目 / 13 层目录、140,468,172 字节（133.96 MB）**（当时不含更新器，最终包见本节末），`sha256 = 53C60A21E364C6D0D41C938C7FC929E94DC767D692C01F5CC7EF650C7947A1B4`，`7z t` → `Everything is Ok`。
+- 复测：把 zip 解压到空目录当「全新用户」冷启动 → 白外壳 + 竖直标签展开（「新标签页」「新建标签页」标题可读）+ 莲阅新标签页 + 占位符「使用 莲阅 搜索，或者输入网址」；停留 45 秒再退出，占位符不回退。
+
+### 设置页改造：账户页变「浏览器」、Feeds 移出、密度删除、色彩方案重做、网站语言裁剪
+- **账户与同步 → 「浏览器」**：`identity.fxaccounts.enabled = false`（locked）让 `account` / `accountDisabled` / `sync` 三个设置组整体隐藏；`preferences.js` 的 `CONFIG_PANES.sync` 与 `preferences.xhtml` 的 `#category-sync` 换成新消息 `lianyue-pane-browser-title` + `category-general.svg`，页面只留「默认浏览器 / 导入浏览器数据 / 配置文件 / 备份」四组；工具栏与主菜单里的 FxA 入口用 `userChrome.css` 兜底隐藏。
+  - 踩坑 1：不能整块删掉 sync pane —— 默认浏览器、导入数据、配置文件、备份都挂在这个 pane 上，删了就没地方「设为默认浏览器」。
+  - 踩坑 2：`preferences.js` 的 `init_all()` 在 settings-redesign 下会强制给 `#category-sync` 覆盖 `data-l10n-id` 与 `iconSrc`，只改 xhtml 会被盖回去（第一次改完仍是人像图标 + 空白标题）。
+  - 踩坑 3：页头 `<moz-page-header>` 需要带 `.heading` 的 Fluent 消息，`pane-general-title` 只有普通值，渲染成空字符串（只剩图标），所以新建了同时带 `.heading` / `.title` 的消息。
+- **Feeds 从设置里移出**：`WaterfoxSettingsPanes.mjs` 删掉 `paneFeeds` 的 pane 配置与 `category-feeds` 导航按钮创建块（连同按需注入的 `browser/waterfox/feeds-preferences.ftl`）。**说明**：Feeds 是 Waterfox 内置设置页、不是扩展，`about:addons` 里从来没有它，所以没法真正「搬到扩展与主题」；入口仍是工具栏的订阅按钮，只是设置页不再出现。
+- **界面密度删除**：`waterfoxAppearance.mjs` 删掉 `waterfox-density` 的 setting 与 item（`browser.uidensity` 只留 default 0），「浏览器样式」下面只剩 nova / proton / photon。
+- **色彩方案重做**：原 12 色依赖 AMO 主题 `waterfox-dynamic-theme@browserworks.org`（离线必坏、还要联网装主题），换成莲阅自带三色 —— 莲青 `#2f8f86` / 藕荷 `#b9668a` / 墨莲 `#414f5c`，纯本地 CSS 变量、不联网；同时删掉该组所有 `supportPage: "waterfox-…"`，页面上不再有跳水狐支持页的「详细了解」。
+  - 设置页链路：`waterfoxAppearance.mjs` 在文档根写内联 `--lianyue-accent*`（覆盖 `preferences.css` 的兜底值），并 `Services.prefs.addObserver("lianyue.accent.", …)`；`preferences.css` 把 `--color-accent-primary` / `--button-background-color-primary*` / `--focus-outline-color` / `--link-color*` / `--tab-selected-outline-color` 映射到这几个变量。
+  - 浏览器窗口链路：`lianyue.cfg`（AutoConfig）监听 `lianyue.accent.*`，把 `--ly-accent*` 写到 `navigator:browser` 根元素；`userChrome.css` 再映射 `--color-accent-primary`、地址栏聚焦边框、竖直标签选中底色。
+  - 踩坑：`@media (-moz-bool-pref: …)` 在这个构建里完全不评估（author sheet 和 user sheet 都插了 magenta 描边探针，截图里都没有），所以配色只能走「JS 写内联变量」。
+- **「网站语言」列表裁剪**：设置页那个语言下拉来自根 `omni.ja` 的 `res/language.properties`（287 条 `xx.accept=true`），跟语言包无关；只留 `zh-cn / zh-tw / zh-hk / en-us / en-gb / en` 六条（文件 127 字节），「添加语言」下拉不再列 180 多种语言。
+- **彻底关掉自动更新（防止被上游更新成 Waterfox）**：三层保险
+  1. `distribution\policies.json` 新增官方策略 **`DisableAppUpdate: true`**（`UpdateService` 直接短路，`about:preferences` 的更新区也消失）；
+  2. 同一份 policies 里把 `app.update.url` / `url.manual` / `url.details` 锁成空串，`app.update.enabled` / `auto` / `background.enabled` / `service.enabled` / `staging.enabled` / `langpack.enabled` / `checkInstallTime` 全部 `locked=false`（共 60 条 Preferences）；
+  3. `lianyue.cfg`（AutoConfig）里再加 11 条 `lockPref("app.update.*")` —— 即使有人删掉 `policies.json`，更新检查也发不出去。
+  另外确认过：便携版没有 `MozillaMaintenance` 服务、没有 Waterfox/Mozilla 计划任务（后台更新器没有注册入口），`updates\` 目录不存在，`application.ini` 的 `[AppUpdate] URL=` 为空。
+- **首启动侧栏兜底展开**：实测新解压的便携版第一次打开时侧栏是 95px 折叠态 —— 上游 `sidebar.backupState` 预置值在部分首启动路径里会被忽略，并回写成 `launcherExpanded:false, launcherWidth:47`。于是在 `lianyue.cfg`（AutoConfig）里加 `lyExpandSidebar()`：窗口 `load` 后若 launcher 仍是折叠态，调 `SidebarController._state.updateVisibility(true, true)` 展开，并用 `lianyue.sidebar.expanded` 标记「每个 profile 只做一次」——之后完全尊重用户自己的收起/展开，不会每次启动都强行展开。
+- **顺手关掉「您的浏览器正由组织管理」横幅**：出厂 `policies.json` 只是用来预置默认值，不是企业托管，所以 `preferences.js` 的 `maybeDisplayPoliciesNotice()` 直接 return，设置页顶部不再有那条灰条。
+- 重新打包：**81 文件条目 / 13 个目录，140,468,172 字节（133.96 MB）**（当时不含更新器，最终包见本节末），`sha256 = 53C60A21E364C6D0D41C938C7FC929E94DC767D692C01F5CC7EF650C7947A1B4`，`7z t` → `Everything is Ok`；zip 里的两个 `omni.ja` 与磁盘版本逐字节一致。
+- 验证：从新包解压到空目录首启动，`about:policies` 显示 `DisableAppUpdate = true`，`about:config` 里 `app.update.auto` / `app.update.background.enabled` / `app.update.checkInstallTime` 均带锁图标且为 false。
+- 验证：从 zip 解压到空目录首启动，侧栏直接是展开态（标签标题可见）；另外三色配色、语言下拉、设置页都复测过。
+- 验证：语言下拉只剩中英 6 项；设置首栏变齿轮 +「浏览器」；「浏览器样式」下无界面密度；三色配色实测（设置页聚焦框 / 按钮 / 导航胶囊 + 浏览器地址栏聚焦边框都随色切换）；Feeds 导航项消失；顶部无「由组织管理」横幅。
+
+### 莲阅更新器：0.8.4 起自带自更新（只换程序文件，绝不动 profile）
+- **为什么自己写**：Firefox / Waterfox 的更新走 MAR + Mozilla 私钥签名，重打包的产物永远验不过；而且它一更新就是把莲阅改回 Waterfox。所以上游更新器彻底关掉（三层保险，见上一节），换成自己的通道。
+- **`LianYueUpdater.exe`**（`updater\LianYueUpdater.cs`，csc + WinForms，60 KB）：
+  - `--check` 静默检查（退出码 2 = 有新版本）、`--ui` 弹对话框、`--apply <zip>` 手工套包、`--rollback` 回滚、`--version`。
+  - 只认自己的 `latest.json`（`version` / `url` / `sha256` / `size` / `pubDate` / `notes`），**校验 SHA-256**，对不上就删包报错，不碰安装目录。
+  - 替换清单硬编码跳过：`profile\`、`_updates\`、`_update_tmp\`、`_update_backup\`、`update-feed.json`、`update-skipped.txt`、`update.log`、`*.old` —— **用户的书签 / 设置 / 历史 / 密码 / 扩展一行都不写**。
+  - 被占用的文件（`lianyue.exe` 自己）先改名 `.old` 再写入；启动器下次启动时清掉 `*.old`。
+  - 更新前把程序文件备份到 `_update_backup\`，坏了可以 `--rollback`。
+  - 检查结果缓存 6 小时（`_updates\check-cache.txt`），**本地版本一变缓存立即作废**，不会「更新完还提示更新」。
+- **`lianyue.exe` 启动器重写**：启动前先 `LianYueUpdater.exe --check`，**最多等 1.5 秒**（超时就杀进程直接开浏览器，断网不会卡启动）；退出码 2 才调 `--ui` 弹窗。更新完成后由启动器继续用新文件拉起内核，避免二次启动竞态。
+- **`update-feed.json`**：更新源配置（`feed` / `enabled` / `timeoutMs` / `keepDownloads`），默认指向 `https://github.com/Leeann323/lianyue/releases/latest/download/latest.json`；仓库还没发布时 404 会被静默忽略（实测 `update.log` 里只有一行 `feed fetch failed: 404`）。
+- **`scripts\make-update-package.ps1`**：用 `robocopy` 出「只含程序文件」的更新包（排除 profile / 运行期目录 / 日志 / `*.old` / 用户自己的 `update-feed.json`），压平铺 zip，同时生成 `latest.json`（版本号读 `build-info.json`，说明文字读 `-NotesFile`）。
+  - 踩坑：PowerShell 里**逗号优先级高于 `+`**，用 `@('  "version": "' + $ver + '",')` 拼 JSON 会把值拆成独立数组元素、`-join` 后再插一层换行 → 改成 here-string 模板 + `.Replace()`。
+- 端到端验证：沙盒里把版本改成 0.8.3，用本地 `file:///` feed + 真更新包跑 `--check`（退出码 2）→ `--apply`（`replaced=67 failed=0`，版本变 0.8.4，`profile` 里的标记文件与 `prefs.js` 一字未改，`update-feed.json` 保留）→ 再 `--check`（退出码 0）。
+- 真机验证：安装目录双击 `lianyue.exe`，1.8 秒出窗口、侧栏展开、无更新源时不弹任何框；`--ui` 对话框截图确认标题 / 副标题 / 说明框 / 三个按钮排版正常（顺手去掉说明框的全选高亮：`TabStop=false` + `Select(0,0)`）。
+- 重新打包（含 `LianYueUpdater.exe` + 新 `lianyue.exe` + `update-feed.json`）：**83 文件条目 / 24 个目录，140,506,567 字节（134.00 MB）**，`sha256 = 5ED3AD0D1A29C1FF58DF76AEF909EA43BB808F8D3C820EA8BD0C4D084AD89010`，`7z t` → `Everything is Ok`。
+- 说明文档：`docs\UPDATE.md`（更新器原理 / `latest.json` 格式 / 发布流程 / 回滚 / 排错）。
+
 ## v0.8.3 — B 方案：omni.ja 全量品牌化 + 中文界面补齐
+
+### 去水狐化：界面里所有会跳到 waterfox.com 的入口全部拆掉
+- **目标**：用户点「帮助」「关于」「更新失败 → 更多信息」「隐私声明」等任何地方，都不再被送到 Waterfox 的站点。
+- **清理清单**（直接在 `browser\omni.ja` 里改写 8 个条目）：
+  - `defaults\preferences\00-general.js`：`app.support.baseURL` → 本项目仓库（「帮助」入口）
+  - `defaults\preferences\firefox-branding.js`：`app.update.url.manual` / `app.update.url.details` / `app.releaseNotesURL` / `.aboutDialog` / `.prompt` / `startup.homepage_override_url` 等 7 个 waterfox.com 链接 → 空值（点了不再跳转）
+  - `defaults\preferences\01-services.js`：`extensions.systemAddon.update.url` → 空，并关掉 systemAddon 静默更新
+  - `defaults\preferences\04-dns.js`：`network.trr.ohttp.relay_uri`（Waterfox 的 OHTTP 中继）→ 空
+  - `chrome\browser\content\browser\aboutDialog.xhtml`：底部「条款 / 隐私」两个链接删除；社区链接改指本项目；整段被注释掉的 `contributeDesc`（`buymeacoffee.com/waterfox` 捐款 + `github.com/BrowserWorks/waterfox`）删除
+  - `chrome\browser\content\browser\search\BrowserSearchEngines.json`：删掉 Waterfox 的 `wps` 引擎，所有引擎的 `urls.suggestions`（指向 `search.waterfox.com/autocomplete`）删除 → 保留 6 个引擎，地址栏建议不再回传 Waterfox
+  - `chrome\browser\content\browser\waterfox\settings\waterfoxDataCollection.mjs`：设置 →「数据收集」那页的隐私声明链接 → 本项目仓库
+  - `modules\internal\RemoteResources.sys.mjs`：广告拦截器的两个远程规则包地址（`aus.waterfox.com`）→ 空；同时在 `lianyue.cfg` 里 `waterfox.blocker.remoteResourcesEnabled = false`，只用随包内置规则，不再连 waterfox 服务器
+- **复查**：全量扫描两个 jar 的文本条目（js / mjs / xhtml / ftl / properties / html / css / json），含 `waterfox|browserworks` 的 URL 从 17 个降到 **1 个**：`about:buildconfig` 里的 SourceStamp 提交链接（MPL-2.0 要求的源码溯源，只在「构建信息」页显示，不会主动弹出），保留。
+
+### 删掉「打开新网页后弹出来的那个界面」
+- **是什么**：Waterfox 的**大版本升级浮层**（消息 id `WATERFOX_153_UPGRADE`）。大版本第一次启动时，它会自己开一个 `about:home` 标签页，再弹一个介绍「外观 / 标签页 / 拦截器 / 搜索」的浮层；浮层标题用的是 Waterfox 自带的 Archivo 西文字体（只有拉丁字形，中文标题会掉字形、串字体 —— 看着就是「字体显示错误 / 显示不出来」）。
+- **修法**：`lianyue.cfg` 里锁死
+  ```js
+  lockPref("browser.startup.upgradeDialog.enabled", false);
+  lockPref("browser.startup.upgradeDialog.version", 999);
+  ```
+  前者关开关，后者把「已展示过的版本号」顶到 999，将来 Waterfox 再抬版本也不会重弹。
+- **代码位置**：`modules\BrowserGlue.sys.mjs` 的 `_maybeShowDefaultBrowserPrompt()` → `_showUpgradeDialog()`，`WaterfoxUpgradeMessage.enabled` 读的就是上面那个 pref；`DIALOG_VERSION = 153`。
+
+### 字体：这一版没有改动任何字体设置
+- 复查结果：`chrome\userChrome.css` 与 `newtab.css` 里没有 `font-family`；两个 jar 的 zh-CN 语言包共 11,997 条 l10n id，与界面里实际用到的 `data-l10n-id` 一一对得上（只差 3 条：`about:buildconfig` / `safeMode` / iCloud 密码弹窗，平时看不到），没有「中文为空」的条目。
+- 实测标签页右键菜单 15 项（含「关闭标签页(C)」「刷新标签页(R)」「批量关闭标签页(M)」…）全部正常显示。所以「关闭标签页字体显示不出来」不是 l10n 缺字，最可能是上面那个升级浮层的排版/字体问题 —— 它现在已经被整个关掉了。
+
+### 设置页：删掉「版本更新」，页面风格只留「跟随系统」
+- **版本更新整段消失**：`about:preferences#about` 里那一整块（当前版本状态、安装方式、自动下载/检查更新、更新历史）是 `preferences\config\about-firefox.mjs` 注册的 `updates` 组。**不能删注册**——`preferences.xhtml` 里有 hidden 占位 `<html:setting-group groupid="updates">`，`SettingGroupManager.get("updates")` 找不到会 throw，整页渲染失败（之前把 `appearance` 组删掉就遇到过整页空白）。所以改成在 `chrome\browser\skin\classic\browser\preferences\preferences.css` 追加：
+  ```css
+  setting-group[groupid="updates"] { display: none !important; }
+  ```
+  实测「关于莲阅」页只剩「莲阅支持 / 获取帮助」。副作用：这一页不再显示版本号（版本号在「帮助 → 关于莲阅」和 `about:support` 里仍然可见）。
+- **页面风格只剩跟随系统**：界面上原来有两个三选一的「明暗风格」控件，现在都拆掉，默认一律跟随系统。
+  1. Firefox 的「网站外观」（自动 / 浅色 / 深色，写 `layout.css.prefers-color-scheme.content-override`）：`preferences\config\appearance.mjs` 里删掉 `control: "moz-visual-picker"` 那个 item（5820 → 4591 字节），保留 `appearance` 组的注册（否则同样整页崩）。
+  2. Waterfox 的「主题模式」（系统主题 / 亮色模式 / 暗色模式，写 `browser.theme.waterfox.mode`）：`waterfox\settings\waterfoxAppearance.mjs` 里删掉 `waterfox-theme-mode` item（16522 → 16197 字节），同一个组里的「主题配色」色板（默认 / 烟灰 / 灰白 / 太阳 / …12 色）保留，仍可选。
+- **默认值也钉在跟随系统**（`distribution\policies.json`，locked）：
+  ```json
+  "browser.theme.content-theme": 2,                            // 网页跟随系统明暗（关键开关）
+  "layout.css.prefers-color-scheme.content-override": 2,        // 网站外观 = 跟随系统
+  "browser.theme.toolbar-theme": 1                              // 外壳永远浅色（莲阅白）
+  ```
+  `browser.theme.waterfox.mode` 不写用户值，它的默认值就是 `"system"`（`WaterfoxThemeColors` 里 `DEFAULT_MODE = "system"`），没选中任何配色时连 Waterfox 动态主题都不挂载，完全走原厂默认。
+- **文案跟着改**：`localization\{zh-CN,en-US}\browser\waterfox\appearance.ftl` 里「色彩方案」的说明原来写着「…以及是否跟随系统改变主题」（控件没了，话说一半），改成「选择莲阅的色彩方案；明暗始终跟随系统。」
+- **白天/黑天实测**（`prefers-color-scheme` 测试页，改 `HKCU\...\Themes\Personalize\AppsUseLightTheme` 后广播 `WM_SETTINGCHANGE` 再冷启动）：
+  - 系统深色（`AppsUseLightTheme=0`）→ 网页显示 **DARK 深色页面**，外壳（标签栏 / 工具栏 / 地址栏）仍是莲阅白；
+  - 系统浅色（`AppsUseLightTheme=1`）→ 网页显示 **LIGHT 浅色页面**，外壳同样白色；
+  - `about:` / `chrome://` 内部页（设置页等）在系统深色下仍保持白底黑字，靠 `profile\chrome\userContent.css` 的 `:root { color-scheme: light !important; }`（配合 policies 里已开的 `toolkit.legacyUserProfileCustomizations.stylesheets`）。
+- **下次构建不复发**：新增 `scripts\apply-omni-overrides.ps1` + `overrides\omni\`（存 4 个改好的文件 + CSS 追加规则），对任意 `browser\omni.ja` 重放同样的改动；改完记得删 `<profile>\startupCache`，否则旧 JS 模块还在缓存里。
 
 ### 首页：解压到别的目录不再变死页面
 - **问题**：`distribution\policies.json` 里 `browser.startup.homepage` 被写成了**构建机的绝对路径** `file:///D:/English_Road/.../dist/LianYue-0.8.3/newtab/newtab.html`，而且是 `locked`。别人把 zip 解压到任何别的目录，这个路径不存在 → 开窗就是错误页，且因为被锁定，用户改不回来。
