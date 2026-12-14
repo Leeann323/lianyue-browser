@@ -11,13 +11,83 @@ const editBtn = document.getElementById("editBtn");
 const hasSearchApi =
   typeof browser !== "undefined" && browser && browser.search && browser.search.search;
 
+/* ---------------- 搜索引擎切换 ---------------- */
+const engineBar = document.getElementById("engines");
+const HIDDEN_ENGINES = new Set(["Ecosia"]); // Ecosia 现在会把搜索重定向到必应，不再展示
+let engineList = [];
+let currentEngine = "";
+
+async function getEngines() {
+  if (typeof browser === "undefined" || !browser.search || !browser.search.get) {
+    return [];
+  }
+  try {
+    const list = await browser.search.get();
+    return (list || []).filter(e => !HIDDEN_ENGINES.has(e.name));
+  } catch (e) {
+    return [];
+  }
+}
+
+/* 扩展没有改默认引擎的 API：发一个 .invalid 请求，由 lianyue.cfg 里的桥拦截并
+ * 真正调用 SearchService.setDefault；然后轮询确认结果。 */
+async function applyDefaultEngine(name) {
+  try {
+    fetch("https://lianyue-search.invalid/set-engine?name=" + encodeURIComponent(name), {
+      mode: "no-cors",
+      cache: "no-store",
+    }).catch(() => {});
+  } catch (e) {}
+  for (let i = 0; i < 20; i++) {
+    await new Promise(r => setTimeout(r, 120));
+    const list = await getEngines();
+    if (list.some(e => e.name === name && e.isDefault)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function renderEngines() {
+  if (!engineBar) return;
+  engineBar.textContent = "";
+  engineList.forEach(eng => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "eng" + (eng.name === currentEngine ? " active" : "");
+    btn.textContent = eng.name;
+    btn.title = "设为默认搜索引擎：" + eng.name;
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", eng.name === currentEngine ? "true" : "false");
+    btn.addEventListener("click", async () => {
+      if (eng.name === currentEngine || btn.disabled) return;
+      currentEngine = eng.name;
+      renderEngines();
+      await applyDefaultEngine(eng.name);
+      await refreshEngines();
+    });
+    engineBar.appendChild(btn);
+  });
+}
+
+async function refreshEngines() {
+  const list = await getEngines();
+  if (!list.length) return;
+  engineList = list;
+  const def = engineList.find(e => e.isDefault);
+  if (def) currentEngine = def.name;
+  renderEngines();
+}
+
 /* ---------------- 搜索 ---------------- */
 async function search(raw) {
   const q = String(raw || "").trim();
   if (!q) return true;
   if (hasSearchApi) {
     try {
-      await browser.search.search({ query: q, disposition: "CURRENT_TAB" });
+      const props = { query: q, disposition: "CURRENT_TAB" };
+      if (currentEngine) props.engine = currentEngine;
+      await browser.search.search(props);
       return true;
     } catch (e) {}
   }
@@ -28,7 +98,9 @@ function goSearch(q) {
   // 兜底：browser.search 不可用时再试一次 API，仍失败就停在原地（不再硬编码必应）
   if (!q.trim()) return;
   if (typeof browser !== "undefined" && browser.search && browser.search.search) {
-    browser.search.search({ query: q.trim(), disposition: "CURRENT_TAB" }).catch(() => {});
+    const props = { query: q.trim(), disposition: "CURRENT_TAB" };
+    if (currentEngine) props.engine = currentEngine;
+    browser.search.search(props).catch(() => {});
   }
 }
 
@@ -173,3 +245,11 @@ if (grid) {
     }
   });
 }
+
+
+/* ---------------- 初始化搜索引擎切换 ---------------- */
+refreshEngines();
+window.addEventListener("focus", refreshEngines);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshEngines();
+});
