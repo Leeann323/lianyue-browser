@@ -12,9 +12,6 @@
     "OverrideFirstRunPage": "",
     "OverridePostUpdatePage": "",
     "SearchBar": "unified",
-    "SearchEngines": {
-      "Default": "莲阅"
-    },
     "EnableTrackingProtection": {
       "Value": true,
       "Locked": true,
