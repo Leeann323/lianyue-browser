@@ -2387,3 +2387,46 @@ security-privacy-issue-warning-proxy-autodetection =
 lianyue-pane-browser-title = Browser
     .heading = Browser
     .title = Browser
+
+# LianYue: search engine switcher card on the Privacy pane
+lianyue-search-card-title = Default search engine
+lianyue-search-card-note = Switching here or on the homepage updates the address bar, homepage search and private windows
+
+# LianYue: read-only privacy status card on the Privacy pane
+lianyue-privacy-card-title = Privacy status
+lianyue-privacy-card-note = Read-only · reflects the current settings
+lianyue-privacy-label-tracking = Enhanced Tracking Protection
+lianyue-privacy-value-tracking-standard = On (Standard)
+lianyue-privacy-value-tracking-strict = On (Strict)
+lianyue-privacy-value-tracking-custom = On (Custom)
+lianyue-privacy-value-tracking-off = Off
+lianyue-privacy-label-cookies = Cookies and cross-site tracking
+lianyue-privacy-value-cookies-all = Block all
+lianyue-privacy-value-cookies-partition = Reject trackers and partition cross-site cookies
+lianyue-privacy-value-cookies-trackers = Block known trackers only
+lianyue-privacy-value-cookies-none = Unrestricted
+lianyue-privacy-label-https = HTTPS-Only Mode
+lianyue-privacy-label-dnt = Do Not Track / GPC
+lianyue-privacy-value-dnt-on = Privacy signal sent
+lianyue-privacy-value-dnt-off = Not sent
+lianyue-privacy-value-on = On
+lianyue-privacy-value-off = Off
+lianyue-privacy-label-passwords = Save passwords
+lianyue-privacy-value-passwords-on = On
+lianyue-privacy-value-passwords-off = Off
+lianyue-privacy-label-telemetry = Telemetry and data reporting
+lianyue-privacy-value-telemetry-on = On
+lianyue-privacy-value-telemetry-off = Off
+lianyue-privacy-label-update = Automatic updates
+lianyue-privacy-value-update-on = On
+lianyue-privacy-value-update-off = Off (manual releases)
+lianyue-privacy-label-extensions = Extension installs
+lianyue-privacy-value-extensions-locked = Built-in LianYue extension only
+
+# LianYue: version info on the About pane
+lianyue-about-group =
+    .label = LianYue
+    .description = Version and engine information
+lianyue-about-version-row =
+    .label = LianYue version { $version }
+    .description = Gecko engine { $gecko } · manual releases
