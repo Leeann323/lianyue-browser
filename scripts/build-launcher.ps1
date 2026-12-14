@@ -1,6 +1,6 @@
 ﻿# 编译 + rcedit + 部署 lianyue.exe（启动器）
 #   powershell -File scripts\build-launcher.ps1
-#   powershell -File scripts\build-launcher.ps1 -App D:\English_Road\LianYue-0.8.5-win64
+#   powershell -File scripts\build-launcher.ps1 -App D:\English_Road\LianYue-0.9-win64
 param(
   [string]$App = '',
   [string]$Version = ''
