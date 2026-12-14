@@ -13,7 +13,7 @@
     "OverridePostUpdatePage": "",
     "SearchBar": "unified",
     "SearchEngines": {
-      "Default": "Bing"
+      "Default": "莲阅"
     },
     "EnableTrackingProtection": {
       "Value": true,
@@ -286,6 +286,14 @@
       "app.update.checkInstallTime": {
         "Value": false,
         "Status": "locked"
+      }
+    },
+    "ExtensionSettings": {
+      "*": {
+        "installation_mode": "blocked"
+      },
+      "lianyue@lianyue.local": {
+        "installation_mode": "allowed"
       }
     }
   }
