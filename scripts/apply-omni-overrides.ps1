@@ -20,6 +20,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $srcDir = Join-Path $root "overrides\omni"
 
 $map = [ordered]@{
+  "about-firefox.mjs"                 = "chrome/browser/content/browser/preferences/config/about-firefox.mjs"
   "waterfoxAppearance.mjs"            = "chrome/browser/content/browser/waterfox/settings/waterfoxAppearance.mjs"
   "WaterfoxSettingsPanes.mjs"         = "chrome/browser/content/browser/waterfox/settings/WaterfoxSettingsPanes.mjs"
   "preferences.js"                    = "chrome/browser/content/browser/preferences/preferences.js"
@@ -143,6 +144,88 @@ if ($css -notmatch '--lianyue-accent') {
   Write-Output "appended accent palette rules to preferences.css"
 } else {
   Write-Output "accent palette rules already present"
+}
+
+# LianYue: cards on the Privacy / About panes, and hide the default search engine
+# switcher from the Search pane (switcher now lives on the homepage and Privacy pane).
+$lyCardsRule = @"
+
+/* LianYue: default search engine switching moved to homepage + Privacy pane. */
+setting-group[groupid="defaultEngine"] { display: none !important; }
+
+/* LianYue: read-only cards (search engine switcher + privacy status). */
+.lianyue-card {
+  margin: 16px 0 8px;
+  padding: 16px 18px;
+  background: var(--background-color-box, #ffffff);
+  border: 1px solid var(--border-color, #cfd4da);
+  border-radius: 8px;
+  color: var(--text-color, #15141a);
+}
+.lianyue-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.lianyue-card-title {
+  margin: 0;
+  font-size: 1.12em;
+  font-weight: 600;
+}
+.lianyue-card-note {
+  color: var(--text-color-deemphasized, #5b5b66);
+  font-size: 0.9em;
+}
+.lianyue-rows {
+  display: grid;
+  gap: 2px;
+}
+.lianyue-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-color-subtle, rgba(0, 0, 0, 0.08));
+}
+.lianyue-row:first-child { border-top: 0; }
+.lianyue-key { color: var(--text-color-deemphasized, #4b4b57); }
+.lianyue-val { font-weight: 500; text-align: end; }
+.lianyue-engines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lianyue-engine-btn {
+  font: inherit;
+  font-size: 0.95em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #93a2b0);
+  background: var(--background-color-box, #ffffff);
+  color: var(--text-color, #1f2937);
+  cursor: pointer;
+}
+.lianyue-engine-btn:hover {
+  border-color: #2f8f86;
+  color: #2f8f86;
+}
+.lianyue-engine-btn.active {
+  background: #2f8f86;
+  border-color: #2f8f86;
+  color: #ffffff;
+  font-weight: 600;
+}
+.lianyue-engine-btn:disabled { opacity: 0.6; cursor: default; }
+"@
+$css = Get-ZipText $Jar $cssEntry
+if ($css -notmatch '\.lianyue-card') {
+  Set-ZipEntry $Jar $cssEntry ([System.Text.Encoding]::UTF8.GetBytes($css + $lyCardsRule))
+  Write-Output "appended LianYue card/search CSS to preferences.css"
+} else {
+  Write-Output "LianYue card/search CSS already present"
 }
 
 Write-Output "done. delete <profile>\startupCache afterwards so the new modules are picked up."
