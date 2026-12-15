@@ -50,6 +50,24 @@
 
     <div id="engines" class="engines" role="radiogroup" aria-label="默认搜索引擎"></div>
 
+    <section id="enginePanel" class="engine-panel" hidden>
+      <div class="ep-head">
+        <span class="ep-title">管理主页搜索引擎</span>
+        <button id="epClose" type="button" class="ep-close">完成</button>
+      </div>
+      <ul id="epList" class="ep-list"></ul>
+      <div class="ep-add">
+        <input id="epName" type="text" placeholder="名称，例如：知乎" spellcheck="false" autocomplete="off">
+        <input id="epUrl" type="text" placeholder="搜索网址，例如 https://www.zhihu.com/search?q=%s" spellcheck="false" autocomplete="off">
+        <button id="epAdd" type="button">添加</button>
+      </div>
+      <div id="epMsg" class="ep-msg" role="status"></div>
+      <div class="ep-hint">网址里的 %s 会替换成搜索词；没写 %s 会自动在末尾补 ?q=。自定义引擎只在主页搜索框使用，点内置引擎会同时切换浏览器默认引擎。</div>
+      <div class="ep-foot">
+        <button id="epReset" type="button">恢复默认显示与顺序</button>
+      </div>
+    </section>
+
     <nav class="grid" id="grid"></nav>
 
     <div class="editbar">
