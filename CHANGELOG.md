@@ -46,8 +46,13 @@
 - 中英文 FTL（`zh-CN/en-US-preferences.ftl`）补齐以上全部字符串；`apply-omni-overrides.ps1` 补上 `about-firefox.mjs` 映射与卡片 CSS（幂等）。
 - 出厂 `profile\prefs.js` 清掉旧 4 插件残留（`installedDistroAddon.*`、旧 `uuids` 条目、工具栏残留按钮、旧 `sidebar.installed.extensions`）、删掉旧的 `browser.urlbar.placeholderName=Qwant` 与失效的 `browser.policies.runOncePerModification.setDefaultSearchEngine="莲阅"`；`build-info.json` notes 改成准确描述。
 
+### 0.9.1 修补 2：主页搜索框文字跟随引擎 + 表单字体根因 + 隐私窗口默认引擎
+- **主页搜索框占位文字现在跟随默认引擎**：原来 `newtab.html` 里写死 `placeholder="莲阅搜索"`，切换引擎后搜索框还是显示「莲阅搜索」；现在 `newtab.js` 在渲染/切换引擎时把占位文字更新为「使用 <引擎名> 搜索」（拿不到引擎列表时兜底「莲阅搜索」）。
+- **字体显示不出来的根因**：`<input>` / `<button>` 是表单控件，Gecko 默认不继承页面字体（走系统 `-moz-field` / 按钮默认字体），而页面字体栈第一位又是 macOS 专用的 `-apple-system`；占位文字和引擎按钮可能落到不含对应字形的回退字体上。修复：字体栈改为 `"Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif`，并在 CSS 里给 `#q`、`.engines .eng`、`.editbar button` 显式 `font: inherit`。
+- **隐私窗口默认引擎不一致**：Firefox 默认 `browser.search.separatePrivateDefault=true`（隐私窗口单独用另一套默认引擎）。之前切换只改了普通窗口默认引擎，隐私窗口仍用旧引擎（搜索框/按钮文案和实际引擎都不一致）。修复：`lianyue.cfg` 里 `lockPref("browser.search.separatePrivateDefault", false)`，让隐私窗口共用同一默认引擎；同时在搜索切换桥和隐私页卡片切换时同步 `browser.urlbar.placeholderName.private`，启动时也做一次同步。
+
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,471,445 字节（133.96 MB）**，`sha256 = 97C626A242D7A4358B4014CEC779DD604A82533571A48E285DC786020DD0CE73`，`7z t` → `Everything is Ok`
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,471,996 字节（133.96 MB）**，`sha256 = D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A`，`7z t` → `Everything is Ok`
 - 冷启动实测：莲阅新标签页带引擎切换条（Bing 高亮）+ 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎 `defaultEngineId=bing`；设置隐私页显示搜索引擎卡片（切 DuckDuckGo 后 `search.json` 变为 ddg）、只读隐私状态卡片 8 行；关于页显示「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏、添加搜索引擎按钮仍可见；控制台无 JS 报错
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
