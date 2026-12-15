@@ -48,6 +48,15 @@ async function applyDefaultEngine(name) {
   return false;
 }
 
+const DEFAULT_PLACEHOLDER = input ? input.placeholder || "莲阅搜索" : "莲阅搜索";
+
+function updatePlaceholder() {
+  if (!input) return;
+  const text = currentEngine ? "使用 " + currentEngine + " 搜索" : DEFAULT_PLACEHOLDER;
+  if (input.placeholder !== text) input.placeholder = text;
+  input.setAttribute("aria-label", text);
+}
+
 function renderEngines() {
   if (!engineBar) return;
   engineBar.textContent = "";
@@ -62,6 +71,7 @@ function renderEngines() {
     btn.addEventListener("click", async () => {
       if (eng.name === currentEngine || btn.disabled) return;
       currentEngine = eng.name;
+      updatePlaceholder();
       renderEngines();
       await applyDefaultEngine(eng.name);
       await refreshEngines();
@@ -76,6 +86,7 @@ async function refreshEngines() {
   engineList = list;
   const def = engineList.find(e => e.isDefault);
   if (def) currentEngine = def.name;
+  updatePlaceholder();
   renderEngines();
 }
 
@@ -248,6 +259,7 @@ if (grid) {
 
 
 /* ---------------- 初始化搜索引擎切换 ---------------- */
+updatePlaceholder();
 refreshEngines();
 window.addEventListener("focus", refreshEngines);
 document.addEventListener("visibilitychange", () => {
