@@ -1299,6 +1299,12 @@ async function lyBuildEngineCard() {
           const reason = search.CHANGE_REASON?.USER;
           await search.setDefault(engine, reason);
           defaultName = engine.name;
+          try {
+            Services.prefs.setStringPref(
+              "browser.urlbar.placeholderName.private",
+              engine.name
+            );
+          } catch (e2) {}
         } catch (e) {}
         btn.disabled = false;
         render();
