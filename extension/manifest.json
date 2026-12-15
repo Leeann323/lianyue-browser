@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "莲阅",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "莲阅浏览器内置：纯净新标签页",
   "icons": {
     "32": "icon.svg",
