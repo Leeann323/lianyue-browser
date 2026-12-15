@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.96 MB（140,471,445 字节（133.96 MB）） | `97C626A242D7A4358B4014CEC779DD604A82533571A48E285DC786020DD0CE73` |
+| `LianYue-0.9.1-win64.zip` | 133.96 MB（140,471,996 字节（133.96 MB）） | `D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A` |
 
 ## 这一版做了什么
 
@@ -45,14 +45,22 @@
 - **隐私状态只读卡片**：隐私页实时显示跟踪保护强度、Cookie 策略、仅 HTTPS、DNT/GPC、保存密码、遥测、自动更新、扩展安装策略 8 项当前状态。
 - **关于页显示莲阅版本**：关于页首组显示「莲阅版本 0.9.1」与「内核 Gecko 153.8.0 · 作者手动发版」。
 
+
+### 6. 主页搜索框文字跟随引擎 + 表单字体修复 + 隐私窗口默认引擎
+
+- **主页搜索框占位文字跟随默认引擎**：切换引擎后立即从「莲阅搜索」更新为「使用 DuckDuckGo 搜索」这样的文案；刷新/重新聚焦新标签页时也会重新同步。
+- **表单字体根因修复**：输入框与按钮默认不继承页面字体（Gecko 对表单控件使用系统控件字体），页面原字体栈又包含仅 macOS 有效的 `-apple-system`，导致占位文字/按钮文字可能回退到不含对应字形的字体。现改为跨平台字体栈并给输入框、引擎按钮、编辑按钮显式 `font: inherit`。
+- **隐私窗口共用默认引擎**：锁掉 `browser.search.separatePrivateDefault`，切换默认引擎时同步隐私窗口地址栏占位符（`browser.urlbar.placeholderName.private`），隐私窗口与普通窗口使用同一个引擎。
+
 ## 验证记录
 
-- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,471,445 字节（133.96 MB），sha256 `97C626A242D7A4358B4014CEC779DD604A82533571A48E285DC786020DD0CE73`）
+- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,471,996 字节（133.96 MB），sha256 `D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A`）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
 - 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
 - 启动参数 `about:preferences` 实测保持打开，不被劫持
 - 控制台无 `browser.storage is undefined` 报错；包内 `updat*` 命中 0（自动更新链路依旧不存在）
 - 新 UI 实测：主页引擎条 Bing 高亮、点 DuckDuckGo 后 `search.json` `defaultEngineId=ddg`；隐私页卡片可见且点击可切换；隐私状态卡片 8 行；关于页「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏而「添加搜索引擎」按钮可见
+- 修补 2 实测：切换 DuckDuckGo 后主页搜索框占位文字变为「使用 DuckDuckGo 搜索」；`placeholderName.private` 同步为 DuckDuckGo；`browser.search.separatePrivateDefault` 锁定 false；冷启动 Bing 时占位文字为「使用 Bing 搜索」；控制台无 JS 报错
 
 ## 怎么升级到新版本（手动）
 
