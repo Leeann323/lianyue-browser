@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.96 MB（140,471,996 字节（133.96 MB）） | `D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A` |
+| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,475,819 字节（133.97 MB）） | `1531E2332151FFB621B1D93AD659287B2282FCCA8931B61592148580EA246A94` |
 
 ## 这一版做了什么
 
@@ -52,15 +52,27 @@
 - **表单字体根因修复**：输入框与按钮默认不继承页面字体（Gecko 对表单控件使用系统控件字体），页面原字体栈又包含仅 macOS 有效的 `-apple-system`，导致占位文字/按钮文字可能回退到不含对应字形的字体。现改为跨平台字体栈并给输入框、引擎按钮、编辑按钮显式 `font: inherit`。
 - **隐私窗口共用默认引擎**：锁掉 `browser.search.separatePrivateDefault`，切换默认引擎时同步隐私窗口地址栏占位符（`browser.urlbar.placeholderName.private`），隐私窗口与普通窗口使用同一个引擎。
 
+### 7. 主页搜索引擎按钮可自由管理
+
+- **主页「⚙ 管理」面板**：主页引擎切换条末尾新增「⚙ 管理」按钮，点开后可以：
+  - 用 ▲ / ▼ 调整引擎按钮顺序；
+  - 对内置引擎点「隐藏 / 显示」（被隐藏的引擎仍保留在面板里，随时可恢复显示）；
+  - 「添加」自定义搜索引擎（填名称 + 搜索网址，`%s` 或 `{q}` 代表搜索词；没写占位符会自动在末尾补 `?q=`）；
+  - 自定义引擎支持「编辑 / 删除」；
+  - 「恢复默认显示与顺序」一键还原（自定义引擎保留）。
+- **配置保存在主页 `localStorage`（`ly_engines_v1`）**：不影响浏览器真实引擎列表；内置引擎点选仍走 `lianyue.cfg` 桥调用 `SearchService.setDefault()` 切换浏览器默认引擎，自定义引擎只在主页搜索框使用（直接按模板网址在当前标签页打开结果）。
+- 默认仍隐藏 Ecosia（会 301 到必应），但可在面板里重新显示。
+
 ## 验证记录
 
-- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,471,996 字节（133.96 MB），sha256 `D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A`）
+- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,475,819 字节（133.97 MB），sha256 `1531E2332151FFB621B1D93AD659287B2282FCCA8931B61592148580EA246A94`）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
 - 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
 - 启动参数 `about:preferences` 实测保持打开，不被劫持
 - 控制台无 `browser.storage is undefined` 报错；包内 `updat*` 命中 0（自动更新链路依旧不存在）
 - 新 UI 实测：主页引擎条 Bing 高亮、点 DuckDuckGo 后 `search.json` `defaultEngineId=ddg`；隐私页卡片可见且点击可切换；隐私状态卡片 8 行；关于页「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏而「添加搜索引擎」按钮可见
 - 修补 2 实测：切换 DuckDuckGo 后主页搜索框占位文字变为「使用 DuckDuckGo 搜索」；`placeholderName.private` 同步为 DuckDuckGo；`browser.search.separatePrivateDefault` 锁定 false；冷启动 Bing 时占位文字为「使用 Bing 搜索」；控制台无 JS 报错
+- 修补 3 实测：主页点「⚙ 管理」打开面板；添加自定义引擎「知乎」（https://www.zhihu.com/search?q=%s）成功；点「隐藏」Google 后主页胶囊立即消失；▲ 调整顺序后胶囊顺序同步；点「知乎」胶囊后主页占位文字变为「使用 知乎 搜索」且面板当前项高亮同步；面板内自定义引擎可编辑/删除；控制台无 JS 报错
 
 ## 怎么升级到新版本（手动）
 
