@@ -51,8 +51,13 @@
 - **字体显示不出来的根因**：`<input>` / `<button>` 是表单控件，Gecko 默认不继承页面字体（走系统 `-moz-field` / 按钮默认字体），而页面字体栈第一位又是 macOS 专用的 `-apple-system`；占位文字和引擎按钮可能落到不含对应字形的回退字体上。修复：字体栈改为 `"Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif`，并在 CSS 里给 `#q`、`.engines .eng`、`.editbar button` 显式 `font: inherit`。
 - **隐私窗口默认引擎不一致**：Firefox 默认 `browser.search.separatePrivateDefault=true`（隐私窗口单独用另一套默认引擎）。之前切换只改了普通窗口默认引擎，隐私窗口仍用旧引擎（搜索框/按钮文案和实际引擎都不一致）。修复：`lianyue.cfg` 里 `lockPref("browser.search.separatePrivateDefault", false)`，让隐私窗口共用同一默认引擎；同时在搜索切换桥和隐私页卡片切换时同步 `browser.urlbar.placeholderName.private`，启动时也做一次同步。
 
+### 0.9.1 修补 3：主页搜索引擎按钮可自由管理（隐藏/显示、排序、自定义）
+- **主页「⚙ 管理」面板**：主页引擎切换条末尾新增「⚙ 管理」按钮，可对内置引擎点「隐藏 / 显示」、用 ▲▼ 调整按钮顺序、添加自定义搜索引擎（名称 + 搜索网址，`%s`/`{q}` 代表搜索词，未写占位符自动追加 `?q=`）、编辑/删除自定义引擎，以及「恢复默认显示与顺序」（自定义引擎保留）。
+- **配置存主页 `localStorage`（`ly_engines_v1`）**：隐藏列表、排序、自定义引擎都只影响主页按钮条，不动浏览器真实引擎列表；点内置引擎仍通过 `lianyue.cfg` 桥切换 `SearchService` 默认引擎，自定义引擎只在主页搜索框使用（按模板网址在当前标签页打开）。
+- **版本**：插件 manifest 0.3.1 → 0.3.2；`newtab.html` 增管理面板结构，`newtab.css` 增管理面板样式（含 forced-colors 兜底），`newtab.js` 增引擎配置读写、排序/隐藏、自定义引擎增删改、自定义引擎搜索模板。
+
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,471,996 字节（133.96 MB）**，`sha256 = D2B86286DAF40FADB4FF9FB1AF476A22F4146006F913194BEAC22300C15C086A`，`7z t` → `Everything is Ok`
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,475,819 字节（133.97 MB）**，`sha256 = 1531E2332151FFB621B1D93AD659287B2282FCCA8931B61592148580EA246A94`，`7z t` → `Everything is Ok`
 - 冷启动实测：莲阅新标签页带引擎切换条（Bing 高亮）+ 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎 `defaultEngineId=bing`；设置隐私页显示搜索引擎卡片（切 DuckDuckGo 后 `search.json` 变为 ddg）、只读隐私状态卡片 8 行；关于页显示「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏、添加搜索引擎按钮仍可见；控制台无 JS 报错
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
