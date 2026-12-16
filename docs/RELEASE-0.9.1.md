@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,477,666 字节（133.97 MB）） | `343481B7371C235CB6346E1D03CB086ADD21AA787396080870B353B5790FE4C6` |
+| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,423,087 字节（133.92 MB）） | `AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A` |
 
 ## 这一版做了什么
 
@@ -70,9 +70,21 @@
 - **常用引擎一键添加**：主页管理面板新增「常用：百度 / 搜狗 / 360搜索 / 知乎 / B站 / 微博 / 豆瓣 / 淘宝 / 维基百科」预设按钮，点一下即以正确搜索地址添加（同名会提示）。
 - 插件 manifest 0.3.2 → 0.3.3。
 
+### 9. 隐私浏览页重做 + 去掉隐私图标里的 Waterfox 商标
+
+- **隐私浏览页（about:privatebrowsing）重做画风**：整页换成莲阅浅莲青风格 —— 浅青白渐变背景 + 柔和径向光晕；原紫色 mask 图标换成 84px 原创莲花 logo（`pbm-logo.svg`）；标语「不在设备上留痕迹」改为清晰深色；搜索框改为白色圆角卡片（边框 `#b9cfca`，聚焦莲青 `#2f8f86`）；底部说明改为白色圆角卡片并隐藏重复标题；隐藏推广位；大号狐狸尾巴剪影（`fox-tail.svg`）换成柔和莲瓣水印。原文件在 Nova 下白底白字、深蓝紫搜索条、紫色图标的问题一并消失。
+- **隐私标签页 favicon**：`chrome/browser/skin/classic/browser/privatebrowsing/favicon.svg` 换成莲阅 jade 圆底 + 白莲花（16×16 同款），标签上不再出现 Waterfox 图标。
+- **图标里的 Waterfox 商标清理**：
+  - `browser\VisualElements\PrivateBrowsing_150.png` / `PrivateBrowsing_70.png`（隐私窗口任务栏/窗口图标）：原来是在紫色 mask 里嵌了青色 Waterfox「W」，重绘为 jade 渐变圆角底 + 白色莲花；
+  - `browser\VisualElements\VisualElements_150.png` / `VisualElements_70.png`（普通窗口/快捷方式图标）：原来只有 Waterfox「W」，重绘为深色圆角底 + 青蓝渐变莲花；
+  - `chrome/toolkit/skin/classic/global/icons/indicator-private-browsing.svg`（工具栏隐私指示图标）：去紫色 `#8000D7`，改为莲青渐变圆底 + 白色 mask；
+  - `chrome/browser/skin/classic/browser/privatebrowsing/fox-tail.svg`（隐私页大号装饰剪影）：替换为莲瓣水印。
+- **隐私窗口外壳沿用莲阅白壳**：Waterfox/Lepton 默认开启 `userChrome.theme.private`，用 `:root[privatebrowsingmode="temporary"]` 的 `!important` 令牌把隐私窗口变成紫底紫框（侧栏底部 `#322560`、地址栏聚焦环紫色 `rgb(172,112,255)`、菜单深紫）。`userChrome.css` 用带 id 的高优先级选择器把隐私窗口的 `--toolbar-bgcolor` / `--lwt-accent-color` / `--focus-outline-color` / `--menu-*` 等令牌钉回莲阅白 + 莲青，并在隐私窗口内同样强制面板/菜单为浅色令牌。
+- **打包与仓库同步**：`apply-omni-overrides.ps1` 增加上述 4 个隐私页文件与工具包隐私指示图标映射；`sync-091e.py` 的 overrides 同步后缀补上 `.svg`，使 4 个新 SVG 也进入 GitHub 仓库。
+
 ## 验证记录
 
-- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,477,666 字节（133.97 MB），sha256 `343481B7371C235CB6346E1D03CB086ADD21AA787396080870B353B5790FE4C6`）
+- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,423,087 字节（133.92 MB），sha256 `AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A`）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
 - 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
 - 启动参数 `about:preferences` 实测保持打开，不被劫持
@@ -81,6 +93,7 @@
 - 修补 2 实测：切换 DuckDuckGo 后主页搜索框占位文字变为「使用 DuckDuckGo 搜索」；`placeholderName.private` 同步为 DuckDuckGo；`browser.search.separatePrivateDefault` 锁定 false；冷启动 Bing 时占位文字为「使用 Bing 搜索」；控制台无 JS 报错
 - 修补 3 实测：主页点「⚙ 管理」打开面板；添加自定义引擎「知乎」（https://www.zhihu.com/search?q=%s）成功；点「隐藏」Google 后主页胶囊立即消失；▲ 调整顺序后胶囊顺序同步；点「知乎」胶囊后主页占位文字变为「使用 知乎 搜索」且面板当前项高亮同步；面板内自定义引擎可编辑/删除；控制台无 JS 报错
 - 修补 4 实测：搜索引擎下拉菜单（Qwant/Bing/DuckDuckGo/Ecosia/Google/Mojeek + Bookmarks/Tabs/History/Actions/Settings）文字恢复深色清晰可读；管理面板「常用」一键添加百度得到 `https://www.baidu.com/s?wd=%s`；只填 `https://www.baidu.com` 也自动纠正为同一搜索地址；填 `https://example.com`（无 %s）被拒绝并提示；点百度胶囊后主页占位符变为「使用 百度 搜索」
+- 修补 5 实测：`-private-window about:privatebrowsing` 截图确认新隐私页为浅莲青设计（莲花 logo + 深色标语 + 白色搜索框 + 白色说明卡片 + 无狐狸尾巴剪影），文字清晰可读；隐私窗口侧栏底部与菜单恢复莲阅白壳、地址栏聚焦环为莲青；标签页 favicon 为莲阅 jade 莲花；`browser\VisualElements\PrivateBrowsing_*.png` 与 `VisualElements_*.png` 已换成原创莲花图标且不再含 Waterfox「W」；`7z t` 通过（75 文件 / 13 目录）
 
 ## 怎么升级到新版本（手动）
 
