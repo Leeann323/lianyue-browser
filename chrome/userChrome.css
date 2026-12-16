@@ -161,6 +161,12 @@ menupopup,
   --panel-background: #ffffff !important;
   --panel-color: #1f2328 !important;
   --panel-list-color: #1f2328 !important;
+  --menu-background-color: #ffffff !important;
+  --menu-color: #1f2328 !important;
+  --menu-border-color: var(--ly-border) !important;
+  --menuitem-hover-background-color: #eef5f4 !important;
+  --menuitem-disabled-hover-background-color: transparent !important;
+  --menu-disabled-color: #98a2ad !important;
 }
 
 /* ===========================================================
@@ -267,6 +273,72 @@ menupopup,
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-background {
   background-color: var(--ly-accent-soft) !important;
   border-color: var(--ly-accent) !important;
+}
+
+/* ===========================================================
+   隐私窗口：沿用莲阅白壳（覆盖 Lepton 的紫色私密主题）
+   -----------------------------------------------------------
+   根因：Waterfox/Lepton 的 prefs-lepton.js 默认开启
+   userChrome.theme.private，它在 :root[privatebrowsingmode="temporary"]
+   上以 !important 写入一套紫色变量（--toolbar-bgcolor #322560、
+   --lwt-accent-color #19162f、--focus-outline-color rgb(172,112,255)…），
+   选择器优先级高于上面的 :root 白壳变量，于是隐私窗口的侧栏底部、
+   地址栏聚焦环、菜单都变成紫色。这里用带 id 的高优先级选择器把
+   这些令牌钉回莲阅白 + 莲青强调色。
+   =========================================================== */
+:root#main-window[privatebrowsingmode="temporary"] {
+  color-scheme: light !important;
+  --lwt-additional-images: none !important;
+  --lwt-header-image: none !important;
+  --lwt-tab-text: #1f2328 !important;
+  --lwt-text-color: #1f2328 !important;
+  --toolbar-color: #1f2328 !important;
+  --toolbar-non-lwt-textcolor: #1f2328 !important;
+  --arrowpanel-color: #1f2328 !important;
+  --focus-outline-color: var(--ly-accent) !important;
+  --toolbar-bgcolor: var(--ly-bg) !important;
+  --toolbar-background-color: var(--ly-bg) !important;
+  --toolbar-non-lwt-bgcolor: var(--ly-bg) !important;
+  --lwt-accent-color: var(--ly-bg) !important;
+  --in-content-page-background: var(--ly-bg) !important;
+  --toolbar-field-background-color: #ffffff !important;
+  --toolbar-field-focus-background-color: #ffffff !important;
+  --lwt-selected-tab-background-color: #ffffff !important;
+  --toolbarbutton-hover-background: rgba(16, 24, 40, 0.06) !important;
+  --toolbarbutton-active-background: rgba(16, 24, 40, 0.1) !important;
+  --arrowpanel-background: #ffffff !important;
+  --arrowpanel-border-color: var(--ly-border) !important;
+  --chrome-content-separator-color: var(--ly-border) !important;
+  --autocomplete-popup-hover-background: #f1f6f5 !important;
+  --autocomplete-popup-highlight-background: #dcefec !important;
+  --urlbar-box-bgcolor: rgba(47, 143, 134, 0.12) !important;
+  --menu-background-color: #ffffff !important;
+  --menu-color: #1f2328 !important;
+  --menu-border-color: var(--ly-border) !important;
+  --menuitem-hover-background-color: #eef5f4 !important;
+  --menu-disabled-color: #98a2ad !important;
+  --menuitem-disabled-hover-background-color: transparent !important;
+}
+
+/* 隐私窗口内的菜单/面板同样走浅色令牌（Lepton 在隐私窗口给 menupopup 上了深紫） */
+:root#main-window[privatebrowsingmode="temporary"] :is(panel, menupopup, #urlbar-results, #mainPopupSet) {
+  color-scheme: light !important;
+  --text-color: #1f2328 !important;
+  --text-color-deemphasized: #5b6875 !important;
+  --panel-background: #ffffff !important;
+  --panel-color: #1f2328 !important;
+  --panel-list-color: #1f2328 !important;
+  --menu-background-color: #ffffff !important;
+  --menu-color: #1f2328 !important;
+  --menu-border-color: var(--ly-border) !important;
+  --menuitem-hover-background-color: #eef5f4 !important;
+  --menuitem-disabled-hover-background-color: transparent !important;
+  --menu-disabled-color: #98a2ad !important;
+}
+
+/* 地址栏聚焦环在隐私窗口也保持莲青 */
+#urlbar[focused] {
+  outline-color: var(--ly-accent) !important;
 }
 
 /* 账户功能已停用：把残留的账户入口一并收掉 */
