@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,475,819 字节（133.97 MB）） | `1531E2332151FFB621B1D93AD659287B2282FCCA8931B61592148580EA246A94` |
+| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,477,666 字节（133.97 MB）） | `343481B7371C235CB6346E1D03CB086ADD21AA787396080870B353B5790FE4C6` |
 
 ## 这一版做了什么
 
@@ -63,9 +63,16 @@
 - **配置保存在主页 `localStorage`（`ly_engines_v1`）**：不影响浏览器真实引擎列表；内置引擎点选仍走 `lianyue.cfg` 桥调用 `SearchService.setDefault()` 切换浏览器默认引擎，自定义引擎只在主页搜索框使用（直接按模板网址在当前标签页打开结果）。
 - 默认仍隐藏 Ecosia（会 301 到必应），但可在面板里重新显示。
 
+### 8. 面板字体颜色修复 + 自定义引擎（百度）搜索地址纠正
+
+- **下拉菜单 / 面板字体发灰的根因**：`<panel>` / `<menupopup>` 在 Gecko 里按自己的 `color-scheme` 解析设计令牌（不跟随 `:root` 上强制设置的 light）。系统为深色时，面板里的 `--text-color` 仍解析成深色方案的近白前景，而莲阅的 userChrome 又把面板背景压成纯白 —— 近白字压白底，搜索引擎下拉菜单（Qwant / Bing / … / Bookmarks / Tabs / History / Actions / Settings）看起来就是「字体显示不出来」。修复：userChrome.css 给 `panel`、`menupopup`、`#urlbar-results`、`#mainPopupSet` 强制 `color-scheme: light` 并显式设定 `--text-color` / `--text-color-deemphasized` / `--panel-list-color`，文字立刻恢复为深色。
+- **添加百度后先跳首页再搜一遍的根因**：主页自定义引擎只填 `https://www.baidu.com` 这类首页地址时，原来会机械地在末尾补 `?q=`，百度不认这个参数，于是打开的是首页还得再搜一次。修复：改为「搜索模板」校验 —— 网址必须含 `%s`（或 `{q}`）才作为搜索地址；只填常见站点首页（百度 / 搜狗 / 360 / 知乎 / B站 / 微博 / 豆瓣 / 淘宝 / 京东 / 维基 / GitHub / YouTube 等）会按域名自动换成该站点的真实搜索地址（如 `https://www.baidu.com/s?wd=%s`）；其他网址不带 `%s` 时直接提示报错，不再静默跳到首页。已存在的旧自定义引擎在加载时也会自动纠正。
+- **常用引擎一键添加**：主页管理面板新增「常用：百度 / 搜狗 / 360搜索 / 知乎 / B站 / 微博 / 豆瓣 / 淘宝 / 维基百科」预设按钮，点一下即以正确搜索地址添加（同名会提示）。
+- 插件 manifest 0.3.2 → 0.3.3。
+
 ## 验证记录
 
-- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,475,819 字节（133.97 MB），sha256 `1531E2332151FFB621B1D93AD659287B2282FCCA8931B61592148580EA246A94`）
+- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,477,666 字节（133.97 MB），sha256 `343481B7371C235CB6346E1D03CB086ADD21AA787396080870B353B5790FE4C6`）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
 - 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
 - 启动参数 `about:preferences` 实测保持打开，不被劫持
@@ -73,6 +80,7 @@
 - 新 UI 实测：主页引擎条 Bing 高亮、点 DuckDuckGo 后 `search.json` `defaultEngineId=ddg`；隐私页卡片可见且点击可切换；隐私状态卡片 8 行；关于页「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏而「添加搜索引擎」按钮可见
 - 修补 2 实测：切换 DuckDuckGo 后主页搜索框占位文字变为「使用 DuckDuckGo 搜索」；`placeholderName.private` 同步为 DuckDuckGo；`browser.search.separatePrivateDefault` 锁定 false；冷启动 Bing 时占位文字为「使用 Bing 搜索」；控制台无 JS 报错
 - 修补 3 实测：主页点「⚙ 管理」打开面板；添加自定义引擎「知乎」（https://www.zhihu.com/search?q=%s）成功；点「隐藏」Google 后主页胶囊立即消失；▲ 调整顺序后胶囊顺序同步；点「知乎」胶囊后主页占位文字变为「使用 知乎 搜索」且面板当前项高亮同步；面板内自定义引擎可编辑/删除；控制台无 JS 报错
+- 修补 4 实测：搜索引擎下拉菜单（Qwant/Bing/DuckDuckGo/Ecosia/Google/Mojeek + Bookmarks/Tabs/History/Actions/Settings）文字恢复深色清晰可读；管理面板「常用」一键添加百度得到 `https://www.baidu.com/s?wd=%s`；只填 `https://www.baidu.com` 也自动纠正为同一搜索地址；填 `https://example.com`（无 %s）被拒绝并提示；点百度胶囊后主页占位符变为「使用 百度 搜索」
 
 ## 怎么升级到新版本（手动）
 
