@@ -345,6 +345,39 @@ footer {
 .ep-op.ep-text { padding: 4px 8px; }
 .ep-op.ep-del:hover { color: #b4483f; border-color: #b4483f; background: #fdf3f2; }
 
+.ep-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+.ep-preset-label {
+  font-size: 11px;
+  color: #6b7785;
+  margin-inline-end: 2px;
+}
+.ep-preset {
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  color: #2f6f5e;
+  background: #f1faf8;
+  border: 1px solid #9ccbc2;
+  border-radius: 999px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.ep-preset:hover {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.ep-preset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .ep-add {
   display: flex;
   gap: 5px;
