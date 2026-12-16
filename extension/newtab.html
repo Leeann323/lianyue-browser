@@ -56,13 +56,14 @@
         <button id="epClose" type="button" class="ep-close">完成</button>
       </div>
       <ul id="epList" class="ep-list"></ul>
+      <div id="epPresets" class="ep-presets"></div>
       <div class="ep-add">
         <input id="epName" type="text" placeholder="名称，例如：知乎" spellcheck="false" autocomplete="off">
         <input id="epUrl" type="text" placeholder="搜索网址，例如 https://www.zhihu.com/search?q=%s" spellcheck="false" autocomplete="off">
         <button id="epAdd" type="button">添加</button>
       </div>
       <div id="epMsg" class="ep-msg" role="status"></div>
-      <div class="ep-hint">网址里的 %s 会替换成搜索词；没写 %s 会自动在末尾补 ?q=。自定义引擎只在主页搜索框使用，点内置引擎会同时切换浏览器默认引擎。</div>
+      <div class="ep-hint">网址里的 %s（或 {q}）会替换成搜索词；只填常见网站首页（如 https://www.baidu.com）会自动换成该站点的搜索地址，其他网址必须带 %s，否则会提示而不能添加。自定义引擎只在主页搜索框使用，点内置引擎会同时切换浏览器默认引擎。</div>
       <div class="ep-foot">
         <button id="epReset" type="button">恢复默认显示与顺序</button>
       </div>
