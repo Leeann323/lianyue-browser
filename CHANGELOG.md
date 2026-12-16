@@ -62,8 +62,15 @@
 - **管理面板「常用」一键添加**：百度 / 搜狗 / 360搜索 / 知乎 / B站 / 微博 / 豆瓣 / 淘宝 / 维基百科。
 - **版本**：插件 manifest 0.3.2 → 0.3.3。
 
+### 0.9.1 修补 5：隐私浏览页重新设计 + 去掉隐私图标里的 Waterfox 商标
+- **隐私浏览页（about:privatebrowsing）画风重做**：整页换成莲阅浅莲青风格（浅青白渐变 + 柔和径向光晕、原创 84px 莲花 logo `pbm-logo.svg`、深色标语、白色圆角搜索框与说明卡片、隐藏重复标题与推广位）；原狐狸尾巴装饰 `fox-tail.svg` 换成柔和莲瓣水印；修复 Nova 下白底白字与深蓝紫搜索条问题。
+- **隐私相关图标里的 Waterfox 商标清理**：`browser\VisualElements\PrivateBrowsing_150.png` / `_70.png` 与 `VisualElements_150.png` / `_70.png` 重绘为原创莲花（jade 圆角底白莲 / 深色底青莲），不再含 Waterfox「W」；`chrome/toolkit/skin/classic/global/icons/indicator-private-browsing.svg` 去紫色改莲青；隐私标签页 favicon `privatebrowsing/favicon.svg` 改为莲阅 jade 莲花。
+- **隐私窗口白壳统一**：覆盖 Lepton 默认开启的 `userChrome.theme.private` 紫色私密主题（侧栏底部 `#322560`、地址栏聚焦环紫色、深紫菜单），隐私窗口沿用莲阅白壳与莲青强调色。
+- **同步脚本**：`apply-omni-overrides.ps1` 增加 4 个隐私页 override 映射 + 工具包隐私指示图标；`.cache/sync-091e.py` 的 overrides 同步加入 `.svg` 后缀。
+
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,477,666 字节（133.97 MB）**，`sha256 = 343481B7371C235CB6346E1D03CB086ADD21AA787396080870B353B5790FE4C6`，`7z t` → `Everything is Ok`
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,423,087 字节（133.92 MB）**，`sha256 = AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A`，`7z t` → `Everything is Ok`
+- 修补 5 实测：`-private-window about:privatebrowsing` 为新莲阅隐私页（莲花 logo + 白色搜索框/说明卡片 + 深色标语），隐私窗口外壳白壳莲青，favicon 与任务栏/窗口 VisualElements 图标均为原创莲花、无 Waterfox「W」
 - 冷启动实测：莲阅新标签页带引擎切换条（Bing 高亮）+ 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎 `defaultEngineId=bing`；设置隐私页显示搜索引擎卡片（切 DuckDuckGo 后 `search.json` 变为 ddg）、只读隐私状态卡片 8 行；关于页显示「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏、添加搜索引擎按钮仍可见；控制台无 JS 报错
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
