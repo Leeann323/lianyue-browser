@@ -143,12 +143,24 @@ browser[type="content"] {
   background: #ffffff !important;
 }
 
-/* ---------- 菜单/面板统一白 ---------- */
+/* ---------- 菜单/面板统一白 ----------
+   根因：面板（<panel> / <menupopup>）在 Gecko 里按自己的 color-scheme
+   解析设计令牌，不跟随 :root 上我们强制设置的 light。系统是深色时，
+   面板内部 --text-color 仍解析成「深色方案的前景（近白）」，
+   而这里又把面板背景压成了纯白 —— 近白字压白底，看起来就是
+   「搜索引擎下拉菜单字体显示不出来 / 一片淡灰」。
+   修复：把面板自身的 color-scheme 也钉成 light，文字令牌就会
+   按浅色方案解析成深色；面板背景与文字色保持统一。 */
 panel,
 menupopup,
-#urlbar-results {
+#urlbar-results,
+#mainPopupSet {
+  color-scheme: light !important;
+  --text-color: #1f2328 !important;
+  --text-color-deemphasized: #5b6875 !important;
   --panel-background: #ffffff !important;
   --panel-color: #1f2328 !important;
+  --panel-list-color: #1f2328 !important;
 }
 
 /* ===========================================================
@@ -163,4 +175,104 @@ menupopup,
    =========================================================== */
 :root {
   --toolbarbutton-icon-fill: #3a4550 !important;
+}
+
+/* ===========================================================
+   竖直标签页（默认布局）——侧栏也必须保持「莲阅白」
+   -----------------------------------------------------------
+   根因：Firefox 的侧栏/竖直标签条底色来自 light-dark() 与
+   Lepton 的 --win-sidebar-bgcolor，跟着「系统深浅色」走；
+   而外壳的白是我们在上面用 lwt-* 变量硬钉出来的。
+   于是系统是深色时会出现：工具栏白、侧栏黑，标签文字是
+   我们给横向标签条定的浅灰（#6b7280），灰字压黑底 →
+   看着就是「竖直标签页字体显示不出来」。
+   修法：
+     1) 把 chrome 文档的 color-scheme 钉成 light，让所有
+        light-dark() 一律解析成浅色；
+     2) 直接给侧栏底色/文字色赋值（用 user !important，
+        优先级高于作者的 !important）。
+   =========================================================== */
+:root {
+  color-scheme: light !important;
+
+  --win-sidebar-bgcolor: #f7f8fa !important;
+  --win-text-color: #1f2328 !important;
+  --sidebar-background-color: #f7f8fa !important;
+  --sidebar-text-color: #1f2328 !important;
+}
+
+#sidebar-main,
+#sidebar-box,
+#sidebar,
+.sidebar-panel {
+  background-color: var(--ly-bg) !important;
+  color: var(--ly-text) !important;
+}
+
+/* 竖直标签条：未选中用正文次级色（在白底上仍清晰），选中用正文色 */
+#vertical-tabs,
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-color: #44505c !important;
+  --tab-selected-textcolor: #1f2328 !important;
+  background-color: var(--ly-bg) !important;
+}
+
+#vertical-tabs .tabbrowser-tab,
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  color: #44505c !important;
+}
+
+#vertical-tabs .tabbrowser-tab[selected],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] {
+  color: #1f2328 !important;
+}
+
+/* 侧栏底部工具条与分隔线，跟外壳一个色系 */
+#sidebar-main .sidebar-launcher,
+#sidebar-main #sidebar-launcher {
+  background-color: var(--ly-bg) !important;
+}
+
+/* 莲阅：地址栏空白（新标签页/编辑中）时隐藏扩展标识 */
+#urlbar[pageproxystate="invalid"] #identity-box,
+#identity-box.extensionPage {
+  display: none !important;
+}
+
+/* ===========================================================
+   莲阅配色方案（设置 → 外观 → 色彩方案）
+   -----------------------------------------------------------
+   默认莲青；藕荷 / 墨莲由 lianyue.cfg 里的 AutoConfig 观察
+   lianyue.accent.{jade,lotus,ink} 三个 pref，并把颜色写成窗口
+   根元素的内联变量（这个版本的媒体查询读不到布尔 pref）。
+   下面这组默认值只是兜底，保证 AutoConfig 没跑时也是莲青。
+   =========================================================== */
+:root {
+  --ly-accent: #2f8f86;
+  --ly-accent-hover: #277c74;
+  --ly-accent-active: #226a63;
+  --ly-accent-soft: #e2f1ef;
+
+  --color-accent-primary: var(--ly-accent) !important;
+  --color-accent-primary-hover: var(--ly-accent-hover) !important;
+  --color-accent-primary-active: var(--ly-accent-active) !important;
+  --link-color: var(--ly-accent) !important;
+  --link-color-hover: var(--ly-accent-hover) !important;
+  --focus-outline-color: var(--ly-accent) !important;
+  --lwt-toolbar-field-focus-border-color: var(--ly-accent) !important;
+}
+
+/* 选中的竖直标签页：淡强调底色，和地址栏聚焦边框同一套颜色 */
+#vertical-tabs .tabbrowser-tab[selected] .tab-background,
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-background {
+  background-color: var(--ly-accent-soft) !important;
+  border-color: var(--ly-accent) !important;
+}
+
+/* 账户功能已停用：把残留的账户入口一并收掉 */
+#fxa-toolbar-menu-button,
+#appMenu-fxa-status2,
+#appMenu-fxa-label2,
+#appMenu-fxa-separator {
+  display: none !important;
 }
