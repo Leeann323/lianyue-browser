@@ -24,12 +24,91 @@ let currentKey = "";
 let currentEngine = "";
 let panelOpen = false;
 
+/* 常见站点的正确搜索模板。
+ * 为什么需要它：只填网站首页（例如 https://www.baidu.com）时，
+ * 百度并不认 ?q= 参数，会先落到首页再让用户搜一遍。
+ * 这里按域名把「首页网址」自动纠正/补全成真正的搜索地址。 */
+const HOST_TEMPLATES = {
+  "baidu.com": "https://www.baidu.com/s?wd=%s",
+  "sogou.com": "https://www.sogou.com/web?query=%s",
+  "so.com": "https://www.so.com/s?q=%s",
+  "bing.com": "https://www.bing.com/search?q=%s",
+  "google.com": "https://www.google.com/search?q=%s",
+  "zhihu.com": "https://www.zhihu.com/search?q=%s",
+  "bilibili.com": "https://search.bilibili.com/all?keyword=%s",
+  "weibo.com": "https://s.weibo.com/weibo?q=%s",
+  "douban.com": "https://www.douban.com/search?q=%s",
+  "taobao.com": "https://s.taobao.com/search?q=%s",
+  "jd.com": "https://search.jd.com/Search?keyword=%s",
+  "github.com": "https://github.com/search?q=%s",
+  "youtube.com": "https://www.youtube.com/results?search_query=%s",
+  "wikipedia.org": "https://zh.wikipedia.org/w/index.php?search=%s",
+  "arxiv.org": "https://arxiv.org/search/?query=%s&searchtype=all",
+  "scholar.google.com": "https://scholar.google.com/scholar?q=%s",
+  "duckduckgo.com": "https://duckduckgo.com/?q=%s",
+  "mojeek.com": "https://www.mojeek.com/search?q=%s",
+  "qwant.com": "https://www.qwant.com/?q=%s",
+  "x.com": "https://x.com/search?q=%s",
+  "twitter.com": "https://x.com/search?q=%s",
+  "reddit.com": "https://www.reddit.com/search/?q=%s",
+  "stackoverflow.com": "https://stackoverflow.com/search?q=%s",
+};
+
+/* 管理面板里的常用引擎一键添加 */
+const PRESET_ENGINES = [
+  { name: "百度", url: "https://www.baidu.com/s?wd=%s" },
+  { name: "搜狗", url: "https://www.sogou.com/web?query=%s" },
+  { name: "360搜索", url: "https://www.so.com/s?q=%s" },
+  { name: "知乎", url: "https://www.zhihu.com/search?q=%s" },
+  { name: "B站", url: "https://search.bilibili.com/all?keyword=%s" },
+  { name: "微博", url: "https://s.weibo.com/weibo?q=%s" },
+  { name: "豆瓣", url: "https://www.douban.com/search?q=%s" },
+  { name: "淘宝", url: "https://s.taobao.com/search?q=%s" },
+  { name: "维基百科", url: "https://zh.wikipedia.org/w/index.php?search=%s" },
+];
+
+function hasQueryPlaceholder(url) {
+  return /%s|\{q\}/.test(url);
+}
+
+/* 把用户填的网址规范成搜索模板：
+ * - 有 %s / {q}：只补全协议；
+ * - 没占位符但是已知站点（百度等）：自动换成该站点的搜索模板；
+ * - 其他情况返回 null（调用方提示用户补 %s，避免又跳到首页）。 */
+function normalizeCustomUrl(rawUrl) {
+  let u = String(rawUrl || "").trim();
+  if (!u) return null;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  if (hasQueryPlaceholder(u)) return u;
+  let host = "";
+  try {
+    host = new URL(u).hostname.replace(/^www\./i, "").toLowerCase();
+  } catch (e) {
+    return null;
+  }
+  for (const h of Object.keys(HOST_TEMPLATES)) {
+    if (host === h || host.endsWith("." + h)) {
+      return HOST_TEMPLATES[h];
+    }
+  }
+  return null;
+}
+
 function loadEngineCfg() {
   const def = { hidden: DEFAULT_HIDDEN.slice(), order: [], custom: [], customId: "" };
   try {
     const raw = localStorage.getItem(ENGINES_KEY);
     if (!raw) return def;
     const obj = JSON.parse(raw) || {};
+    const custom = Array.isArray(obj.custom)
+      ? obj.custom
+          .filter(x => x && typeof x.id === "string" && typeof x.name === "string" && typeof x.url === "string")
+          .map(x => {
+            if (hasQueryPlaceholder(x.url)) return x;
+            const fixed = normalizeCustomUrl(x.url);
+            return fixed ? { id: x.id, name: x.name, url: fixed } : x;
+          })
+      : [];
     return {
       hidden: Array.isArray(obj.hidden)
         ? obj.hidden.filter(x => typeof x === "string")
@@ -37,9 +116,7 @@ function loadEngineCfg() {
       order: Array.isArray(obj.order)
         ? obj.order.filter(x => typeof x === "string")
         : [],
-      custom: Array.isArray(obj.custom)
-        ? obj.custom.filter(x => x && typeof x.id === "string" && typeof x.name === "string" && typeof x.url === "string")
-        : [],
+      custom,
       customId: typeof obj.customId === "string" ? obj.customId : "",
     };
   } catch (e) {
@@ -284,20 +361,29 @@ function removeCustom(id) {
   setEpMsg("已删除：" + name, false);
 }
 
-function addCustomEngine() {
-  const name = (epName ? epName.value : "").trim();
-  let url = (epUrl ? epUrl.value : "").trim();
+function addCustomEngine(nameArg, urlArg) {
+  const name = String(nameArg !== undefined ? nameArg : (epName ? epName.value : "")).trim();
+  const rawUrl = String(urlArg !== undefined ? urlArg : (epUrl ? epUrl.value : "")).trim();
   if (!name) {
     setEpMsg("请填写名称", true);
     if (epName) epName.focus();
     return;
   }
-  if (!url) {
+  if (!rawUrl) {
     setEpMsg("请填写搜索网址", true);
     if (epUrl) epUrl.focus();
     return;
   }
-  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (cfg.custom.some(c => c.name === name)) {
+    setEpMsg("已经有同名引擎：" + name, true);
+    return;
+  }
+  const url = normalizeCustomUrl(rawUrl);
+  if (!url) {
+    setEpMsg("网址里要有 %s 作为搜索词占位，例如 https://www.baidu.com/s?wd=%s，否则只会打开网站首页", true);
+    if (epUrl) epUrl.focus();
+    return;
+  }
   const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   cfg.custom.push({ id, name, url });
   const keys = buildAllEngines().map(e => e.key).filter(k => k !== "c:" + id);
@@ -308,7 +394,26 @@ function addCustomEngine() {
   if (epUrl) epUrl.value = "";
   syncSelection();
   renderPanel();
-  setEpMsg("已添加：" + name + "（在主页点击它的按钮即可使用）", false);
+  setEpMsg("已添加：" + name + "（搜索地址：" + url + "）", false);
+}
+
+function buildPresetRow() {
+  const host = document.getElementById("epPresets");
+  if (!host) return;
+  host.textContent = "";
+  const lb = document.createElement("span");
+  lb.className = "ep-preset-label";
+  lb.textContent = "常用：";
+  host.appendChild(lb);
+  PRESET_ENGINES.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ep-preset";
+    b.textContent = p.name;
+    b.title = p.url;
+    b.addEventListener("click", () => addCustomEngine(p.name, p.url));
+    host.appendChild(b);
+  });
 }
 
 function renderPanel() {
@@ -392,7 +497,7 @@ if (epClose) {
   });
 }
 if (epAdd) {
-  epAdd.addEventListener("click", addCustomEngine);
+  epAdd.addEventListener("click", () => addCustomEngine());
 }
 if (epName) {
   epName.addEventListener("keydown", ev => {
@@ -609,6 +714,7 @@ if (grid) {
 
 
 /* ---------------- 初始化搜索引擎切换 ---------------- */
+buildPresetRow();
 updatePlaceholder();
 refreshEngines();
 window.addEventListener("focus", refreshEngines);
