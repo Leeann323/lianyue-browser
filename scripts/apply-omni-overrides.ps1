@@ -30,11 +30,17 @@ $map = [ordered]@{
   "preferences-config-appearance.mjs" = "chrome/browser/content/browser/preferences/config/appearance.mjs"
   "zh-CN-appearance.ftl"              = "localization/zh-CN/browser/waterfox/appearance.ftl"
   "en-US-appearance.ftl"              = "localization/en-US/browser/waterfox/appearance.ftl"
+  "aboutPrivateBrowsing.css"          = "chrome/browser/skin/classic/browser/privatebrowsing/aboutPrivateBrowsing.css"
+  "pbm-logo.svg"                      = "chrome/browser/skin/classic/browser/privatebrowsing/pbm-logo.svg"
+  "priv-favicon.svg"                  = "chrome/browser/skin/classic/browser/privatebrowsing/favicon.svg"
+  "fox-tail.svg"                      = "chrome/browser/skin/classic/browser/privatebrowsing/fox-tail.svg"
 }
 
 $rootMap = [ordered]@{
   # 语言表只留中文/英文，否则「网站语言」下拉仍会列出上百种语言
   "language.properties" = "res/language.properties"
+  # 隐私浏览指示图标改为莲青色
+  "indicator-private-browsing.svg" = "chrome/toolkit/skin/classic/global/icons/indicator-private-browsing.svg"
 }
 
 function Set-ZipEntry($jarPath, $entryName, [byte[]]$bytes) {
