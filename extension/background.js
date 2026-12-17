@@ -64,10 +64,44 @@ function copyText(text) {
   });
 }
 
+/* 莲阅 AI（可选）：默认关闭；只有开启后才添加 AI 右键菜单。
+ * 菜单点击 → 把动作与选中文字写进 ly_ai_pending → 打开 AI 侧栏面板执行。 */
+const AI_CFG_KEY = "ly_ai_config";
+const AI_PENDING_KEY = "ly_ai_pending";
+
+async function isAiEnabled() {
+  try {
+    const got = await browser.storage.local.get(AI_CFG_KEY);
+    return !!(got[AI_CFG_KEY] && got[AI_CFG_KEY].enabled);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function openAiPanel() {
+  try {
+    await browser.sidebarAction.open();
+    return;
+  } catch (e) {}
+  try {
+    await browser.tabs.create({ url: browser.runtime.getURL("ai-panel.html") });
+  } catch (e) {}
+}
+
+async function queueAiAction(action, payload) {
+  const item = Object.assign({ action, ts: Date.now() }, payload || {});
+  try {
+    await browser.storage.local.set({ [AI_PENDING_KEY]: item });
+  } catch (e) {}
+  await openAiPanel();
+}
+
 (function initMenus() {
   if (!browser.menus) return;
-  const build = () => {
-    browser.menus.removeAll().then(() => {
+  const build = async () => {
+    const aiOn = await isAiEnabled();
+    try {
+      await browser.menus.removeAll();
       browser.menus.create({
         id: "ly-search-selection",
         title: "用莲阅搜索「%s」",
@@ -89,10 +123,39 @@ function copyText(text) {
         title: "在隐私窗口打开",
         contexts: ["link", "tab"],
       });
-    }).catch(() => {});
+      if (aiOn) {
+        browser.menus.create({ id: "ly-ai-sep", type: "separator", contexts: ["selection", "page"] });
+        browser.menus.create({
+          id: "ly-ai-summarize",
+          title: "莲阅 AI：总结选中内容",
+          contexts: ["selection"],
+        });
+        browser.menus.create({
+          id: "ly-ai-translate",
+          title: "莲阅 AI：翻译选中内容",
+          contexts: ["selection"],
+        });
+        browser.menus.create({
+          id: "ly-ai-explain",
+          title: "莲阅 AI：解释选中内容",
+          contexts: ["selection"],
+        });
+        browser.menus.create({
+          id: "ly-ai-page",
+          title: "莲阅 AI：总结当前网页",
+          contexts: ["page"],
+        });
+      }
+    } catch (e) {}
   };
   build();
   if (browser.runtime.onInstalled) browser.runtime.onInstalled.addListener(build);
+  if (browser.runtime.onStartup) browser.runtime.onStartup.addListener(build);
+  try {
+    browser.storage.onChanged.addListener((changes, area) => {
+      if (area === "local" && changes[AI_CFG_KEY]) build();
+    });
+  } catch (e) {}
 })();
 
 if (browser.menus && browser.menus.onClicked) {
@@ -117,5 +180,34 @@ if (browser.menus && browser.menus.onClicked) {
       const url = info.linkUrl || (tab && tab.url);
       if (url && url.startsWith("http")) browser.windows.create({ url, incognito: true });
     }
+    if (id === "ly-ai-summarize" || id === "ly-ai-translate" || id === "ly-ai-explain") {
+      const action = id === "ly-ai-summarize" ? "summarize" : id === "ly-ai-translate" ? "translate" : "explain";
+      await queueAiAction(action, {
+        text: info.selectionText || "",
+        title: tab ? tab.title || "" : "",
+        url: tab ? tab.url || "" : "",
+      });
+      return;
+    }
+    if (id === "ly-ai-page") {
+      await queueAiAction("summarize", {
+        text: "",
+        title: tab ? tab.title || "" : "",
+        url: tab ? tab.url || "" : "",
+      });
+      return;
+    }
+  });
+}
+
+/* 来自新标签页 / 面板的消息：打开 AI 侧栏（可带动作） */
+if (browser.runtime && browser.runtime.onMessage) {
+  browser.runtime.onMessage.addListener((msg) => {
+    if (!msg || msg.type !== "ly-ai-open") return undefined;
+    return queueAiAction(msg.action || "open", {
+      text: msg.text || "",
+      title: msg.title || "",
+      url: msg.url || "",
+    }).then(() => ({ ok: true })).catch(() => ({ ok: false }));
   });
 }
