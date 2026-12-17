@@ -20,7 +20,7 @@
 
 ## 现在到哪一步了
 
-- 当前产物：`LianYue-0.9.1-win64\` + `LianYue-0.9.1-win64.zip`（**133.97 MB / 140,423,087 字节**，sha256 `AD33F0B9…7AF4A`，便携，解压双击 `lianyue.exe` 即用）
+- 当前产物：`LianYue-0.9.1-win64\` + `LianYue-0.9.1-win64.zip`（**133.93 MB / 140,440,367 字节**，sha256 `B2CD0742…3A1E88`，便携，解压双击 `lianyue.exe` 即用）
 - **没有自动更新**（设计如此）：上游更新通道三层锁死，自己也不做更新器；升级靠作者手动发新的完整包，用户解压覆盖程序文件、`profile\` 原地保留即可。原因见 [`CHANGELOG.md`](CHANGELOG.md) 的 v0.9 一节
 - zip 打包规则：在应用目录内打包（根目录扁平，不会多套一层 `dist\LianYue-<版本>\`），并排除 `profile` 下的 `cache2` / `startupCache` / `storage` / `waterfox-blocker` 与 `places.sqlite` 等缓存及个人数据；发布包不会夹带构建机的历史、收藏、Cookie、密码
 - 基座：Waterfox 6.7.9 / Gecko 153.8.0
@@ -30,6 +30,7 @@
 - 默认搜索引擎切换放在**主页（新标签页）**和**设置 → 隐私与安全**的卡片里；设置 → 搜索页不再重复显示切换组，但保留搜索快捷方式与「添加搜索引擎」
 - 隐私页有只读「隐私状态」卡片；关于页显示莲阅版本与内核 Gecko 版本
 - 内核零 Waterfox 字样：设置页、关于页、错误页、about:config、关于对话框均为「莲阅」
+- **可选 AI 助手（默认关闭）**：在 AI 设置里选择 OpenAI 兼容服务（DeepSeek / OpenAI / 通义千问 / Kimi / 智谱 / 本地 Ollama / 自定义）、填模型与 API Key 后开启；侧栏「莲阅 AI」可总结本页 / 翻译选中 / 解释选中 / 提问（流式），新标签页出现「✦ 问 AI」按钮，右键菜单增加 AI 项；不开启不联网，Key 只存本机
 
 ---
 
@@ -59,7 +60,7 @@ lianyue/
 ├─ defaults/pref/lianyue-autoconfig.js
 ├─ distribution/policies.json       企业策略：遥测 / Studies / Pocket / 账号全关，严格跟踪保护，白主题锁定，字体…
 ├─ chrome/userChrome.css            白主题 + 去书签栏 + 扁平化（靠 CSS 变量与 !important）
-├─ extension/                       内置扩展：纯净新标签页（莲花 + 莲阅搜索 + 九宫格）；0.9.1 起不再随包第三方插件
+├─ extension/                       内置扩展 0.4.0：纯净新标签页（莲花 + 莲阅搜索 + 九宫格）+ 可选 AI 助手（默认关闭）；不再随包第三方插件
 └─ docs/
    ├─ P2-SETUP.md                   P2 编译手册
    └─ RELEASE-0.9.md                当前版本的发布说明
