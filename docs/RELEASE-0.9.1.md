@@ -6,7 +6,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-0.9.1-win64.zip` | 133.97 MB（140,423,087 字节（133.92 MB）） | `AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A` |
+| `LianYue-0.9.1-win64.zip` | 133.93 MB（140,440,367 字节） | `B2CD074281876EFE7F78D20EFBD4A8536327B4D13B33356CB688C3A07F3A1E88` |
 
 ## 这一版做了什么
 
@@ -82,9 +82,21 @@
 - **隐私窗口外壳沿用莲阅白壳**：Waterfox/Lepton 默认开启 `userChrome.theme.private`，用 `:root[privatebrowsingmode="temporary"]` 的 `!important` 令牌把隐私窗口变成紫底紫框（侧栏底部 `#322560`、地址栏聚焦环紫色 `rgb(172,112,255)`、菜单深紫）。`userChrome.css` 用带 id 的高优先级选择器把隐私窗口的 `--toolbar-bgcolor` / `--lwt-accent-color` / `--focus-outline-color` / `--menu-*` 等令牌钉回莲阅白 + 莲青，并在隐私窗口内同样强制面板/菜单为浅色令牌。
 - **打包与仓库同步**：`apply-omni-overrides.ps1` 增加上述 4 个隐私页文件与工具包隐私指示图标映射；`sync-091e.py` 的 overrides 同步后缀补上 `.svg`，使 4 个新 SVG 也进入 GitHub 仓库。
 
+### 10. 可选 AI 助手（线路三，默认关闭）
+
+- **定位**：莲阅内置扩展（manifest 0.3.3 → **0.4.0**）新增一个「可选 AI 助手」。**出厂默认关闭**：不打开开关就不显示任何入口、不发任何网络请求、不写 API Key；配置只存本机扩展存储（`browser.storage.local` 的 `ly_ai_config`）。
+- **怎么开启**：侧栏/面板右上角「设置」打开 AI 设置页（`ai-settings.html`）：打开开关 → 选预设（DeepSeek / OpenAI / 通义千问 / Kimi / 智谱 / 本地 Ollama / 自定义）或手填 Base URL → 填模型名 → 填 API Key（可显示/清空）→ 保存；「测试连接」用一次 20 秒超时的非流式请求（`请只回复：ok`）验证配置。接口按 OpenAI 兼容的 `/chat/completions` 调用（SSE 流式，非流式兜底）。
+- **怎么用**：
+  - **AI 侧栏**：Firefox 原生 `sidebar_action` 面板（左侧工具栏底部的莲青莲图標），面板里有「总结本页」「翻译选中」「解释选中」三个快捷按钮、输入框提问（Enter 发送，Shift+Enter 换行）、停止 / 清空。
+  - **新标签页入口**：开启后，主页「编辑」旁出现「✦ 问 AI」按钮，点击直接打开 AI 侧栏（新标签页本身就是扩展页面，直接调用 `sidebarAction.open()`，打不开时回退为独立面板标签页）。
+  - **右键菜单**：开启后「莲阅」子菜单多出「莲阅 AI：总结选中内容 / 翻译选中内容 / 解释选中内容 / 总结当前网页」四项。
+  - **页面正文提取**：只有点按钮时才会读取：用 `scripting.executeScript` 克隆 `body` 去掉 script/style/nav/header/footer/aside/form 等噪音，优先取 `article` / `main` / `[role=main]`；正文默认截取 6000 字（可在设置里改）；选中文字优先于正文（翻译 / 解释）。
+- **隐私与容错**：API Key 只保存在本机扩展存储，不上传到任何莲阅服务器（莲阅也不存在这样的服务器）；读取失败（内置页面 / 出错页）时面板显示中文错误提示而不是静默失败；关闭 AI 后新标签页按钮与右键菜单项自动消失。
+- **新增文件**：`ai-core.js`（配置 / 预设 / OpenAI 兼容流式请求 / 页面提取）、`ai-panel.html/js`（侧栏面板）、`ai-settings.html/js`（设置页）、`ai.css`（统一浅莲青样式）；`manifest.json` 增加 `sidebar_action`、`scripting` 权限与 `http(s)` 主机权限，`background.js` 增加 AI 菜单与消息入口，`newtab.html/js/css` 增加「✦ 问 AI」按钮。
+
 ## 验证记录
 
-- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,423,087 字节（133.92 MB），sha256 `AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A`）
+- `7z t LianYue-0.9.1-win64.zip` → `Everything is Ok`（75 文件 / 13 目录，140,440,367 字节（133.93 MB），sha256 `B2CD074281876EFE7F78D20EFBD4A8536327B4D13B33356CB688C3A07F3A1E88`）
 - 解压到空目录**冷启动**：直接是莲阅新标签页（莲花 + 莲阅搜索 + 8 个磁贴），地址栏「使用 莲阅 搜索」；`extensions.json` 里 `app-profile` 只有 `lianyue@lianyue.local` 且 `active=True`
 - 默认引擎：冷启动 `defaultEngineId=bing`；改成 `google` 后再冷启动仍为 `google`
 - 启动参数 `about:preferences` 实测保持打开，不被劫持
@@ -94,6 +106,9 @@
 - 修补 3 实测：主页点「⚙ 管理」打开面板；添加自定义引擎「知乎」（https://www.zhihu.com/search?q=%s）成功；点「隐藏」Google 后主页胶囊立即消失；▲ 调整顺序后胶囊顺序同步；点「知乎」胶囊后主页占位文字变为「使用 知乎 搜索」且面板当前项高亮同步；面板内自定义引擎可编辑/删除；控制台无 JS 报错
 - 修补 4 实测：搜索引擎下拉菜单（Qwant/Bing/DuckDuckGo/Ecosia/Google/Mojeek + Bookmarks/Tabs/History/Actions/Settings）文字恢复深色清晰可读；管理面板「常用」一键添加百度得到 `https://www.baidu.com/s?wd=%s`；只填 `https://www.baidu.com` 也自动纠正为同一搜索地址；填 `https://example.com`（无 %s）被拒绝并提示；点百度胶囊后主页占位符变为「使用 百度 搜索」
 - 修补 5 实测：`-private-window about:privatebrowsing` 截图确认新隐私页为浅莲青设计（莲花 logo + 深色标语 + 白色搜索框 + 白色说明卡片 + 无狐狸尾巴剪影），文字清晰可读；隐私窗口侧栏底部与菜单恢复莲阅白壳、地址栏聚焦环为莲青；标签页 favicon 为莲阅 jade 莲花；`browser\VisualElements\PrivateBrowsing_*.png` 与 `VisualElements_*.png` 已换成原创莲花图标且不再含 Waterfox「W」；`7z t` 通过（75 文件 / 13 目录）
+
+
+- 修补 6 实测（用本地 mock OpenAI 服务验证，不打真实外部网络）：设置页保存配置后侧栏副标题实时变为「mock-model · 127.0.0.1:8765」；「测试连接」返回「连接成功（20 ms），模型回复：ok」；打开测试文章页点「总结本页」提取正文（标题 + 网址 + 275 字正文）并以 SSE 流式收到回复；拖选正文后「翻译选中」「解释选中」正确带上 58 字选中文本；输入框提问 Enter 发送正常；新标签页出现「✦ 问 AI」按钮，点击直接打开 AI 侧栏；右键选中文字出现「莲阅」子菜单（用莲阅搜索 / 莲阅 AI：总结·翻译·解释选中内容）；读取出错页时面板显示「读取当前页失败…」中文提示；`7z t` 通过（75 文件 / 13 目录）
 
 ## 怎么升级到新版本（手动）
 
