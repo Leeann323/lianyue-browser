@@ -68,10 +68,18 @@
 - **隐私窗口白壳统一**：覆盖 Lepton 默认开启的 `userChrome.theme.private` 紫色私密主题（侧栏底部 `#322560`、地址栏聚焦环紫色、深紫菜单），隐私窗口沿用莲阅白壳与莲青强调色。
 - **同步脚本**：`apply-omni-overrides.ps1` 增加 4 个隐私页 override 映射 + 工具包隐私指示图标；`.cache/sync-091e.py` 的 overrides 同步加入 `.svg` 后缀。
 
+### 0.9.1 修补 6：可选 AI 助手（线路三，默认关闭）
+- **内置扩展升级到 0.4.0**：新增 `sidebar_action` 侧栏面板（莲阅 AI）、`scripting` 权限与 `http(s)` 主机权限；新增 6 个文件 `ai-core.js` / `ai-panel.html` / `ai-panel.js` / `ai-settings.html` / `ai-settings.js` / `ai.css`。
+- **默认关闭**：出厂没有任何 AI 入口，不配置不联网；开启后在 AI 设置页填 OpenAI 兼容服务地址（预设 DeepSeek / OpenAI / 通义千问 / Kimi / 智谱 / 本地 Ollama / 自定义）、模型名与 API Key（只存本机 `storage.local`，可显示/清空、可测试连接）。
+- **入口**：侧栏「总结本页 / 翻译选中 / 解释选中」+ 输入框提问（SSE 流式渲染、可停止/清空）；新标签页「✦ 问 AI」按钮（直接 `sidebarAction.open()` 打开侧栏，失败回退独立面板页）；右键「莲阅」子菜单增加四项 AI 动作。
+- **页面正文提取**：`executeScript` 克隆 body 去噪音（script/style/nav/header/footer/aside/form 等），优先 article/main/[role=main]，默认截断 6000 字（可调）；选中文字优先。
+- **容错**：读取内置页 / 出错页时给出中文提示；关闭 AI 后按钮与菜单自动消失；mock 服务本地实测通过。
+
 ### 产物
-- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,423,087 字节（133.92 MB）**，`sha256 = AD33F0B9577DB0964A0BD7D71CF14BB62EA09EFFE0C775FCDA8AB70D1F67AF4A`，`7z t` → `Everything is Ok`
+- `LianYue-0.9.1-win64.zip` = **75 文件 / 13 目录，140,440,367 字节（133.93 MB）**，`sha256 = B2CD074281876EFE7F78D20EFBD4A8536327B4D13B33356CB688C3A07F3A1E88`，`7z t` → `Everything is Ok`
 - 修补 5 实测：`-private-window about:privatebrowsing` 为新莲阅隐私页（莲花 logo + 白色搜索框/说明卡片 + 深色标语），隐私窗口外壳白壳莲青，favicon 与任务栏/窗口 VisualElements 图标均为原创莲花、无 Waterfox「W」
 - 冷启动实测：莲阅新标签页带引擎切换条（Bing 高亮）+ 「使用 莲阅 搜索」占位符 + 仅 1 个 app-profile 插件且 active；默认引擎 `defaultEngineId=bing`；设置隐私页显示搜索引擎卡片（切 DuckDuckGo 后 `search.json` 变为 ddg）、只读隐私状态卡片 8 行；关于页显示「莲阅版本 0.9.1 / 内核 Gecko 153.8.0」；设置搜索页默认引擎组隐藏、添加搜索引擎按钮仍可见；控制台无 JS 报错
+- 修补 6 实测（本地 mock OpenAI，不打外网）：设置页保存后侧栏副标题实时更新为「mock-model · 127.0.0.1:8765」；「测试连接」→「连接成功（20 ms），模型回复：ok」；测试文章页「总结本页」提取正文并流式回复、「翻译选中 / 解释选中」带上选中文本（58 字）、输入框提问正常；新标签页「✦ 问 AI」直接打开侧栏；右键「莲阅」子菜单出现 AI 项；出错页显示中文失败提示
 
 ## v0.9 — 去掉自动更新，回到作者手动发版
 
