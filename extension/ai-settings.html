@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="ai.css">
+  <title>莲阅 AI 设置</title>
+</head>
+<body class="ai-settings-body">
+  <div class="ai-settings">
+    <div class="ai-settings-head">
+      <svg class="ai-logo" viewBox="0 0 96 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="lyAiBg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#57bdb0"/>
+            <stop offset="1" stop-color="#2c6a93"/>
+          </linearGradient>
+        </defs>
+        <circle cx="48" cy="48" r="46" fill="url(#lyAiBg2)"/>
+        <g transform="translate(48 72) scale(0.185)" fill="#ffffff">
+          <path transform="rotate(-64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".82"/>
+          <path transform="rotate(64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".82"/>
+          <path transform="rotate(-32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".92"/>
+          <path transform="rotate(32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".92"/>
+          <path d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
+        </g>
+      </svg>
+      <div>
+        <h1>莲阅 AI 设置</h1>
+        <p>可选功能，默认关闭；只需填一个 OpenAI 兼容的服务地址、模型名和 API Key。</p>
+      </div>
+    </div>
+
+    <section class="ai-card">
+      <h2>开关</h2>
+      <label class="ai-check">
+        <input type="checkbox" id="aiEnabled">
+        <span>开启莲阅 AI 助手（开启后新标签页出现「✦ 问 AI」，右键选中文字出现 AI 菜单）</span>
+      </label>
+      <div class="ai-row">
+        <label for="aiPreset">服务商预设</label>
+        <select id="aiPreset"></select>
+        <div class="ai-hint">选一个预设会自动填好服务地址和模型名；用本地模型选「本地 Ollama」，无需 API Key。</div>
+      </div>
+    </section>
+
+    <section class="ai-card">
+      <h2>服务连接</h2>
+      <div class="ai-row">
+        <label for="aiBaseUrl">服务地址（Base URL）</label>
+        <input type="text" id="aiBaseUrl" spellcheck="false" autocomplete="off" placeholder="例如 https://api.deepseek.com/v1 或 http://127.0.0.1:11434/v1">
+        <div class="ai-hint">只支持 OpenAI 兼容接口（会自动补全 /chat/completions 或 /v1/chat/completions）。</div>
+      </div>
+      <div class="ai-row">
+        <label for="aiModel">模型名称</label>
+        <input type="text" id="aiModel" spellcheck="false" autocomplete="off" placeholder="例如 deepseek-chat / gpt-4o-mini / qwen2.5:7b">
+      </div>
+      <div class="ai-row">
+        <label for="aiKey">API Key</label>
+        <div class="ai-key-row">
+          <input type="password" id="aiKey" spellcheck="false" autocomplete="off" placeholder="sk-…（本地模型可留空）">
+          <button type="button" class="ai-btn" id="aiShowKey">显示</button>
+          <button type="button" class="ai-btn" id="aiClearKey">清空</button>
+        </div>
+        <div class="ai-hint">只保存在本机 profile 的扩展存储里，不同步、不写日志、不会上传到任何地方。</div>
+      </div>
+      <div class="ai-row">
+        <label for="aiMaxChars">发送正文上限（字数）</label>
+        <input type="number" id="aiMaxChars" min="800" max="30000" step="200" value="6000">
+        <div class="ai-hint">读取网页正文时最多截取这么多字，越大越完整、消耗的 token 越多。</div>
+      </div>
+      <div class="ai-btns">
+        <button type="button" class="ai-btn is-primary" id="aiSave">保存</button>
+        <button type="button" class="ai-btn" id="aiTest">测试连接</button>
+      </div>
+      <div class="ai-status" id="aiStatus" role="status"></div>
+    </section>
+
+    <section class="ai-card">
+      <h2>隐私说明</h2>
+      <div class="ai-privacy">
+        <strong>默认关闭</strong>：不开就不会有任何网络请求，也不会读取任何网页。<br>
+        <strong>按动作读取</strong>：只有你在面板里点「总结本页 / 翻译选中 / 解释选中」、右键菜单，或发送问题时，才会读取当前页正文或选中文字。<br>
+        <strong>直连服务</strong>：请求由本浏览器直接发往你填写的服务地址，不经过莲阅的中转服务器；选本地模型时内容不出本机。<br>
+        <strong>不保存对话</strong>：对话只显示在当前面板里，关掉侧栏即清空；密钥存本机 profile，可在上面一键清空。
+      </div>
+    </section>
+  </div>
+  <script src="ai-core.js"></script>
+  <script src="ai-settings.js"></script>
+</body>
+</html>
