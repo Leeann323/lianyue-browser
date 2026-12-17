@@ -160,8 +160,24 @@ main {
 /* ---------------- 编辑入口 ---------------- */
 .editbar {
   margin-top: 12px;
-  height: 26px;
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
+.editbar button.ai-entry {
+  color: var(--accent);
+  border-color: #bfe0da;
+  background: #f4fbfa;
+  font-weight: 600;
+}
+.editbar button.ai-entry:hover {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.editbar button[hidden] { display: none; }
 .editbar button {
   font: inherit;
   font-size: 11.5px;
