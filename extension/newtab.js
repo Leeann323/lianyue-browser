@@ -713,6 +713,42 @@ if (grid) {
 }
 
 
+/* ---------------- 莲阅 AI 入口（可选功能，默认关闭） ---------------- */
+const aiBtn = document.getElementById("aiBtn");
+const hasExtApi =
+  typeof browser !== "undefined" && browser && browser.runtime && browser.runtime.sendMessage;
+
+if (aiBtn && hasExtApi) {
+  // 只有开启了 AI 才显示「✦ 问 AI」按钮
+  const syncAiBtn = () => {
+    try {
+      browser.storage.local.get("ly_ai_config").then((got) => {
+        const on = !!(got && got.ly_ai_config && got.ly_ai_config.enabled);
+        aiBtn.hidden = !on;
+      }).catch(() => { aiBtn.hidden = true; });
+    } catch (e) { aiBtn.hidden = true; }
+  };
+  syncAiBtn();
+  try {
+    browser.storage.onChanged.addListener((changes, area) => {
+      if (area === "local" && changes.ly_ai_config) syncAiBtn();
+    });
+  } catch (e) {}
+  aiBtn.addEventListener("click", async () => {
+    // 新标签页本身就是扩展页面，用户点击的热手势可以直接打开侧栏
+    try {
+      if (browser.sidebarAction && browser.sidebarAction.open) {
+        await browser.sidebarAction.open();
+        return;
+      }
+    } catch (e) {}
+    // 侧栏打不开时，交给后台写 pending 并回退为独立面板标签页
+    try {
+      await browser.runtime.sendMessage({ type: "ly-ai-open", action: "open" });
+    } catch (e) {}
+  });
+}
+
 /* ---------------- 初始化搜索引擎切换 ---------------- */
 buildPresetRow();
 updatePlaceholder();
