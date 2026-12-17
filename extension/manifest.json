@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "莲阅",
-  "version": "0.3.3",
-  "description": "莲阅浏览器内置：纯净新标签页",
+  "version": "0.4.0",
+  "description": "莲阅浏览器内置：纯净新标签页 + 可选 AI 助手（默认关闭）",
   "icons": {
     "32": "icon.svg",
     "48": "icon.svg",
@@ -10,6 +10,12 @@
   },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
+  },
+  "sidebar_action": {
+    "default_title": "莲阅 AI",
+    "default_panel": "ai-panel.html",
+    "default_icon": "icon.svg",
+    "open_at_install": false
   },
   "background": {
     "scripts": [
@@ -20,7 +26,8 @@
     "storage",
     "tabs",
     "search",
-    "menus"
+    "menus",
+    "scripting"
   ],
   "browser_specific_settings": {
     "gecko": {
@@ -29,6 +36,7 @@
     }
   },
   "host_permissions": [
-    "https://lianyue-search.invalid/*"
+    "https://lianyue-search.invalid/*",
+    "*://*/*"
   ]
 }
