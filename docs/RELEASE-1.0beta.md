@@ -7,7 +7,7 @@
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-1.0beta-win64.zip` | 133.99 MB（140,503,336 字节） | `A71602937B31D01615835A12EA27F2C9978562B3EA8EC3C993D35B20B60A457C` |
+| `LianYue-1.0beta-win64.zip` | 133.99 MB（140,429,240 字节） | `0B21B352A2AA67F6B0409C9157993456DB3E4B7F9167EB8209264BF1BC25B22D` |
 
 > 0.9.2 的改动（内置插件清理与锁死、主页/隐私页搜索引擎切换、隐私浏览页重做、可选 AI 助手等）全部保留，详见 [`RELEASE-0.9.2.md`](RELEASE-0.9.2.md)。
 
@@ -108,7 +108,7 @@
 
 ## 验证记录（2026-12-18，本机 2560×1600 / Windows）
 
-- `7z t LianYue-1.0beta-win64.zip` → `Everything is Ok`（**77 文件 / 13 目录，140,503,336 字节（133.99 MB），sha256 `A71602937B31D01615835A12EA27F2C9978562B3EA8EC3C993D35B20B60A457C`**）；包内 `lianyue.exe` / `lianyue-mcp.exe` / `lianyue.cfg` / `build-info.json` 与构建目录一致；`profile\` 为出厂态（6 个文件 + chrome + 扩展 xpi，两个 xpi（6 个文件 + 11 个文件，均 1.0.0）），没有 `lianyue-agent.json`、没有测试令牌/审计日志
+- `7z t LianYue-1.0beta-win64.zip` → `Everything is Ok`（**77 文件 / 13 目录，140,429,240 字节（133.99 MB），sha256 `0B21B352A2AA67F6B0409C9157993456DB3E4B7F9167EB8209264BF1BC25B22D`**）；包内 `lianyue.exe` / `lianyue-mcp.exe` / `lianyue.cfg` / `build-info.json` 与构建目录一致；`profile\` 为出厂态（6 个文件 + chrome + 扩展 xpi，两个 xpi（6 个文件 + 11 个文件，均 1.0.0）），没有 `lianyue-agent.json`、没有测试令牌/审计日志
 - 出厂冷启动：莲阅设置页 AI 开关为关、外部 Agent 为「关闭（默认）」；点「隐私优先 · 本地 MCP 桥」面板出现并自动生成 32 位令牌，底部按钮为「应用（即时生效）」
 - MCP 桥（完全控制）端到端：`lianyue-mcp.exe --token … --port 18765`（stdio）→ `lianyue_status` 返回 `bridgeConnected: true`、`extensionVersion: "1.0.0"`；`lianyue_open_url` 打开本地测试页 → `active_tab` 标题正确 → `read_page` 返回 275 字正文 → `lianyue_evaluate` 返回 `document.title`、对象 `{a:1,b:[1,2],c:"莲"}`、`#lyinput` 的 value → `lianyue_click` 点 `h1` 与 `#lybtn` 成功 → `lianyue_type` 往 `#lyinput` 填入「你好莲阅 MCP」并读回 → `lianyue_wait_for` 找到 `#lyinput` → `go_back` → `close_tab` → `list_tabs` 正常；全程审计日志在设置页可见（含失败记录）
 - 权限级别：「仅读取」时 `lianyue_open_url` 返回 `denied`；`read_page` 对 `moz-extension://` 页面返回 `unsupported_page`
@@ -143,9 +143,17 @@
 > 注意：AI 设置（服务地址 / 模型 / API Key）和 MCP 令牌都存在**扩展自己的本地存储**里，这一版把 AI 部分挪到了新的扩展 `lianyue-ai@lianyue.local`，所以升级后需要到「莲阅 AI 助手 → 首选项（莲阅设置）」里**重新填一次** AI 配置、重新生成或填入 MCP 令牌；书签、密码、历史、浏览器设置、首页引擎都不受影响。
 
 ### 11.7 新标签页默认入口加入作者站点（本次收尾）
-- `extension/tabs/newtab.js` 的 `DEFAULTS` 第一项 = `{ n: "莲渡文汇", u: "https://leeann.is-a-fullstack.dev/" }`，出厂新标签页共 9 个快捷入口（4 列，第三行 1 个）。
+- `extension/tabs/newtab.js` 的 `DEFAULTS` 第一项 = `{ n: "莲渡文汇", u: "https://leeann.is-a-fullstack.dev/" }`；同时删掉默认里的 arXiv，出厂新标签页**正好 8 个快捷入口、两行 4 列**。
 - 站点实测（curl）：`https://leeann.is-a-fullstack.dev/` 正文 6,239 字节、`assets/style.css` 14,147 字节，无 `@import`/`url()`/外链字体，全站 9 个页面均 200；首字节 1.2～2.5 s（国内直连），静态页无 JS 框架，渲染开销可忽略。
-- **站点侧遗留问题（需作者在 GitHub 处理）**：该域名解析到 `leeann323.github.io`（CNAME 正确，仓库内 `CNAME` 文件内容也正确），但服务器返回的证书是 `CN=*.github.io`（Let's Encrypt），不含 `leeann.is-a-fullstack.dev`，浏览器打开会报 `SSL_ERROR_BAD_CERT_DOMAIN`（「警告：存在安全风险」），只能「接受风险继续」或走 `http://`（目前 200 且未强制 HTTPS）。处理方式：仓库 Settings → Pages → Custom domain 重新保存一次（必要时先删再加），等 GitHub 为自定义域名签发证书后再勾选 Enforce HTTPS。
+- **站点证书（已修复）**：首次实测时该域名返回 `CN=*.github.io`（不含自定义域名），浏览器报 `SSL_ERROR_BAD_CERT_DOMAIN`；GitHub Pages 重新签发后恢复正常：现证书 `CN=leeann.is-a-fullstack.dev`（Let's Encrypt，2027-03-19 到期），莲阅直接打开 `https://leeann.is-a-fullstack.dev/` 正常（实测标题「莲渡文汇 · 渡一程文字，汇一池清谈」）。
+
+### 11.8 「打不开」的页面插画换成莲花（本次收尾）
+- 需求：站点/网络打不开时的提示页上原来是内核自带的狐狸插画，改为莲阅的莲花。
+- 做法（不动内核逻辑，只换资源，`scripts/apply-omni-overrides.ps1` 幂等写入两个 `omni.ja`）：
+  - `browser/omni.ja`：`chrome/browser/skin/classic/browser/lepton/` 下的 `error-connection-failure.svg`、`error-server-not-found.svg`、`error-malformed-url.svg`、`error-session-restore.svg`、`error-tab-crashed.svg`、`blue-berror.svg`、`welcome-back.svg`；
+  - 根 `omni.ja`：`chrome/toolkit/skin/classic/global/illustrations/` 下的 `security-error.svg`（**证书错误页 `net-error-card` 的 `<img>` 用的就是它**）、`no-connection.svg`、`error-malformed-url.svg`。
+  - 插画由 `scripts/gen-lotus-svg.py` 按各自 `viewBox`（300×300 / 221.72×184.08 / 220×156 / 140×140 / 60×60）生成五瓣莲花，莲青渐变 `#8CEBD9 → #4FB3A8 → #2C6A93`，与图标、隐私页保持一致。
+- 验证：`zipfile` 逐字节比对两个 jar 里的条目 = `overrides/omni/ly-*.svg`；打开 `https://expired.badssl.com/`（证书过期）仍进入「警告：存在安全风险」，截图里插画区域采样到莲青像素 5,887 个、上半偏亮（102,199,186）下半偏深（81,165,169），与莲花渐变方向一致。
 
 ## 已知限制
 
