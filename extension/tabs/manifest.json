@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "莲阅新标签页",
+  "version": "1.0.0",
+  "description": "莲阅浏览器内置（已锁定，不可禁用或卸载）：纯净新标签页、主页搜索引擎切换与基础右键菜单",
+  "icons": {
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "search",
+    "menus"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lianyue@lianyue.local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "host_permissions": [
+    "https://lianyue-search.invalid/*"
+  ]
+}
