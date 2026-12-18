@@ -1,5 +1,27 @@
 # 变更记录
 
+## v1.0beta — 外部 Agent 接入（默认关闭）：隐私优先 · 本地 MCP 桥 ＋ 开放自动化 · WebDriver BiDi
+
+### 这一版的核心
+给外部 Agent 开两条二选一的接入线路：默认**关闭**，需要时到「莲阅设置 → 外部 Agent 接入」里选，**默认推荐更安全的隐私线路**。
+
+### 做了什么
+- **设置页整理为「莲阅设置」**：一、AI 助手（原样保留）；二、外部 Agent 接入（三张路线卡片：关闭（默认）/ **隐私优先 · 本地 MCP 桥**（推荐）/ **开放自动化 · WebDriver BiDi**）。卡片下有「为什么切到 / 切走 BiDi 都会自动重启？」说明框；应用按钮随状态变「应用（即时生效）」或「应用并自动重启浏览器」；切 BiDi 时弹「正在重启莲阅浏览器…（不是闪退）」遮罩。
+- **隐私优先 · 本地 MCP 桥（随包附带 `lianyue-mcp.exe`，不需要另外下载）**：
+  - 新增 C# 单文件 MCP 服务器 `lianyue-mcp.exe`（66 KB，.NET Framework 4.x，无第三方依赖；`scripts/mcp/LianYueMcp.cs` + `scripts/build-mcp.ps1`）；默认 MCP **stdio**（一行一条 JSON-RPC），`--http` 时同一端口 `POST /mcp` 提供 Streamable HTTP（`Authorization: Bearer <令牌>`），`--serve` 调试，`GET /health`。
+  - 浏览器**不监听任何端口**：内置扩展（`mcp-bridge.js`）用原生 WebSocket **主动连出去**到 `ws://127.0.0.1:<端口>/bridge?token=…`，3 秒重试；桥每 20 秒 `ping`，扩展回 `pong` 并调一次扩展 API 重置 MV3 事件页空闲计时（实测静置 75 秒仍连通）。
+  - **14 个工具、三级权限**：仅读取（`status/list_tabs/active_tab/read_page/get_selection`）→ 导航（+`open_url/navigate/activate_tab/close_tab/go_back`）→ 完全控制（+`click/type/wait_for/evaluate`）；可选**域名白名单**（只对完全控制类生效）；本地**审计日志**（最近 80 条）；隐私窗口标签页扩展看不到，天然隔离；`lianyue_evaluate` 因为内容脚本沙箱继承扩展 CSP（禁 `eval`），改为往页面注入内联 `<script>` 执行再读回 JSON。
+  - manifest 显式声明 `content_security_policy.extension_pages = "script-src 'self'; object-src 'self';"`（去掉 Firefox MV3 默认的 `upgrade-insecure-requests`，否则 `ws://127.0.0.1` 会被升级成 `wss://` 连不上）。
+  - 桌面 Firefox 扩展没有 `tabs.captureTab`，所以工具里**不含截图**（截图走 BiDi）。
+  - 设置页 MCP 面板：端口 / 令牌（自动生成 32 位、可重新生成）/ 权限级别 / 白名单 / 实时状态 / 「复制 MCP 配置」（command 路径用占位符 `<你的莲阅目录>`）/ 接入步骤 / 审计日志。
+- **开放自动化 · WebDriver BiDi（开关式）**：
+  - 打开后启动器给内核加 `--remote-debugging-port 9222`，Remote Agent 在 `ws://127.0.0.1:9222/session` 提供标准 BiDi（无鉴权，设置页有安全提醒）。注意 Firefox 的 Remote Agent **没有** `/json/version` 之类的 HTTP 接口（404），设置页状态用 HTTP 探测端口是否在监听。
+  - **切换自动重启一次**：页面发 `https://lianyue-agent.invalid/bidi?on=..&port=9222&restart=1` → `lianyue.cfg` observer 取消请求并写 `profile\lianyue-agent.json`，写 `profile\lianyue-restart.request`，设 `browser.sessionstore.resume_session_once=true`，1.3 秒后 `nsIAppStartup.quit(eAttemptQuit)` 正常退出 → 启动器看门人删掉请求文件、用新配置重新拉起（实测约 3.5 秒，标签页恢复）。
+  - 启动器 `lianyue.exe`：读 `lianyue-agent.json` 决定是否加 `--remote-debugging-port`；常驻看门人（按 `lianyue-core.exe` 进程计数判断退出，**不依赖** Windows 上不会自动删除的 `parent.lock`）；支持 `--bidi` / `--bidi=9223` / `--no-bidi` / 环境变量 `LIANYUE_BIDI` 一次性覆盖。
+  - `lianyue.cfg` 关掉 `network.websocket.delay-failed-reconnects`（Firefox 默认会对刚失败的主机推迟 WebSocket 重连），重试稳定 3 秒。
+- **扩展 0.4.0 → 0.5.0**（12 → 14 个文件）：新增 `mcp-bridge.js`、`agent-settings.js`；manifest 加 `options_ui`、显式 CSP、`background.scripts` 加 `mcp-bridge.js`；`ai-settings.html` / `ai.css` 整理为「莲阅设置」。
+- **包体命名 V1.0beta**：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（133.99 MB / 140,500,560 字节，sha256 `E976144F49F35F5D97ABCD9826EC5F06582F001CEB5E18C0E4E18BBE8011965D`）；`build-info.json` version=1.0beta；PE 版本 1.0.0.0。
+
 ## v0.9.2 — 在 0.9.1 基础上新增可选 AI 助手（线路三，默认关闭）
 
 ### 这一版的核心
