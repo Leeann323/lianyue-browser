@@ -291,7 +291,15 @@
       },
       "lianyue@lianyue.local": {
         "installation_mode": "allowed"
+      },
+      "lianyue-ai@lianyue.local": {
+        "installation_mode": "allowed"
       }
+    },
+    "Extensions": {
+      "Locked": [
+        "lianyue@lianyue.local"
+      ]
     }
   }
 }
