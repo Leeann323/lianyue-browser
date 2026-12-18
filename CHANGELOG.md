@@ -20,7 +20,13 @@
   - 启动器 `lianyue.exe`：读 `lianyue-agent.json` 决定是否加 `--remote-debugging-port`；常驻看门人（按 `lianyue-core.exe` 进程计数判断退出，**不依赖** Windows 上不会自动删除的 `parent.lock`）；支持 `--bidi` / `--bidi=9223` / `--no-bidi` / 环境变量 `LIANYUE_BIDI` 一次性覆盖。
   - `lianyue.cfg` 关掉 `network.websocket.delay-failed-reconnects`（Firefox 默认会对刚失败的主机推迟 WebSocket 重连），重试稳定 3 秒。
 - **扩展 0.4.0 → 0.5.0**（12 → 14 个文件）：新增 `mcp-bridge.js`、`agent-settings.js`；manifest 加 `options_ui`、显式 CSP、`background.scripts` 加 `mcp-bridge.js`；`ai-settings.html` / `ai.css` 整理为「莲阅设置」。
-- **包体命名 V1.0beta**：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（133.99 MB / 140,500,560 字节，sha256 `E976144F49F35F5D97ABCD9826EC5F06582F001CEB5E18C0E4E18BBE8011965D`）；`build-info.json` version=1.0beta；PE 版本 1.0.0.0。
+- **内置扩展拆分为两个**：原来一个 `lianyue@lianyue.local` 装着「新标签页 + AI 助手 + 外部 Agent 接入」，现在拆成两个独立扩展；标签页那部分**锁死**，AI 那部分**可以随时禁用或卸载**：
+  - **莲阅新标签页** `lianyue@lianyue.local`（v1.0.0，6 个文件：`manifest.json` / `background.js` / `newtab.html` / `newtab.css` / `newtab.js` / `icon.svg`）：新标签页接管、主页搜索引擎切换、基础右键菜单（用莲阅搜索 / 复制为 Markdown 链接 / 复制链接地址 / 在隐私窗口打开）。
+  - **锁死机制**：`policies.json` 新增 `"Extensions": {"Locked": ["lianyue@lianyue.local"]}`。Gecko 在算扩展权限时会因此去掉 `PERM_CAN_DISABLE` / `PERM_CAN_UNINSTALL`，`about:addons` 里这张卡片**没有开关、也没有「…」菜单**（只剩说明和详细信息），API 层面也禁用/卸载不了；同时继续用 `ExtensionSettings`（`*` → blocked，只放行两个莲阅扩展）保证它是随包预置的那一份。UUID 仍是 `8a015735-e046-4e3a-90e8-519bc860c0a5`，出厂首页 `moz-extension://…/newtab.html` 不动。
+  - **莲阅 AI 助手** `lianyue-ai@lianyue.local`（v1.0.0，11 个文件：`ai-core.js` / `ai.css` / `ai-panel.*` / `ai-settings.*` / `agent-settings.js` / `mcp-bridge.js` / 新增 `ai-background.js` / `icon.svg` / `manifest.json`）：AI 侧栏（`sidebar_action`）、AI 设置页「莲阅设置」（`options_ui`，也是本扩展的选项页）、外部 Agent 接入（MCP 桥 / BiDi 开关）、AI 右键菜单、MCP 桥后台。可选、默认关闭，**可以在 `about:addons` 里随时禁用或卸载**；UUID 固定为 `63f5ec30-d61b-455e-b885-d831b71ed6e4`。
+  - **跨扩展协作**：新标签页右上角的「✦ 问 AI」按钮不再读自己扩展的 `storage.local.ly_ai_config`（拆分后配置在 AI 扩展里），改为 `browser.runtime.sendMessage("lianyue-ai@lianyue.local", {type:"ly-ai-status" | "ly-ai-open"})`；AI 扩展用 `runtime.onMessageExternal` 应答（只接受 `lianyue@lianyue.local` 发来的消息，并检查 AI 开关），AI 扩展被禁用或 AI 未开启时按钮自动隐藏（新标签页在加载/获得焦点/切回可见时重新询问一次）。
+  - 出厂 `prefs.js`：`extensions.webextensions.uuids` 里同时固定两个扩展的 UUID，`extensions.installedDistroAddon.*` 两条都在；`profile\extensions\` 里是两个 xpi（6 个文件 + 11 个文件）。
+- **包体命名 V1.0beta**：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（133.99 MB / 140,503,262 字节，sha256 `E9A79FAA268B032CDF28D462743CACA2EA7B9E7E11C21038F9857D2EA1FABDFF`）；`build-info.json` version=1.0beta；PE 版本 1.0.0.0。
 
 ## v0.9.2 — 在 0.9.1 基础上新增可选 AI 助手（线路三，默认关闭）
 
