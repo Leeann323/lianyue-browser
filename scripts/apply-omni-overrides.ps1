@@ -43,6 +43,25 @@ $rootMap = [ordered]@{
   "indicator-private-browsing.svg" = "chrome/toolkit/skin/classic/global/icons/indicator-private-browsing.svg"
 }
 
+# 「打不开」的页面插画：换成莲阅的莲花，去掉内核自带的狐狸形象。
+# 证书错误页（net-error-card 的 <img>）用的是 root omni.ja 里的 security-error.svg；
+# 连不上 / 地址错误 / 崩溃 / 恢复会话 / 欢迎回来 用的是 browser omni.ja 里的 lepton/error-*.svg。
+$errorMap = [ordered]@{
+  "ly-err-connection.svg"  = "chrome/browser/skin/classic/browser/lepton/error-connection-failure.svg"
+  "ly-err-server.svg"      = "chrome/browser/skin/classic/browser/lepton/error-server-not-found.svg"
+  "ly-err-url.svg"         = "chrome/browser/skin/classic/browser/lepton/error-malformed-url.svg"
+  "ly-err-session.svg"     = "chrome/browser/skin/classic/browser/lepton/error-session-restore.svg"
+  "ly-err-crashed.svg"     = "chrome/browser/skin/classic/browser/lepton/error-tab-crashed.svg"
+  "ly-err-cert-blue.svg"   = "chrome/browser/skin/classic/browser/lepton/blue-berror.svg"
+  "ly-welcome-back.svg"    = "chrome/browser/skin/classic/browser/lepton/welcome-back.svg"
+}
+
+$errorRootMap = [ordered]@{
+  "ly-security-error.svg"  = "chrome/toolkit/skin/classic/global/illustrations/security-error.svg"
+  "ly-no-connection.svg"   = "chrome/toolkit/skin/classic/global/illustrations/no-connection.svg"
+  "ly-toolkit-err-url.svg" = "chrome/toolkit/skin/classic/global/illustrations/error-malformed-url.svg"
+}
+
 function Set-ZipEntry($jarPath, $entryName, [byte[]]$bytes) {
   $zip = [System.IO.Compression.ZipFile]::Open($jarPath, "Update")
   try {
@@ -85,6 +104,24 @@ if ($RootJar) {
     $bytes = [System.IO.File]::ReadAllBytes($src)
     Set-ZipEntry $RootJar $rootMap[$name] $bytes
     Write-Output ("patched {0} <- {1} ({2} bytes)" -f $rootMap[$name], $name, $bytes.Length)
+  }
+}
+
+# 错误页插画（莲花）：browser/omni.ja + root omni.ja
+foreach ($name in $errorMap.Keys) {
+  $src = Join-Path $srcDir $name
+  if (-not (Test-Path $src)) { throw "missing override file: $src" }
+  $bytes = [System.IO.File]::ReadAllBytes($src)
+  Set-ZipEntry $Jar $errorMap[$name] $bytes
+  Write-Output ("patched {0} <- {1} ({2} bytes)" -f $errorMap[$name], $name, $bytes.Length)
+}
+if ($RootJar) {
+  foreach ($name in $errorRootMap.Keys) {
+    $src = Join-Path $srcDir $name
+    if (-not (Test-Path $src)) { throw "missing override file: $src" }
+    $bytes = [System.IO.File]::ReadAllBytes($src)
+    Set-ZipEntry $RootJar $errorRootMap[$name] $bytes
+    Write-Output ("patched {0} <- {1} ({2} bytes)" -f $errorRootMap[$name], $name, $bytes.Length)
   }
 }
 
