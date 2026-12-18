@@ -603,8 +603,7 @@ const DEFAULTS = [
   { n: "知乎", u: "https://www.zhihu.com" },
   { n: "B站", u: "https://www.bilibili.com" },
   { n: "学术", u: "https://scholar.google.com" },
-  { n: "维基", u: "https://zh.wikipedia.org" },
-  { n: "arXiv", u: "https://arxiv.org" }
+  { n: "维基", u: "https://zh.wikipedia.org" }
 ];
 
 let items = [];
