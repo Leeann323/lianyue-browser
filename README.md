@@ -20,7 +20,7 @@
 
 ## 现在到哪一步了
 
-- 当前产物：`LianYue-0.9.2-win64\` + `LianYue-0.9.2-win64.zip`（**133.93 MB / 140,440,369 字节**，sha256 `B2CD0742…3A1E88`，便携，解压双击 `lianyue.exe` 即用）
+- 当前产物：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（**133.99 MB / 140,500,560 字节**，sha256 `E976144F…11965D`，便携，解压双击 `lianyue.exe` 即用）
 - **没有自动更新**（设计如此）：上游更新通道三层锁死，自己也不做更新器；升级靠作者手动发新的完整包，用户解压覆盖程序文件、`profile\` 原地保留即可。原因见 [`CHANGELOG.md`](CHANGELOG.md) 的 v0.9 一节
 - zip 打包规则：在应用目录内打包（根目录扁平，不会多套一层 `dist\LianYue-<版本>\`），并排除 `profile` 下的 `cache2` / `startupCache` / `storage` / `waterfox-blocker` 与 `places.sqlite` 等缓存及个人数据；发布包不会夹带构建机的历史、收藏、Cookie、密码
 - 基座：Waterfox 6.7.9 / Gecko 153.8.0
@@ -31,6 +31,9 @@
 - 隐私页有只读「隐私状态」卡片；关于页显示莲阅版本与内核 Gecko 版本
 - 内核零 Waterfox 字样：设置页、关于页、错误页、about:config、关于对话框均为「莲阅」
 - **可选 AI 助手（默认关闭）**：在 AI 设置里选择 OpenAI 兼容服务（DeepSeek / OpenAI / 通义千问 / Kimi / 智谱 / 本地 Ollama / 自定义）、填模型与 API Key 后开启；侧栏「莲阅 AI」可总结本页 / 翻译选中 / 解释选中 / 提问（流式），新标签页出现「✦ 问 AI」按钮，右键菜单增加 AI 项；不开启不联网，Key 只存本机
+- **外部 Agent 接入（V1.0beta，默认关闭）**：设置页「莲阅设置 → 外部 Agent 接入」三选一（关闭（默认）/ 隐私优先 · 本地 MCP 桥（推荐）/ 开放自动化 · WebDriver BiDi）。
+  - **隐私优先 · 本地 MCP 桥**：随包附带 `lianyue-mcp.exe`（不需要另外下载），内置扩展**主动连出去**到本机回环的桥（浏览器不监听端口）；令牌校验、三级权限（仅读取 / 导航 / 完全控制，共 14 个 `lianyue_*` 工具）、可选域名白名单、审计日志；隐私窗口标签页扩展看不到；**切换即时生效，不需要重启**；Agent 第一次调用工具时自己拉起 `lianyue-mcp.exe`。
+  - **开放自动化 · WebDriver BiDi**：打开 `ws://127.0.0.1:9222/session`（Firefox Remote Agent，无鉴权，Selenium / Puppeteer / 自己写的脚本可用；Playwright 连不上）；切换开关会**自动重启浏览器一次**（正常重启、不是闪退，设置页有原因说明），启动器看门人负责重新拉起。
 
 ---
 
@@ -43,7 +46,9 @@ lianyue/
 │  ├─ rebrand.ps1                   A 路线主流水线：解包 → 改名 → rcedit → ini → 叠加层 → profile → zip
 │  ├─ rebrand-omni.ps1              B 方案：重打包 omni.ja（品牌 + 图片 + 中文文案），跑完自带残留复查
 │  ├─ launcher/LianYueLauncher.cs   lianyue.exe 启动器源码（-profile 指向目录内 profile 后拉起内核）
-│  ├─ build-launcher.ps1            编译 + 部署 lianyue.exe
+│  ├─ build-launcher.ps1            编译 + 部署 lianyue.exe（含 BiDi 开关与看门人自动重启）
+│  ├─ mcp/LianYueMcp.cs             lianyue-mcp.exe 源码（MCP 服务器：stdio + 可选 POST /mcp）
+│  ├─ build-mcp.ps1                 编译 + 部署 lianyue-mcp.exe
 │  ├─ make-dist-zip.ps1            出完整便携包（7z，排除缓存 / 会话 / 日志）
 │  ├─ build-p2.ps1                  P2：clone Waterfox + 铺品牌
 │  ├─ inject-overlay.ps1            P2：编译产物 → 便携版
@@ -60,10 +65,11 @@ lianyue/
 ├─ defaults/pref/lianyue-autoconfig.js
 ├─ distribution/policies.json       企业策略：遥测 / Studies / Pocket / 账号全关，严格跟踪保护，白主题锁定，字体…
 ├─ chrome/userChrome.css            白主题 + 去书签栏 + 扁平化（靠 CSS 变量与 !important）
-├─ extension/                       内置扩展 0.4.0：纯净新标签页（莲花 + 莲阅搜索 + 九宫格）+ 可选 AI 助手（默认关闭）；不再随包第三方插件
+├─ extension/                       内置扩展 0.5.0：纯净新标签页 + 可选 AI 助手 + 外部 Agent 接入（MCP 桥 / BiDi 开关，默认关闭）；不再随包第三方插件
 └─ docs/
    ├─ P2-SETUP.md                   P2 编译手册
-   └─ RELEASE-0.9.md                当前版本的发布说明
+   ├─ RELEASE-0.9.2.md              0.9.2 的发布说明
+   └─ RELEASE-1.0beta.md            当前版本的发布说明
 ```
 
 ---
