@@ -223,14 +223,37 @@ foreach ($f in @("newtab.html", "newtab.css", "newtab.js")) {
 }
 # NOTE: never bake an absolute file:/// path in here. The build directory does
 # not exist on the machine that unpacks the zip, and this policy is locked, so
-# the window would open on an error page ("dead page"). Our extension already
-# replaces the built-in new tab page (chrome_url_overrides.newtab), therefore
-# about:newtab is both correct and portable.
-$homeUrl = "about:newtab"
+# the window would open on an error page ("dead page").
+#
+# Also do NOT use "about:newtab": in this Waterfox build about:newtab is served
+# by AboutNewTabRedirector.newChannel(), which always hands out the built-in
+# Activity Stream page. The extension override only rewrites
+# AboutNewTab.newTabURL, which is read by the Ctrl+T / openNewTab path - NOT by
+# the startup tab. So the first window would show the built-in (blank) page.
+# The moz-extension UUID below is pinned in profile\prefs.js
+# (extensions.webextensions.uuids) and contains no absolute path, so it stays
+# valid after unpacking elsewhere.
+$homeUrl = "moz-extension://8a015735-e046-4e3a-90e8-519bc860c0a5/newtab.html"
 
 $json = Get-Content $polPath -Raw | ConvertFrom-Json
 $json.policies.Preferences | Add-Member -NotePropertyName "browser.startup.homepage" `
   -NotePropertyValue ([pscustomobject]@{ Value = $homeUrl; Status = "locked" }) -Force
+
+# 竖直标签页：默认开启，且启动就是展开的标签列表（SidebarState.launcherExpanded
+# 不跨会话持久化，默认 false，只靠 sidebar.* 五个 pref 会停在 95px 图标 rail）。
+$sidePrefs = [ordered]@{
+  "sidebar.revamp"        = @{ Value = $true;           Status = "default" }
+  "sidebar.verticalTabs"  = @{ Value = $true;           Status = "default" }
+  "sidebar.visibility"    = @{ Value = "always-show";   Status = "default" }
+  "sidebar.autoHide"      = @{ Value = $false;          Status = "default" }
+  "sidebar.width"         = @{ Value = 260;             Status = "default" }
+  "browser.newtab.preload" = @{ Value = $false;         Status = "default" }
+  "sidebar.backupState"   = @{ Value = '{"command":"","panelOpen":false,"bookmarksExpandedFolders":[],"launcherExpanded":true,"launcherVisible":true,"launcherWidth":260,"expandedLauncherWidth":260}'; Status = "default" }
+}
+foreach ($k in $sidePrefs.Keys) {
+  $json.policies.Preferences | Add-Member -NotePropertyName $k `
+    -NotePropertyValue ([pscustomobject]$sidePrefs[$k]) -Force
+}
 $txt = $json | ConvertTo-Json -Depth 12
 # 绝不能带 BOM：Firefox 遇到 BOM 会整份忽略策略文件
 [System.IO.File]::WriteAllText($polPath, $txt, (New-Object System.Text.UTF8Encoding($false)))
