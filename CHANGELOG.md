@@ -3,9 +3,10 @@
 ## v1.0beta — 外部 Agent 接入（默认关闭）：隐私优先 · 本地 MCP 桥 ＋ 开放自动化 · WebDriver BiDi
 
 ### 新标签页默认加入作者站点「莲渡文汇」（收尾）
-- 内置「莲阅新标签页」的默认快捷入口（`DEFAULTS`）第一项改为作者的站点 `https://leeann.is-a-fullstack.dev/`（名称「莲渡文汇」），出厂新标签页一眼就能看到；其余 8 个默认入口不动，用户可在「编辑 → 添加/修改/删除」里自行调整（存在 `localStorage` 的 `ly_quick`，不影响出厂默认）。
-- 站点侧同时确认：整站是纯静态（HTML 6 KB + CSS 14 KB，无外链字体/图片/脚本，GitHub Pages 带缓存头），浏览器端不需要任何额外优化；唯一遗留是站点证书只覆盖 `*.github.io`、不覆盖自定义域名（详见发布说明「已知限制」）。
-- 包体：`LianYue-1.0beta-win64.zip` 140,503,336 字节（133.99 MB），sha256 `A71602937B31D01615835A12EA27F2C9978562B3EA8EC3C993D35B20B60A457C`。
+- 内置「莲阅新标签页」的默认快捷入口（`DEFAULTS`）**第一项**改为作者的站点 `https://leeann.is-a-fullstack.dev/`（名称「莲渡文汇」）；同时删掉默认里的 arXiv，**出厂正好 8 个入口、两行 4 列**，不多不少。用户仍可在「编辑 → 添加/修改/删除」里自行调整（存在 `localStorage` 的 `ly_quick`，不影响出厂默认）。
+- 站点侧确认：整站是纯静态（HTML 6 KB + CSS 14 KB，无外链字体/图片/脚本，GitHub Pages 带缓存头），浏览器端不需要任何额外优化。首次实测时该域名返回的是 `*.github.io` 通配证书（浏览器报 `SSL_ERROR_BAD_CERT_DOMAIN`），GitHub Pages 重新签发后已恢复：现证书 `CN=leeann.is-a-fullstack.dev`（Let's Encrypt YR1，有效期到 2027-03-19），浏览器直接打开正常。
+- **「打不开」的页面插画换成莲花**：把内核里所有错误页插画（证书错误 `security-error.svg`、连不上 `error-connection-failure.svg`、域名不存在 `error-server-not-found.svg`、地址错误 `error-malformed-url.svg` + toolkit 版、证书链错误 `blue-berror.svg`、崩溃 `error-tab-crashed.svg`、恢复会话 `error-session-restore.svg`、欢迎回来 `welcome-back.svg`、断网 `no-connection.svg`）全部替换成莲阅的五瓣莲花 SVG（莲青渐变，`overrides/omni/ly-*.svg`，由 `scripts/gen-lotus-svg.py` 按各自 viewBox 生成，`scripts/apply-omni-overrides.ps1` 写入两个 omni.ja），错误页上不再出现内核自带的狐狸插画。
+- 包体：`LianYue-1.0beta-win64.zip` 140,429,240 字节（133.92 MB），sha256 `0B21B352A2AA67F6B0409C9157993456DB3E4B7F9167EB8209264BF1BC25B22D`。
 
 ### 这一版的核心
 给外部 Agent 开两条二选一的接入线路：默认**关闭**，需要时到「莲阅设置 → 外部 Agent 接入」里选，**默认推荐更安全的隐私线路**。
@@ -31,7 +32,7 @@
   - **莲阅 AI 助手** `lianyue-ai@lianyue.local`（v1.0.0，11 个文件：`ai-core.js` / `ai.css` / `ai-panel.*` / `ai-settings.*` / `agent-settings.js` / `mcp-bridge.js` / 新增 `ai-background.js` / `icon.svg` / `manifest.json`）：AI 侧栏（`sidebar_action`）、AI 设置页「莲阅设置」（`options_ui`，也是本扩展的选项页）、外部 Agent 接入（MCP 桥 / BiDi 开关）、AI 右键菜单、MCP 桥后台。可选、默认关闭，**可以在 `about:addons` 里随时禁用或卸载**；UUID 固定为 `63f5ec30-d61b-455e-b885-d831b71ed6e4`。
   - **跨扩展协作**：新标签页右上角的「✦ 问 AI」按钮不再读自己扩展的 `storage.local.ly_ai_config`（拆分后配置在 AI 扩展里），改为 `browser.runtime.sendMessage("lianyue-ai@lianyue.local", {type:"ly-ai-status" | "ly-ai-open"})`；AI 扩展用 `runtime.onMessageExternal` 应答（只接受 `lianyue@lianyue.local` 发来的消息，并检查 AI 开关），AI 扩展被禁用或 AI 未开启时按钮自动隐藏（新标签页在加载/获得焦点/切回可见时重新询问一次）。
   - 出厂 `prefs.js`：`extensions.webextensions.uuids` 里同时固定两个扩展的 UUID，`extensions.installedDistroAddon.*` 两条都在；`profile\extensions\` 里是两个 xpi（6 个文件 + 11 个文件）。
-- **包体命名 V1.0beta**：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（133.99 MB / 140,503,336 字节，sha256 `A71602937B31D01615835A12EA27F2C9978562B3EA8EC3C993D35B20B60A457C`）；`build-info.json` version=1.0beta；PE 版本 1.0.0.0。
+- **包体命名 V1.0beta**：`LianYue-1.0beta-win64\` + `LianYue-1.0beta-win64.zip`（133.99 MB / 140,429,240 字节，sha256 `0B21B352A2AA67F6B0409C9157993456DB3E4B7F9167EB8209264BF1BC25B22D`）；`build-info.json` version=1.0beta；PE 版本 1.0.0.0。
 
 ## v0.9.2 — 在 0.9.1 基础上新增可选 AI 助手（线路三，默认关闭）
 
