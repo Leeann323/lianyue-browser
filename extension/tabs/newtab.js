@@ -595,6 +595,8 @@ const KEY = "ly_quick";
 const PALETTE = ["#0f766e", "#1d4ed8", "#6d28d9", "#b45309", "#0369a1", "#9d174d", "#155e75", "#374151"];
 
 const DEFAULTS = [
+  /* 作者自己的站点，放在第一位 */
+  { n: "莲渡文汇", u: "https://leeann.is-a-fullstack.dev/" },
   { n: "Google", u: "https://www.google.com" },
   { n: "Bing", u: "https://www.bing.com" },
   { n: "GitHub", u: "https://github.com" },
