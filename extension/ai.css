@@ -403,3 +403,226 @@ body.ai-settings-body {
     box-shadow: none;
   }
 }
+
+/* ===================== 莲阅设置：外部 Agent 接入 ===================== */
+.ly-sec-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  margin: 18px 0 8px;
+  padding-left: 2px;
+  letter-spacing: .02em;
+}
+.ly-lead {
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.ly-lead strong, .ly-route-desc strong, .ly-warn strong { color: var(--text); }
+
+.ly-routes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.ly-route {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .12s, background .12s, box-shadow .12s;
+}
+.ly-route:hover { border-color: var(--border-strong); }
+.ly-route.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(47, 143, 134, .14);
+}
+.ly-route input[type="radio"] {
+  margin-top: 3px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  accent-color: var(--accent);
+}
+.ly-route-body { min-width: 0; }
+.ly-route-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.ly-route-desc { font-size: 11.5px; color: var(--dim); line-height: 1.65; }
+.ly-route-desc code, .ly-warn code, .ly-kv code, .ai-hint code, .ly-steps code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 11px;
+  background: #eef3f2;
+  border: 1px solid #d7e4e1;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.ly-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #226a63;
+  background: #dff1ee;
+  border: 1px solid #b6ded8;
+  border-radius: 999px;
+  padding: 0 8px;
+  line-height: 1.7;
+}
+.ly-tag-warn { color: #8a4a12; background: #fdf0e2; border-color: #efd0ae; }
+
+.ly-warn {
+  font-size: 11.5px;
+  color: #6b4a1d;
+  background: #fdf6ea;
+  border: 1px solid #ecd6b0;
+  border-radius: 9px;
+  padding: 9px 11px;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.ly-warn strong { color: #5c3d12; }
+
+.ly-apply {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+.ly-apply-text { font-size: 12px; color: var(--dim); line-height: 1.6; flex: 1 1 240px; }
+
+.ly-state {
+  font-size: 12px;
+  color: var(--dim);
+  background: #f6faf9;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  line-height: 1.55;
+}
+.ly-state.is-ok { color: #1f6b52; background: #eaf7f1; border-color: #b6dfcb; }
+.ly-state.is-wait { color: #6b4a1d; background: #fdf6ea; border-color: #ecd6b0; }
+.ly-state.is-warn { color: #8d3a33; background: #fdf2f1; border-color: #f0c7c2; }
+
+.ly-kv { font-size: 12px; color: var(--text); }
+
+.ai-row textarea {
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: 0;
+  resize: vertical;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+.ai-row textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(47, 143, 134, .16);
+}
+
+.ly-pre {
+  margin: 8px 0;
+  padding: 9px 11px;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #21323f;
+  background: #f3f8f7;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+  user-select: text;
+}
+
+.ly-details {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.ly-details summary { cursor: pointer; color: var(--accent-strong); font-weight: 500; }
+.ly-steps { margin: 8px 0 6px 18px; line-height: 1.8; }
+.ly-steps li { margin-bottom: 3px; }
+
+.ly-audit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+.ly-audit-head h3 { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.ly-audit-head .ai-btn { height: 26px; padding: 0 10px; font-size: 11.5px; }
+.ly-audit {
+  max-height: 230px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.ly-audit-empty { padding: 10px 12px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.ly-audit-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  border-bottom: 1px solid #eef3f2;
+}
+.ly-audit-row:last-child { border-bottom: 0; }
+.ly-audit-row.is-fail { background: #fdf6f5; }
+.ly-audit-time { color: var(--muted); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.ly-audit-tool { color: var(--accent-strong); font-weight: 500; flex: 0 0 auto; }
+.ly-audit-sum { color: var(--dim); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ly-audit-row.is-fail .ly-audit-sum { color: #8d3a33; white-space: normal; }
+
+.ly-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(24, 40, 38, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ly-overlay[hidden] { display: none; }
+.ly-overlay-card {
+  width: min(420px, 100%);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(16, 24, 40, .22);
+}
+.ly-overlay-card h2 { font-size: 15px; margin: 12px 0 8px; color: var(--text); }
+.ly-overlay-card p { font-size: 12.5px; color: var(--dim); line-height: 1.7; }
+.ly-overlay-small { margin-top: 8px; font-size: 11.5px !important; color: var(--muted) !important; }
+.ly-spinner {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border: 3px solid #d9ebe8;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: ly-spin .9s linear infinite;
+}
+@keyframes ly-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ly-spinner { animation-duration: 2.4s; }
+}
+
