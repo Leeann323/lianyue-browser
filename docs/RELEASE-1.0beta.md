@@ -3,11 +3,11 @@
 - **版本**：1.0beta（上游 Waterfox 6.7.9 / Gecko 153.8.0，BuildID 20261122144342）
 - **形态**：便携版，解压即用；双击目录下的 `lianyue.exe`，数据只写在 `profile\`
 - **更新方式**：**作者手动发版**，没有自动更新。升级是下新的完整包，把程序文件覆盖到旧目录，`profile\` 原地保留。
-- **这一版相对 0.9.2 的新增**：**外部 Agent 接入（V1.0beta，默认关闭）**——内置扩展 0.4.0 → 0.5.0，设置页整理为「莲阅设置」，新增两条二选一的接入线路：① **隐私优先 · 本地 MCP 桥**（随包附带 `lianyue-mcp.exe`，不需要另外下载）；② **开放自动化 · WebDriver BiDi**（开关式，切换时自动重启一次）。默认关闭，默认走隐私线路。详见第 11 条。
+- **这一版相对 0.9.2 的新增**：**外部 Agent 接入（V1.0beta，默认关闭）**——内置扩展 0.4.0 → 0.5.0，设置页整理为「莲阅设置」，新增两条二选一的接入线路：① **隐私优先 · 本地 MCP 桥**（随包附带 `lianyue-mcp.exe`，不需要另外下载）；② **开放自动化 · WebDriver BiDi**（开关式，切换时自动重启一次）。默认关闭，默认走隐私线路。另外把内置扩展**拆成两个**：「莲阅新标签页」（锁死，不可禁用/卸载）与「莲阅 AI 助手」（可选、可禁用/卸载）。详见第 11 条。
 
 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- |
-| `LianYue-1.0beta-win64.zip` | 133.99 MB（140,500,560 字节） | `E976144F49F35F5D97ABCD9826EC5F06582F001CEB5E18C0E4E18BBE8011965D` |
+| `LianYue-1.0beta-win64.zip` | 133.99 MB（140,503,262 字节） | `E9A79FAA268B032CDF28D462743CACA2EA7B9E7E11C21038F9857D2EA1FABDFF` |
 
 > 0.9.2 的改动（内置插件清理与锁死、主页/隐私页搜索引擎切换、隐私浏览页重做、可选 AI 助手等）全部保留，详见 [`RELEASE-0.9.2.md`](RELEASE-0.9.2.md)。
 
@@ -82,7 +82,20 @@
   - `lianyue.cfg` 里关了 `network.websocket.delay-failed-reconnects`（Firefox 默认会对刚失败过的主机推迟 WebSocket 重连，等待越拖越长），让扩展的 3 秒重试保持稳定，Agent 第一次调工具不必等十几秒才连上。
 - **界面上的说明**：设置页「外部 Agent 接入」卡片下方常驻一段黄色说明框「为什么切到 / 切走 BiDi 都会自动重启？」（含 `--remote-debugging-port` 的原因、三步流程、「不是闪退」），重启遮罩里也再强调一次。
 
-### 11.5 内置扩展 0.4.0 → 0.5.0（文件 12 → 14 个）
+### 11.5 内置扩展拆成两个（V1.0beta 收尾）
+
+- **为什么要拆**：以前一个扩展同时管「新标签页」和「AI 助手」，用户不想用 AI 时没法单独关掉它；现在 AI 是可插拔的，标签页那部分是浏览器的门面，必须一直在、也必须不可禁用。
+- **莲阅新标签页** `lianyue@lianyue.local`（v1.0.0，6 个文件）：`manifest.json` / `background.js`（新标签页接管 + 基础右键菜单）/ `newtab.html` / `newtab.css` / `newtab.js`（搜索框、主页引擎胶囊条与管理面板、隐私页切换、「✦ 问 AI」入口）/ `icon.svg`。权限只要 `storage,tabs,search,menus`，host 权限只有 `https://lianyue-search.invalid/*`（主页切换默认引擎用的被拦截地址）。
+- **锁死（不可禁用 / 不可卸载）**：`policies.json` 新增 `"Extensions": {"Locked": ["lianyue@lianyue.local"]}`。Gecko 在 `AddonInternal.permissions()` 里会据此去掉 `PERM_CAN_DISABLE` / `PERM_CAN_UNINSTALL`，于是 `about:addons` 里这张卡片**没有启用开关、也没有「…」菜单**（禁用/卸载/检查更新都没了），`addon.disable()` / `addon.uninstall()` 在 API 层同样不可用；配合原有的 `ExtensionSettings`（`*` → `blocked`，只放行两个莲阅扩展）、`extensions.autoDisableScopes=0`、`xpinstall.signatures.required=false`，冷启动即启用、也不会被自动禁用。
+  - `Extensions.Locked` 是 Firefox 企业策略 `Extensions` 策略里的字段（`Install` / `Uninstall` / `Locked`），本机 Gecko 153 的 `policies-schema.json` 里有；`about:policies` 里没有报错。
+- **莲阅 AI 助手** `lianyue-ai@lianyue.local`（v1.0.0，11 个文件）：`ai-core.js` / `ai.css` / `ai-panel.html` / `ai-panel.js`（侧栏面板，`sidebar_action`）/ `ai-settings.html` / `ai-settings.js`（AI 助手设置）/ `agent-settings.js`（外部 Agent 接入设置）/ `mcp-bridge.js`（MCP 桥）/ 新增 `ai-background.js`（AI 右键菜单 + 打开侧栏 + 跨扩展消息）/ `icon.svg` / `manifest.json`。权限 `storage,tabs,menus,scripting`，host 权限 `*://*/*`（抓正文、注入脚本、连你配置的 AI 服务）。可选、默认关闭，**用户可以在 `about:addons` 里随时禁用或卸载**；卸掉之后新标签页照常工作，只是不再有「✦ 问 AI」和 AI 右键菜单。
+- **跨扩展协作**：新标签页不再读自己扩展的 `storage.local.ly_ai_config`（拆分后 AI 配置存在 AI 扩展里），改为 `runtime.sendMessage("lianyue-ai@lianyue.local", {type:"ly-ai-status"})`；AI 扩展用 `runtime.onMessageExternal` 应答（校验 `sender.id === "lianyue@lianyue.local"`，并返回 AI 开关状态）。点「✦ 问 AI」时发 `{type:"ly-ai-open"}`，由 AI 扩展写 `ly_ai_pending` 并 `sidebarAction.open()`。AI 扩展被禁用 / 未安装 / AI 关着时，新标签页按钮自动隐藏（页面加载、获得焦点、切回可见时各问一次）。
+- 出厂 `prefs.js`：`extensions.webextensions.uuids` 同时固定 `lianyue@lianyue.local` = `8a015735-e046-4e3a-90e8-519bc860c0a5`（首页链接不变）与 `lianyue-ai@lianyue.local` = `63f5ec30-d61b-455e-b885-d831b71ed6e4`；`extensions.installedDistroAddon.*` 两条都在；`profile\extensions\` 是两个 xpi。
+- 原来的单扩展 `manifest.json`（`chrome_url_overrides` + `sidebar_action` + `options_ui` 同一个 manifest）不再存在；`mcp-bridge.js` 的 `EXT_VERSION` 升到 `1.0.0`。
+- 0.5.0 时代这些实现（`mcp-bridge.js` 约 740 行、`agent-settings.js` 约 570 行、`ai-settings.html` 的路线卡片 / MCP 面板 / BiDi 面板 / 重启遮罩）原样搬进「莲阅 AI 助手」扩展，逻辑没变：
+
+### 11.6 单扩展 0.5.0 的实现细节（现在是「莲阅 AI 助手」扩展里的文件）
+
 
 - 新增 `mcp-bridge.js`（约 740 行）：`mode=mcp` 且令牌非空时连桥、3 秒重试、20 秒 ping 保活、14 个工具的实现与分派、权限级别 / 白名单 / 审计、把状态写到 `browser.storage.local` 的 `ly_mcp_status`（`off` / `connecting` / `connected` / `retrying` / `bidi`）与审计 `ly_mcp_audit`；配置键 `ly_mcp_config {mode, host, port, token, level, allowedDomains, audit}`。
 - 新增 `agent-settings.js`（约 550 行）：莲阅设置页「外部 Agent 接入」的全部逻辑（读写配置、自动生成令牌、脏检测、应用按钮文案、MCP 状态实时刷新、BiDi 端口探测、审计日志渲染、重启遮罩 15 秒兜底提示）。
@@ -95,9 +108,9 @@
 
 ## 验证记录（2026-12-18，本机 2560×1600 / Windows）
 
-- `7z t LianYue-1.0beta-win64.zip` → `Everything is Ok`（**76 文件 / 13 目录，140,500,560 字节（133.99 MB），sha256 `E976144F49F35F5D97ABCD9826EC5F06582F001CEB5E18C0E4E18BBE8011965D`**）；包内 `lianyue.exe` / `lianyue-mcp.exe` / `lianyue.cfg` / `build-info.json` 与构建目录一致；`profile\` 为出厂态（6 个文件 + chrome + 扩展 xpi，14 个文件的 0.5.0 xpi），没有 `lianyue-agent.json`、没有测试令牌/审计日志
+- `7z t LianYue-1.0beta-win64.zip` → `Everything is Ok`（**77 文件 / 13 目录，140,503,262 字节（133.99 MB），sha256 `E9A79FAA268B032CDF28D462743CACA2EA7B9E7E11C21038F9857D2EA1FABDFF`**）；包内 `lianyue.exe` / `lianyue-mcp.exe` / `lianyue.cfg` / `build-info.json` 与构建目录一致；`profile\` 为出厂态（6 个文件 + chrome + 扩展 xpi，两个 xpi（6 个文件 + 11 个文件，均 1.0.0）），没有 `lianyue-agent.json`、没有测试令牌/审计日志
 - 出厂冷启动：莲阅设置页 AI 开关为关、外部 Agent 为「关闭（默认）」；点「隐私优先 · 本地 MCP 桥」面板出现并自动生成 32 位令牌，底部按钮为「应用（即时生效）」
-- MCP 桥（完全控制）端到端：`lianyue-mcp.exe --token … --port 18765`（stdio）→ `lianyue_status` 返回 `bridgeConnected: true`、`extensionVersion: "0.5.0"`；`lianyue_open_url` 打开本地测试页 → `active_tab` 标题正确 → `read_page` 返回 275 字正文 → `lianyue_evaluate` 返回 `document.title`、对象 `{a:1,b:[1,2],c:"莲"}`、`#lyinput` 的 value → `lianyue_click` 点 `h1` 与 `#lybtn` 成功 → `lianyue_type` 往 `#lyinput` 填入「你好莲阅 MCP」并读回 → `lianyue_wait_for` 找到 `#lyinput` → `go_back` → `close_tab` → `list_tabs` 正常；全程审计日志在设置页可见（含失败记录）
+- MCP 桥（完全控制）端到端：`lianyue-mcp.exe --token … --port 18765`（stdio）→ `lianyue_status` 返回 `bridgeConnected: true`、`extensionVersion: "1.0.0"`；`lianyue_open_url` 打开本地测试页 → `active_tab` 标题正确 → `read_page` 返回 275 字正文 → `lianyue_evaluate` 返回 `document.title`、对象 `{a:1,b:[1,2],c:"莲"}`、`#lyinput` 的 value → `lianyue_click` 点 `h1` 与 `#lybtn` 成功 → `lianyue_type` 往 `#lyinput` 填入「你好莲阅 MCP」并读回 → `lianyue_wait_for` 找到 `#lyinput` → `go_back` → `close_tab` → `list_tabs` 正常；全程审计日志在设置页可见（含失败记录）
 - 权限级别：「仅读取」时 `lianyue_open_url` 返回 `denied`；`read_page` 对 `moz-extension://` 页面返回 `unsupported_page`
 - 保活：连上后静置 75 秒仍 `connected`，`list_tabs` 正常（20 秒 ping + 扩展回 pong 顺带调扩展 API 重置空闲计时）
 - 重连：关掉 `lianyue-mcp.exe` 后扩展进入 3 秒重试；重新启动 `lianyue-mcp.exe`（或 Agent 第一次调用时自动拉起）后 0.7～3.2 秒内连上；浏览器重启后再跑完整 13 步端到端仍全部通过
@@ -106,6 +119,15 @@
 - BiDi 开关（关 → 开）：设置页选 BiDi 卡片 → 按钮变「应用并自动重启浏览器」→ 点击后 `profile\lianyue-agent.json` 写入 `{"bidi":true,"port":9222,…}`、`lianyue-restart.request` 被启动器消费删除、浏览器约 3.5 秒后自动重新出现（同一 `lianyue.exe` 进程看门人重拉）；`lianyue-core.exe` 命令行带 `--remote-debugging-port 9222`；原始 WebSocket 客户端连 `ws://127.0.0.1:9222/session` 握手 101，`session.new` 返回 `sessionId`（browserVersion 153.8.0），`browsingContext.getTree` 返回当前标签页上下文，`session.end` 正常；设置页状态变「● BiDi 正在运行：ws://127.0.0.1:9222/session」
 - BiDi 开关（开 → 关 / 开 → MCP）：点击后自动重启，9222 端口关闭，`lianyue-agent.json` 变 `"bidi":false`，标签页恢复；再跑 MCP 端到端仍全通
 - 启动器覆盖参数：`--bidi` → 9222 开；`--bidi=9223` → 9223 开；`--no-bidi`（配置为 true）→ 无调试端口；`LIANYUE_BIDI=0`（配置为 true）→ 无调试端口；`LIANYUE_BIDI=9224` → 9224 开；无覆盖 + 配置 true → 9222 开
+
+### 双扩展拆分与「锁死」的验证（同日补测）
+
+- 「莲阅新标签页」`lianyue@lianyue.local`：`about:addons` 卡片**没有启用开关、没有「…」菜单**（只能看详细信息），`about:policies` 的「错误」页没有 `Extensions` / `ExtensionSettings` 报错；`extensions.json` 里 `active=true`、`userDisabled=false`。
+- 「莲阅 AI 助手」`lianyue-ai@lianyue.local`：`about:addons` 里开关与「…」菜单齐全（可禁用/卸载），选项页指向 `ai-settings.html`。
+- 冷启动（出厂 profile）：新标签页正常打开、引擎胶囊条正常；AI 默认关闭，「✦ 问 AI」不显示；`profile\extensions\` 只有两个莲阅 xpi。
+- 跨扩展消息：在 AI 设置里勾选「开启莲阅 AI 助手」并保存 → 回到新标签页（加载/聚焦时重新询问）→「✦ 问 AI」出现（截图像素对比：编辑栏区域非背景像素占比 0.1579 → 0.2437）；点击按钮 → AI 扩展打开侧栏（窗口标题变「莲阅 AI」）。把 AI 开关关掉再回新标签页 → 按钮消失（0.2437 → 0.1579）。
+- MCP 桥（在 AI 扩展里）端到端 13 步全部通过：`lianyue_status` 返回 `bridgeConnected: true`、`extensionVersion: "1.0.0"`；`open_url` → `active_tab` → `read_page`（275 字）→ `evaluate`（`document.title`、对象、`#lyinput` 的 value）→ `click` / `type`（读回「你好莲阅 MCP」）→ `wait_for` → `go_back` → `close_tab` → `list_tabs`；级别从「仅读取」改成「完全控制」后即时生效。
+- BiDi（在 AI 扩展的设置页）：点「应用并自动重启浏览器」→ 浏览器约 5 秒后自动回来、`lianyue-agent.json` 写入 `{"bidi":true,...}`、9222 可连（`session.new` / `getTree` / `session.end` 正常）；再切回「关闭」→ 再重启一次、9222 关闭、`lianyue-agent.json` 变 `{"bidi":false,...}`。
 
 ## 怎么升级到新版本（手动）
 
