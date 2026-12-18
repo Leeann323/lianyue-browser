@@ -23,10 +23,18 @@ if ($Version -eq '') {
   $Version = (Get-Content (Join-Path $App 'build-info.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 }
 
-# PE 版本资源要 4 段：0.9 -> 0.9.0.0
+# PE 版本资源要 4 段纯数字：0.9 -> 0.9.0.0；1.0beta -> 1.0.0.0（非数字后缀只用于展示）
 $peVer = $Version
+if ($peVer -notmatch '^\d+(\.\d+){0,3}$') {
+  $parts = @()
+  foreach ($seg in ($peVer -split '\.')) {
+    $m = [regex]::Match($seg, '^\d+')
+    if ($m.Success) { $parts += $m.Value } else { $parts += '0' }
+  }
+  $peVer = ($parts -join '.')
+}
 $n = ($peVer -split '\.').Count
-if ($n -eq 2) { $peVer = $peVer + '.0.0' } elseif ($n -eq 3) { $peVer = $peVer + '.0' }
+if ($n -eq 1) { $peVer = $peVer + '.0.0.0' } elseif ($n -eq 2) { $peVer = $peVer + '.0.0' } elseif ($n -eq 3) { $peVer = $peVer + '.0' }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $out) | Out-Null
 
 & $csc /nologo /target:winexe /platform:anycpu /optimize+ "/win32icon:$ico" "/out:$out" $src `
