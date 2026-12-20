@@ -1,0 +1,183 @@
+name: ESR 月度检查（只构草稿，不发布）
+
+# 对应 docs/RUNBOOK-QUARTERLY.md 的 1–4 步：
+#   查最新 ESR → （有新版才动）取内核 → 重建 → 静态检查 + 8 项冒烟 → 传草稿 Release
+# 只产出草稿：发布仍需人工点「Publish」，并顺手更新 build/kernel.json 与 CHANGELOG。
+
+on:
+  schedule:
+    - cron: "0 3 1 * *"          # 每月 1 日 03:00 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "强制指定 ESR 版本（如 153.10.0，可带 esr 后缀）；留空=自动查最新"
+        required: false
+        default: ""
+      product_version:
+        description: "产品版本号（如 1.1beta）；留空=用 build/kernel.json 里的 product"
+        required: false
+        default: ""
+      force_build:
+        description: "即使没有新 ESR 也构建一次（验证流水线用）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  check:
+    name: 查最新 ESR
+    runs-on: windows-latest
+    outputs:
+      newer: ${{ steps.esr.outputs.newer }}
+      version: ${{ steps.esr.outputs.version }}
+      product: ${{ steps.esr.outputs.product }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: line-0.1          # 默认分支 main 只做落地页；流水线固定跑 0.1 线「莲阅·清」源码
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 判定有没有新版本
+        id: esr
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          $forced = "${{ inputs.version }}"
+          if ($forced) {
+            python -X utf8 scripts/check-esr.py --current "0.0.0" --json esr.json
+          } else {
+            python -X utf8 scripts/check-esr.py --json esr.json
+          }
+          $rc = $LASTEXITCODE
+          $info = Get-Content esr.json -Raw | ConvertFrom-Json
+          $ver = if ($forced) { $forced -replace 'esr$','' } else { $info.remote.esr }
+          $product = "${{ inputs.product_version }}"
+          if (-not $product) { $product = (Get-Content build/kernel.json -Raw | ConvertFrom-Json).product }
+          "version=$ver"     >> $env:GITHUB_OUTPUT
+          "product=$product" >> $env:GITHUB_OUTPUT
+          if ($rc -eq 3 -or $forced -or "${{ inputs.force_build }}" -eq "true") {
+            "newer=true"  >> $env:GITHUB_OUTPUT
+          } else {
+            "newer=false" >> $env:GITHUB_OUTPUT
+          }
+          Write-Host "上游 ESR=$ver 本地=$(($info.current)) 判定 newer=$($rc -eq 3 -or $forced)"
+
+  build:
+    name: 取内核 · 重建 · 检查 · 冒烟
+    needs: check
+    if: needs.check.outputs.newer == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: line-0.1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 装依赖（PIL 给品牌图重生成）
+        run: python -m pip install --upgrade pillow
+
+      - name: 取 rcedit（exe 图标/版本资源）
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force .cache | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe" `
+            -OutFile ".cache\rcedit.exe"
+
+      - name: 打内置扩展（新标签页 + AI；拦截扩展用仓库里的 build/xpi）
+        run: python -X utf8 scripts/build-extensions.py ai tabs
+
+      - name: 第三方许可是否最新
+        shell: pwsh
+        run: |
+          python -X utf8 scripts/gen-notices.py --check
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::warning::LICENSE-ghostery-adblocker 过期，已按当前清单重新生成"
+            python -X utf8 scripts/gen-notices.py
+          }
+
+      - name: 取内核源（解官方 ESR 安装包）
+        shell: pwsh
+        run: |
+          python -X utf8 scripts/fetch-esr.py --version "${{ needs.check.outputs.version }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 重建便携包
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.check.outputs.version }}"
+          $product = "${{ needs.check.outputs.product }}"
+          python -X utf8 scripts/rebuild-portable.py `
+            --source ".cache\esr\firefox-$ver-win64" `
+            --out "dist\LianYue-$product-win64" `
+            --version "$product" --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 静态检查（check-upgrade）
+        shell: pwsh
+        run: |
+          python -X utf8 scripts/check-upgrade.py --package "dist\LianYue-${{ needs.check.outputs.product }}-win64" --json check.json
+          $rc = $LASTEXITCODE
+          Get-Content check.json -Raw | ConvertFrom-Json |
+            Select-Object -ExpandProperty summary | Format-List | Out-String | Write-Host
+          # 有 FAIL 就停：换内核后该修的是脚本/映射，不是放过这个包
+          if ($rc -ne 0) { Write-Host "::error::check-upgrade 有 FAIL，见 check.json"; exit 1 }
+
+      - name: 8 项冒烟（会自己复制一份包，跑完删掉）
+        shell: pwsh
+        run: |
+          python -X utf8 scripts/smoke-8.py --package "dist\LianYue-${{ needs.check.outputs.product }}-win64" --json smoke.json
+          if ($LASTEXITCODE -ne 0) { Write-Host "::warning::冒烟有失败项（GUI 环境差异？），见 smoke.json" }
+
+      - name: 收集结果
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item check.json, smoke.json, esr.json out -ErrorAction SilentlyContinue
+          Copy-Item "${{ github.workspace }}\dist\LianYue-*.zip" out -ErrorAction SilentlyContinue
+          "${{ needs.check.outputs.version }}" | Out-File -Encoding utf8 out\ESR-VERSION.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lianyue-esr-${{ needs.check.outputs.version }}
+          path: |
+            out/*
+            dist/LianYue-*.json
+          retention-days: 14
+
+      - name: 建草稿 Release（不发布）
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ver = "${{ needs.check.outputs.version }}"
+          $tag = "esr-$ver"
+          $zip = Get-ChildItem "dist\LianYue-*.zip" | Select-Object -First 1
+          $check = Get-Content check.json -Raw | ConvertFrom-Json
+          $smoke = if (Test-Path smoke.json) { (Get-Content smoke.json -Raw | ConvertFrom-Json).rows } else { @() }
+          $lines = @(
+            "自动构建的草稿：内核 Firefox ESR $ver（由 `.github/workflows/esr-monthly.yml` 生成）。",
+            "",
+            "## 检查",
+            "- check-upgrade：PASS $($check.summary.pass) / WARN $($check.summary.warn) / FAIL $($check.summary.fail)",
+            "- 8 项冒烟：" + (($smoke | Where-Object ok).Count) + "/" + $smoke.Count + " 通过",
+            "",
+            "## 发布前人工确认",
+            "1. 冒烟全过（失败项逐条看，不要带着失败发）",
+            "2. `docs/RUNBOOK-QUARTERLY.md` 第 5 步：更新 `build/kernel.json`、CHANGELOG、RELEASE 说明",
+            "3. 旧版本包继续留在 Release 里（回滚用）"
+          )
+          $lines -join "`n" | Out-File -Encoding utf8 out\notes.md
+          gh release create $tag $zip.FullName --draft --title "LianYue ESR $ver（草稿）" --notes-file out\notes.md
