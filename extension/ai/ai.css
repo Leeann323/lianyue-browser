@@ -3,17 +3,17 @@
  */
 :root {
   color-scheme: light;
-  --bg: #f4f9f8;
-  --bg-soft: #eaf4f2;
+  --bg: #eef8f6;
+  --bg-soft: #e2f3f0;
   --card: #ffffff;
-  --border: #c9dcd8;
-  --border-strong: #9ab7b2;
+  --border: #bcdcd6;
+  --border-strong: #86b3ab;
   --text: #1f2937;
   --dim: #52606d;
   --muted: #6b7785;
-  --accent: #2f8f86;
-  --accent-strong: #277c74;
-  --accent-soft: #e2f1ef;
+  --accent: #1b7f7a;
+  --accent-strong: #156a66;
+  --accent-soft: #d8efea;
   --danger: #b4483f;
   --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 10px rgba(16, 24, 40, .05);
 }
@@ -235,7 +235,7 @@ body.ai-panel {
 .ai-inputrow textarea::placeholder { color: #84919d; }
 .ai-inputrow textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(47, 143, 134, .16);
+  box-shadow: 0 0 0 2px rgba(27, 127, 122, .16);
 }
 .ai-send, .ai-stop {
   flex: 0 0 auto;
@@ -335,7 +335,7 @@ body.ai-settings-body {
 }
 .ai-row input:focus, .ai-row select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(47, 143, 134, .16);
+  box-shadow: 0 0 0 2px rgba(27, 127, 122, .16);
 }
 .ai-row .ai-hint {
   font-size: 11px;
@@ -437,7 +437,7 @@ body.ai-settings-body {
 .ly-route.is-selected {
   border-color: var(--accent);
   background: var(--accent-soft);
-  box-shadow: 0 0 0 2px rgba(47, 143, 134, .14);
+  box-shadow: 0 0 0 2px rgba(27, 127, 122, .14);
 }
 .ly-route input[type="radio"] {
   margin-top: 3px;
@@ -531,7 +531,7 @@ body.ai-settings-body {
 }
 .ai-row textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(47, 143, 134, .16);
+  box-shadow: 0 0 0 2px rgba(27, 127, 122, .16);
 }
 
 .ly-pre {
