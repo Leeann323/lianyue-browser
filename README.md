@@ -1,8 +1,8 @@
-# 莲阅浏览器 / LianYue Browser —— 0.1 线「莲清」（`line-0.1`）
+# 莲阅浏览器 / LianYue Browser —— 0.1 线「莲阅·清」（`line-0.1`）
 
 > **两条支线**（交替更新、互不合并，详见 [`docs/LINES.md`](docs/LINES.md)）：
-> - **1.0 线「莲源」** → 分支 [`line-1.0`](https://github.com/Leeann323/lianyue-browser/tree/line-1.0)：Waterfox 6.7.9 血统，内核自带 Rust 拦截引擎 + 树形标签 + Feeds + iCloud 密码 + 外部 Agent（MCP 桥 / BiDi）。
-> - **0.1 线「莲清」** → **本分支 `line-0.1`**：官方 Firefox ESR 153.9.0 血统，便携重打包（不编译内核），自研 WebExtension 拦截 + 竖标签树 + 65 项外观开关。
+> - **1.0 线「莲阅·源」** → 分支 [`line-1.0`](https://github.com/Leeann323/lianyue-browser/tree/line-1.0)：Waterfox 6.7.9 血统，内核自带 Rust 拦截引擎 + 树形标签 + Feeds + iCloud 密码 + 外部 Agent（MCP 桥 / BiDi）。
+> - **0.1 线「莲阅·清」** → **本分支 `line-0.1`**：官方 Firefox ESR 153.9.0 血统，便携重打包（不编译内核），自研 WebExtension 拦截 + 竖标签树 + 65 项外观开关。
 
 基于 **官方 Firefox ESR 153.9.0** 的 Windows 优先生产力 + 隐私浏览器（便携重打包，不编译内核）。
 品牌名 **莲阅浏览器**，可执行文件 **`lianyue.exe`**（内核改名 `lianyue-core.exe`），配色「清莲青 + 静谧深蓝」，全白主题（不用亚克力 / Mica）。
@@ -10,7 +10,7 @@
 
 ---
 
-## 历史路线（1.0 线「莲源」的 A / B / P2；0.1 线「莲清」走的是「官方 ESR 便携重打包」，见下方「当前路线」）
+## 历史路线（1.0 线「莲阅·源」的 A / B / P2；0.1 线「莲阅·清」走的是「官方 ESR 便携重打包」，见下方「当前路线」）
 
 | 路线 | 做法 | 状态 |
 |---|---|---|

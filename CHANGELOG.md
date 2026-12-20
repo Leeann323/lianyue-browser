@@ -5,7 +5,7 @@
 这一版**不动内核**（仍是官方 Firefox ESR 153.9.0），只换过滤引擎那一层：清单、引擎、许可说明，外加把「拦截到底有没有用」
 从口头说法变成可复跑的测量。
 
-> **名称与版本号（本版起）**：官方 ESR 血统这条线定名 **「莲清」（LianQing）**，分支 `line-0.1`，版本号从 **0.1** 起编（本版 = 0.1beta，tag `v0.1beta`）；Waterfox 血统的 1.0 线（`line-1.0`）定名 **「莲源」（LianYuan）**，版本号仍为 1.0beta 系列不变。
+> **名称与版本号（本版起）**：官方 ESR 血统这条线定名 **「莲阅·清」（LianQing）**，分支 `line-0.1`，版本号从 **0.1** 起编（本版 = 0.1beta，tag `v0.1beta`）；Waterfox 血统的 1.0 线（`line-1.0`）定名 **「莲阅·源」（LianYuan）**，版本号仍为 1.0beta 系列不变。
 
 ### 过滤清单：停用 Waterfox 遗留表，引擎重编
 - `lists/manifest.json` 里 `waterfox-unbreak.txt` 改为 `enabled: false`（Waterfox 时代遗留，整张表只有 **1 条规则**，
