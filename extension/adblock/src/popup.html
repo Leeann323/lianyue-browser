@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>莲阅拦截</title>
+<style>
+  body { margin:0; width:300px; font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:#17222b; }
+  header { padding:12px 16px; background:#e2f1ef; color:#2f8f86; font-weight:600; }
+  .num { padding:18px 16px 6px; font-size:34px; font-weight:700; }
+  .num small { font-size:13px; font-weight:400; color:#5b6b76; margin-left:6px; }
+  ul { list-style:none; margin:0; padding:6px 16px 12px; }
+  li { display:flex; justify-content:space-between; padding:3px 0; color:#41525d; }
+  .err { color:#b23a48; }
+  button { margin:4px 16px 6px; padding:6px 14px; border-radius:999px; border:1px solid #2f8f86;
+           background:#fff; color:#2f8f86; cursor:pointer; }
+  button:hover { background:#2f8f86; color:#fff; }
+</style>
+</head>
+<body>
+<header>莲阅拦截</header>
+<div class="num"><span id="total">0</span><small>本页拦截</small></div>
+<ul>
+  <li><span>广告</span><span id="ads">0</span></li>
+  <li><span>追踪器</span><span id="trackers">0</span></li>
+  <li><span>弹窗</span><span id="popups">0</span></li>
+</ul>
+<button id="pause">在本站暂停</button>
+<script src="popup.js"></script>
+</body>
+</html>

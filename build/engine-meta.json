@@ -1,0 +1,183 @@
+{
+  "builtAt": "2026-12-19T14:22:22.933Z",
+  "engineVersion": 899,
+  "listCount": 21,
+  "listBytes": 8788636,
+  "filters": 206619,
+  "trackerDomains": 48359,
+  "engineBytes": 9488301,
+  "engineSha256": "452366a682d54d70018f9a0cb1b4d24d12864af6244ae7a59f81fe24ff280a7d",
+  "trackerBytes": 1020232,
+  "buildMs": 867,
+  "redirectResources": 13,
+  "lists": [
+    {
+      "file": "easylist.txt",
+      "name": "EasyList",
+      "category": "ad",
+      "license": "CC BY-SA 3.0 / GPL-3.0",
+      "bytes": 2086924,
+      "filters": 79070
+    },
+    {
+      "file": "easyprivacy.txt",
+      "name": "EasyPrivacy",
+      "category": "tracker",
+      "license": "CC BY-SA 3.0 / GPL-3.0",
+      "bytes": 1520866,
+      "filters": 56790
+    },
+    {
+      "file": "adguard-tracking-protection.txt",
+      "name": "AdGuard Tracking Protection",
+      "category": "tracker",
+      "license": "GPL-3.0",
+      "bytes": 191589,
+      "filters": 2820
+    },
+    {
+      "file": "peter-lowe-adservers.txt",
+      "name": "Peter Lowe's Ad and tracking server list",
+      "category": "ad",
+      "license": "free (pcv-l) ",
+      "bytes": 70316,
+      "filters": 3555
+    },
+    {
+      "file": "easylist-cookie.txt",
+      "name": "EasyList Cookie",
+      "category": "annoyance",
+      "license": "CC BY-SA 3.0 / GPL-3.0",
+      "bytes": 1220126,
+      "filters": 28220
+    },
+    {
+      "file": "ublock-annoyances-cookies.txt",
+      "name": "uBlock Annoyances - Cookie notices",
+      "category": "annoyance",
+      "license": "GPL-3.0",
+      "bytes": 378176,
+      "filters": 2410
+    },
+    {
+      "file": "ublock-filters.txt",
+      "name": "uBlock filters",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 469751,
+      "filters": 6053
+    },
+    {
+      "file": "ublock-filters-general.txt",
+      "name": "uBlock filters - General",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 709620,
+      "filters": 2855
+    },
+    {
+      "file": "ublock-privacy.txt",
+      "name": "uBlock filters - Privacy",
+      "category": "tracker",
+      "license": "GPL-3.0",
+      "bytes": 185661,
+      "filters": 1799
+    },
+    {
+      "file": "ublock-badware.txt",
+      "name": "uBlock filters - Badware risks",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 273450,
+      "filters": 4887
+    },
+    {
+      "file": "ublock-quick-fixes.txt",
+      "name": "uBlock filters - Quick fixes",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 81382,
+      "filters": 373
+    },
+    {
+      "file": "ublock-unbreak.txt",
+      "name": "uBlock filters - Unbreak",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 281894,
+      "filters": 2572
+    },
+    {
+      "file": "ublock-resource-abuse.txt",
+      "name": "uBlock filters - Resource abuse",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 9256,
+      "filters": 78
+    },
+    {
+      "file": "ublock-link-shorteners.txt",
+      "name": "uBlock filters - Link shorteners",
+      "category": "annoyance",
+      "license": "GPL-3.0",
+      "bytes": 122392,
+      "filters": 1346
+    },
+    {
+      "file": "ublock-filters-2020.txt",
+      "name": "uBlock filters - 2020",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 133306,
+      "filters": 1697
+    },
+    {
+      "file": "ublock-filters-2021.txt",
+      "name": "uBlock filters - 2021",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 166220,
+      "filters": 2248
+    },
+    {
+      "file": "ublock-filters-2022.txt",
+      "name": "uBlock filters - 2022",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 156957,
+      "filters": 1936
+    },
+    {
+      "file": "ublock-filters-2023.txt",
+      "name": "uBlock filters - 2023",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 214178,
+      "filters": 2412
+    },
+    {
+      "file": "ublock-filters-2024.txt",
+      "name": "uBlock filters - 2024",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 231216,
+      "filters": 2179
+    },
+    {
+      "file": "ublock-filters-2025.txt",
+      "name": "uBlock filters - 2025",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 170265,
+      "filters": 1917
+    },
+    {
+      "file": "ublock-filters-2026.txt",
+      "name": "uBlock filters - 2026",
+      "category": "ad",
+      "license": "GPL-3.0",
+      "bytes": 115071,
+      "filters": 1402
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+/* 莲阅浏览器 · 隐私浏览页（about:privatebrowsing）
+ * 画风：浅色莲青底 + 白色卡片 + 原创莲花标识，与主页 / 设置页统一；
+ * 去掉默认的紫色渐变、深色搜索条、狐狸尾巴底纹和任何第三方商标。 */
+
+@import url("chrome://global/skin/in-content/info-pages.css");
+
+html.private {
+  --ly-bg-1: #f7fbfa;
+  --ly-bg-2: #edf6f4;
+  --ly-bg-3: #e4f1ee;
+  --ly-card: #ffffff;
+  --ly-border: #cbdcd8;
+  --ly-text: #1f2937;
+  --ly-dim: #52606d;
+  --ly-accent: #2f8f86;
+  --ly-accent-hover: #277c74;
+  --ly-accent-active: #226a63;
+
+  --background-color-canvas: var(--ly-bg-2);
+  --link-color: var(--ly-accent);
+  --link-color-hover: var(--ly-accent-hover);
+  --link-color-active: var(--ly-accent-active);
+  --in-content-banner-background: #ffffff;
+  --in-content-banner-text-color: var(--ly-text);
+  --button-background-color-hover: rgba(47, 143, 134, 0.10);
+  --button-background-color-active: rgba(47, 143, 134, 0.16);
+
+  color-scheme: light;
+  color: var(--ly-text);
+  background: linear-gradient(180deg, var(--ly-bg-1) 0%, var(--ly-bg-2) 55%, var(--ly-bg-3) 100%) !important;
+  min-height: 100vh;
+}
+
+html,
+body {
+  background-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--ly-text, #1f2937);
+  line-height: 1.6;
+}
+
+/* 柔和莲青光晕底纹（固定铺满，不影响内容点击） */
+html.private body::before {
+  content: "" !important;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(58% 54% at 12% 6%, rgba(79, 179, 168, 0.16), transparent 62%),
+    radial-gradient(52% 48% at 90% 94%, rgba(44, 106, 147, 0.12), transparent 64%),
+    radial-gradient(40% 34% at 84% 8%, rgba(140, 235, 217, 0.18), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.private body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- 主容器 ---------------- */
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.logo-and-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 14px;
+}
+
+.logo {
+  display: inline-block;
+  width: 84px;
+  height: 84px;
+  background: url("chrome://browser/skin/privatebrowsing/pbm-logo.svg") no-repeat center center / contain;
+}
+
+.wordmark {
+  display: none !important;
+}
+
+.nova-tagline {
+  display: block !important;
+  margin: 0 0 22px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #1f2937;
+  text-align: center;
+}
+
+/* ---------------- 搜索框 ---------------- */
+.search-inner-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  margin: 0 auto 8px;
+  padding: 0;
+}
+
+content-search-handoff-ui {
+  width: 100%;
+  max-width: 560px;
+  --content-search-handoff-ui-background-color: #ffffff;
+  --content-search-handoff-ui-color: #1f2937;
+  --content-search-handoff-ui-fill: #52606d;
+  --content-search-handoff-ui-caret-color: #1f2937;
+  --content-search-handoff-ui-border-width: 1px;
+  --content-search-handoff-ui-border-radius: 12px;
+  --content-search-handoff-ui-unfocused-border-color: #b9cfca;
+  --content-search-handoff-ui-fakefocus-border-color: #2f8f86;
+  --content-search-handoff-ui-fakefocus-box-shadow-inner: rgba(47, 143, 134, 0.22);
+  --content-search-handoff-ui-fakefocus-box-shadow-outer: rgba(47, 143, 134, 0.14);
+  --content-search-handoff-ui-engine-icon: var(--newtab-search-icon);
+}
+
+/* ---------------- 说明卡片 ---------------- */
+.info-border {
+  margin: 26px auto 0;
+  padding: 0;
+  max-width: 560px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.info {
+  background: #ffffff;
+  border: 1px solid #d6e6e2;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(47, 143, 134, 0.07);
+  padding: 16px 20px 18px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ly-dim, #52606d);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+/* 标题和上方大字重复，只保留大字 */
+#info-title {
+  display: none !important;
+}
+
+#info-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #52606d;
+}
+
+#private-browsing-myths,
+#private-browsing-myths:link,
+a:link,
+.text-link {
+  color: var(--ly-accent, #2f8f86);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#private-browsing-myths {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+a:hover,
+#private-browsing-myths:hover {
+  color: var(--ly-accent-hover, #277c74);
+}
+
+/* ---------------- 顶部提示条（若出现） ---------------- */
+.search-banner {
+  width: 100%;
+  background-color: #ffffff;
+  color: #1f2937;
+  border-bottom: 1px solid #d6e6e2;
+}
+
+.banner-body {
+  margin: auto;
+  width: max-content;
+  background-image: url("chrome://global/skin/icons/settings.svg");
+  background-position: left 0 top 50px;
+  background-repeat: no-repeat;
+  background-size: 32px;
+  -moz-context-properties: fill;
+  fill: #2f8f86;
+  padding: 34px 0 34px 44px;
+}
+
+.banner-body:dir(rtl) {
+  background-position-x: right;
+}
+
+.banner-body h1 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.3;
+  margin: 6px 0;
+}
+
+.banner-body p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 4px 0;
+  color: #52606d;
+}
+
+.search-banner-close-button {
+  float: inline-end;
+  min-width: 28px;
+  min-height: 28px;
+  height: 28px;
+  line-height: 0;
+  margin: 16px;
+  padding: 0;
+  background-color: inherit;
+  border: 0;
+}
+
+.search-banner-close-image {
+  -moz-context-properties: fill;
+  fill: #52606d;
+  width: 20px;
+}
+
+/* ---------------- 非隐私窗口提示 / 按钮 ---------------- */
+body > p.showNormal {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+#startPrivateBrowsing {
+  font: inherit;
+  font-size: 14px;
+  color: #ffffff;
+  background: #2f8f86;
+  border: 1px solid #2f8f86;
+  border-radius: 9px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+#startPrivateBrowsing:hover {
+  background: #277c74;
+  border-color: #277c74;
+}
+
+#startPrivateBrowsing:focus-visible {
+  outline: 2px solid #2f8f86;
+  outline-offset: 2px;
+}
+
+/* ---------------- 推广位一律不显示（莲阅不发第三方推广） ---------------- */
+.promo {
+  display: none !important;
+}
+
+/* ---------------- 高对比度兜底 ---------------- */
+@media (forced-colors: active) {
+  html.private {
+    background: Canvas !important;
+    color: CanvasText;
+  }
+  html.private body::before {
+    content: none !important;
+  }
+  .info {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+    color: CanvasText;
+  }
+  #info-body,
+  .nova-tagline,
+  a:link,
+  #private-browsing-myths:link {
+    color: CanvasText;
+  }
+  #startPrivateBrowsing {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+  search-handoff-button,
+  content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: Canvas;
+    --content-search-handoff-ui-color: CanvasText;
+    --content-search-handoff-ui-fill: CanvasText;
+    --content-search-handoff-ui-unfocused-border-color: CanvasText;
+  }
+}

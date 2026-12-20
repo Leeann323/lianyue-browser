@@ -1,0 +1,62 @@
+/* ===========================================================
+   莲阅浏览器 —— shadow DOM 里的外观规则（ui-shadow.css）
+   -----------------------------------------------------------
+   为什么单独一份：
+     有些部件（侧栏底部图标条、菜单内部的滚动容器与内距）在 ESR 153
+     里是 Shadow DOM 里的元素，userChrome.css 的选择器根本照不到，
+     只能往那个 shadow root 里塞一份样式表。
+   谁注入：chrome://lianyue/content/ui-inject.js（由 lianyue.cfg 在
+     browser-delayed-startup-finished 时注入窗口），它把本文件整段
+     写进匹配 host 的 shadow root 里的 <style data-ly-ui="1">。
+   开关怎么进来（实测结论，和最初设想不同）：
+     ESR 153 的 shadow 里 `:host-context(.ly-xxx)` 一律不匹配
+     （连 [class*=…] 这种写法也不匹配，见 docs/P3-5-REPORT.md 的否证表），
+     但 `:host` 和普通选择器都正常。所以改成：
+       ui-inject.js 把 <html> 上需要的 ly-* class「镜像」到各 host 元素上，
+       本文件用 :host(.ly-xxx) 接。
+     切换开关 = AutoConfig 改 <html> 的 class = ui-inject 同步镜像，
+     不用重新注入样式表。
+   每条规则上方的 ly-xxx 就是 ui-registry.json 里的 class。
+   =========================================================== */
+
+/* sidebar.hide-tools —— 隐藏侧栏底部图标条
+   sidebar-main 的 shadow 结构：div.wrapper > [slot, splitter, div.buttons-wrapper]，
+   div.buttons-wrapper 就是底部那一排工具/扩展按钮。 */
+:host(.ly-sidebar-hide-tools) div.buttons-wrapper {
+  display: none !important;
+}
+
+/* sidebar.hide-splitter —— 隐藏侧栏分隔线（图标条上方那条可拖动的线） */
+:host(.ly-sidebar-hide-splitter) #sidebar-tools-and-extensions-splitter {
+  display: none !important;
+}
+
+/* skin.menu-tight —— 菜单上下贴边
+   menupopup 的 shadow 里是 arrowscrollbox.menupopup-arrowscrollbox，
+   上下各有 4px 内距（把 slotted 的菜单项垫起来）。 */
+:host(.ly-menu-tight) .menupopup-arrowscrollbox {
+  padding-block: 0 !important;
+}
+
+/* skin.menu-big-font —— 菜单大字
+   菜单项在 light DOM，但被 slotted 进 shadow 里的 arrowscrollbox，
+   继承沿「扁平树」走，所以改这里的 font-size 能作用到菜单项。 */
+:host(.ly-menu-big-font) .menupopup-arrowscrollbox {
+  font-size: 13px !important;
+}
+
+/* skin.menu-no-scrollbar —— 菜单不显示滚动条
+   scrollbox 在 arrowscrollbox（menupopup shadow 里的那个）的 shadow 里，
+   所以这条要落在 arrowscrollbox 的 shadow root 上。
+   ly-in-menu="1" 是 ui-inject.js 给「属于菜单的」arrowscrollbox 打的标记，
+   免得标签条那个 arrowscrollbox 被一起改掉。 */
+:host(.ly-menu-no-scrollbar[ly-in-menu="1"]) scrollbox {
+  scrollbar-width: none !important;
+}
+
+/* tabs.compact 的 shadow 侧补丁：竖标签条 arrowscrollbox 的 shadow 里
+   两端各有 16px 的 spacer，把标签行往下推。紧凑模式下收掉。 */
+:host(#tabbrowser-arrowscrollbox.ly-tabs-compact) spacer {
+  block-size: 0 !important;
+  min-height: 0 !important;
+}

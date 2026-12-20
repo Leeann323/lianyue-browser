@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>莲阅拦截</title>
+<link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+<main>
+  <div class="badge">已拦截</div>
+  <h1>这个页面被莲阅拦截了</h1>
+  <p class="lead">它被判定为广告或追踪页面，所以没有打开。</p>
+  <dl>
+    <dt>被拦截的地址</dt>
+    <dd id="blocked-url">—</dd>
+    <dt>命中的规则</dt>
+    <dd id="blocked-rule">—</dd>
+  </dl>
+  <p class="actions">
+    <a id="load-anyway" href="#">仍然加载</a>
+    <a id="go-back" href="javascript:history.back()">返回</a>
+  </p>
+</main>
+<script src="blocked.js"></script>
+</body>
+</html>

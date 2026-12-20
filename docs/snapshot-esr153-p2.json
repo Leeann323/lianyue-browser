@@ -1,0 +1,369 @@
+{
+  "package": "D:\\English_Road\\projects\\goose-workspace\\lianyue\\.cache\\p1\\LianYue-esr153",
+  "mode": "lianyue",
+  "versions": {
+    "app.Name": "LianYue",
+    "app.Version": "153.9.0",
+    "app.BuildID": "20261202012535",
+    "app.ID": "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}",
+    "app.Vendor": "LianYue",
+    "app.SourceRepository": "https://github.com/mozilla-firefox/firefox",
+    "app.SourceStamp": "f358a201fbf6d2eac0fbb60c7b3cc5a44a864fc2",
+    "platform.Milestone": "153.9.0",
+    "platform.BuildID": "20261202012535",
+    "build-info": {
+      "product": "莲阅浏览器",
+      "appName": "lianyue",
+      "version": "1.0beta-esr",
+      "buildRoute": "A+B (rename + PE resources + omni.ja repack, no compile)",
+      "upstreamProduct": "Firefox ESR",
+      "upstreamVersion": "153.9.0",
+      "upstreamGecko": "153.9.0",
+      "homepage": "moz-extension://8a015735-e046-4e3a-90e8-519bc860c0a5/newtab.html",
+      "upstreamGeckoSrc": "https://github.com/mozilla-firefox/firefox",
+      "license": "MPL-2.0"
+    }
+  },
+  "layout": {
+    "missing": []
+  },
+  "omni": {
+    "browser": {
+      "total": 5312,
+      "hit": 10,
+      "miss": [
+        "chrome/browser/content/browser/waterfox/settings/waterfoxAppearance.mjs",
+        "chrome/browser/content/browser/waterfox/settings/WaterfoxSettingsPanes.mjs",
+        "localization/zh-CN/browser/waterfox/appearance.ftl",
+        "localization/en-US/browser/waterfox/appearance.ftl",
+        "chrome/browser/skin/classic/browser/lepton/error-connection-failure.svg",
+        "chrome/browser/skin/classic/browser/lepton/error-server-not-found.svg",
+        "chrome/browser/skin/classic/browser/lepton/error-malformed-url.svg",
+        "chrome/browser/skin/classic/browser/lepton/error-session-restore.svg",
+        "chrome/browser/skin/classic/browser/lepton/error-tab-crashed.svg",
+        "chrome/browser/skin/classic/browser/lepton/blue-berror.svg",
+        "chrome/browser/skin/classic/browser/lepton/welcome-back.svg"
+      ],
+      "waterfox_named": 0
+    },
+    "root": {
+      "total": 2583,
+      "hit": 5,
+      "miss": [],
+      "waterfox_named": 0
+    }
+  },
+  "extensions": {
+    "lianyue-adblock@lianyue.local.xpi": {
+      "file": "lianyue-adblock@lianyue.local.xpi",
+      "bytes": 4596060,
+      "files": 15,
+      "id": "lianyue-adblock@lianyue.local",
+      "uuid": "lianyue-adblock@lianyue.local",
+      "version": "0.2.0",
+      "manifest_version": 2,
+      "permissions": [
+        "webRequest",
+        "webRequestBlocking",
+        "<all_urls>",
+        "storage",
+        "tabs"
+      ],
+      "host_permissions": []
+    },
+    "lianyue-ai@lianyue.local.xpi": {
+      "file": "lianyue-ai@lianyue.local.xpi",
+      "bytes": 36980,
+      "files": 11,
+      "id": "lianyue-ai@lianyue.local",
+      "uuid": "lianyue-ai@lianyue.local",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "tabs",
+        "menus",
+        "scripting"
+      ],
+      "host_permissions": [
+        "*://*/*"
+      ]
+    },
+    "lianyue@lianyue.local.xpi": {
+      "file": "lianyue@lianyue.local.xpi",
+      "bytes": 15666,
+      "files": 6,
+      "id": "lianyue@lianyue.local",
+      "uuid": "lianyue@lianyue.local",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "tabs",
+        "search",
+        "menus"
+      ],
+      "host_permissions": [
+        "https://lianyue-search.invalid/*"
+      ]
+    }
+  },
+  "policies": {
+    "bytes": 7985,
+    "keys": [
+      "Cookies",
+      "DisableAppUpdate",
+      "DisableFeedbackCommands",
+      "DisableFirefoxAccounts",
+      "DisableFirefoxStudies",
+      "DisablePocket",
+      "DisableSetDesktopBackground",
+      "DisableTelemetry",
+      "DontCheckDefaultBrowser",
+      "EnableTrackingProtection",
+      "ExtensionSettings",
+      "Extensions",
+      "FirefoxHome",
+      "NoDefaultBookmarks",
+      "OfferToSaveLogins",
+      "OverrideFirstRunPage",
+      "OverridePostUpdatePage",
+      "PasswordManagerEnabled",
+      "Preferences",
+      "SearchBar",
+      "UserMessaging"
+    ],
+    "locked": [
+      "lianyue@lianyue.local"
+    ],
+    "extension_settings": [
+      "*",
+      "lianyue@lianyue.local",
+      "lianyue-ai@lianyue.local",
+      "lianyue-adblock@lianyue.local"
+    ],
+    "prefs": [
+      "app.update.auto",
+      "app.update.background.enabled",
+      "app.update.checkInstallTime",
+      "app.update.enabled",
+      "app.update.langpack.enabled",
+      "app.update.service.enabled",
+      "app.update.staging.enabled",
+      "app.update.url",
+      "app.update.url.details",
+      "app.update.url.manual",
+      "browser.aboutwelcome.enabled",
+      "browser.compactmode.show",
+      "browser.discovery.enabled",
+      "browser.messaging-system.whatsNewPanel.enabled",
+      "browser.newtab.preload",
+      "browser.newtabpage.activity-stream.feeds.section.topstories",
+      "browser.newtabpage.activity-stream.showSponsored",
+      "browser.newtabpage.activity-stream.showSponsoredTopSites",
+      "browser.search.suggest.enabled",
+      "browser.startup.firstrunSkipsHomepage",
+      "browser.startup.homepage",
+      "browser.startup.homepage_override.mstone",
+      "browser.tabs.closeWindowWithLastTab",
+      "browser.tabs.drawInTitlebar",
+      "browser.tabs.insertAfterCurrent",
+      "browser.tabs.insertRelatedAfterCurrent",
+      "browser.theme.content-theme",
+      "browser.theme.native-theme",
+      "browser.theme.toolbar-theme",
+      "browser.toolbars.bookmarks.visibility",
+      "browser.uidensity",
+      "browser.urlbar.placeholderName",
+      "browser.urlbar.placeholderName.private",
+      "browser.urlbar.suggest.searches",
+      "browser.urlbar.trimURLs",
+      "extensions.autoDisableScopes",
+      "extensions.pocket.enabled",
+      "identity.fxaccounts.enabled",
+      "intl.accept_languages",
+      "intl.locale.requested",
+      "intl.multilingual.downloadEnabled",
+      "layout.css.prefers-color-scheme.content-override",
+      "lianyue.accent.ink",
+      "lianyue.accent.jade",
+      "lianyue.accent.lotus",
+      "privacy.donottrackheader.enabled",
+      "privacy.globalprivacycontrol.enabled",
+      "privacy.trackingprotection.emailtracking.enabled",
+      "sidebar.autoHide",
+      "sidebar.backupState",
+      "sidebar.revamp",
+      "sidebar.verticalTabs",
+      "sidebar.visibility",
+      "sidebar.width",
+      "startup.homepage_welcome_url",
+      "startup.homepage_welcome_url.additional",
+      "toolkit.legacyUserProfileCustomizations.stylesheets",
+      "trailhead.firstrun.didSeeAboutWelcome",
+      "widget.windows.mica",
+      "xpinstall.signatures.required"
+    ]
+  },
+  "blocker": {},
+  "adblock": {
+    "found": true,
+    "file": "lianyue-adblock@lianyue.local.xpi",
+    "bytes": 4596060,
+    "version": "0.2.0",
+    "mv": 2,
+    "has_engine": true,
+    "has_tracker_index": true,
+    "has_cosmetic_script": true,
+    "engine_bytes": 9476989,
+    "policy_mode": "allowed"
+  },
+  "uuid_pinning": {
+    "pinned": true,
+    "newtab_uuid": "4d8de53f-0d9b-5634-bbfc-79336c7bca69",
+    "homepage_uuid": "4d8de53f-0d9b-5634-bbfc-79336c7bca69"
+  },
+  "brand": {
+    "lianyue.cfg": 8,
+    "binaries": {}
+  },
+  "api": {
+    "policies_engine": true,
+    "sidebar_verticaltabs": false,
+    "sidebar_engine": true,
+    "builtin_addons_dir": true,
+    "errorpage_security_svg": true
+  },
+  "results": [
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "application.ini 品牌正确（LianYue 153.9.0）"
+    },
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "内核 Milestone=153.9.0"
+    },
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "build-info.json：莲阅浏览器 1.0beta-esr / upstream Firefox ESR 153.9.0"
+    },
+    {
+      "level": "PASS",
+      "section": "结构",
+      "message": "关键文件齐全（8/8）"
+    },
+    {
+      "level": "FAIL",
+      "section": "omni",
+      "message": "browser/omni.ja：10/21 处覆盖有落点，11 处需要重定向（否则这些界面会回落原版）"
+    },
+    {
+      "level": "PASS",
+      "section": "omni",
+      "message": "root/omni.ja：5 处覆盖全部有落点（共 2583 条目）"
+    },
+    {
+      "level": "PASS",
+      "section": "扩展",
+      "message": "lianyue-adblock@lianyue.local.xpi → lianyue-adblock@lianyue.local v0.2.0（15 文件, 4596060 字节, 权限 5 项）"
+    },
+    {
+      "level": "PASS",
+      "section": "扩展",
+      "message": "lianyue-ai@lianyue.local.xpi → lianyue-ai@lianyue.local v1.0.0（11 文件, 36980 字节, 权限 4 项）"
+    },
+    {
+      "level": "WARN",
+      "section": "扩展",
+      "message": "lianyue-ai@lianyue.local.xpi 是 MV3：新拦截扩展若也用 MV3，拿不到 blocking webRequest，需走 MV2 或特权 JS"
+    },
+    {
+      "level": "PASS",
+      "section": "扩展",
+      "message": "lianyue@lianyue.local.xpi → lianyue@lianyue.local v1.0.0（6 文件, 15666 字节, 权限 4 项）"
+    },
+    {
+      "level": "WARN",
+      "section": "扩展",
+      "message": "lianyue@lianyue.local.xpi 是 MV3：新拦截扩展若也用 MV3，拿不到 blocking webRequest，需走 MV2 或特权 JS"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "Extensions.Locked = ['lianyue@lianyue.local']"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "ExtensionSettings 覆盖 4 个扩展 ID"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "锁定 pref 60 项"
+    },
+    {
+      "level": "WARN",
+      "section": "拦截",
+      "message": "包内没有内置过滤清单（官方 ESR 正常）"
+    },
+    {
+      "level": "PASS",
+      "section": "拦截",
+      "message": "莲阅拦截 v0.2.0（MV2，4.38 MB，引擎 9.04 MB）"
+    },
+    {
+      "level": "PASS",
+      "section": "拦截",
+      "message": "policies 放行 lianyue-adblock（allowed）"
+    },
+    {
+      "level": "PASS",
+      "section": "UUID",
+      "message": "新标签页 UUID 已钉住（4d8de53f-0d9b-5634-bbfc-79336c7bca69）"
+    },
+    {
+      "level": "PASS",
+      "section": "UUID",
+      "message": "policies 主页地址与钉住的 UUID 一致"
+    },
+    {
+      "level": "WARN",
+      "section": "品牌",
+      "message": "文本文件残留 waterfox 字样：lianyue.cfg×8"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "企业策略引擎 存在（Extensions.Locked 可用）"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "错误页插画路径 存在"
+    },
+    {
+      "level": "WARN",
+      "section": "能力",
+      "message": "原生竖向标签资源 未发现，需自研侧栏"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "侧栏框架存在（chrome/browser/content/browser/sidebar/）"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "内置扩展目录存在（可消除「未通过验证」提示）"
+    }
+  ],
+  "summary": {
+    "pass": 19,
+    "warn": 5,
+    "fail": 1
+  }
+}

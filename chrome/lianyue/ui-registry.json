@@ -1,0 +1,1028 @@
+{
+  "version": 2,
+  "note": "莲阅外观开关登记表（单一来源）。新增一个开关 = 这里加一条 + 样式加一条：scope=doc 的规则写 chrome/lianyue/appearance.css（:root.<class> ...），scope=shadow 的规则写 chrome://lianyue/content/ui-shadow.css（:host(...):host-context(.<class>) ...，由 ui-inject.js 注入到 shadow root）。probe 是「这一项怎么算生效」的机器信号，scripts/verify-ui-items.py 逐项对拍用：off/on 为 getComputedStyle 期望子串，以 ! 开头表示必须不含。pref 默认值由 lianyue.cfg 在读本文件时登记。",
+  "groups": [
+    {
+      "id": "toolbar",
+      "label": "工具栏",
+      "hint": "顶部工具区、地址栏与图标",
+      "items": [
+        {
+          "id": "toolbar.flat",
+          "pref": "lianyue.ui.toolbar.flat",
+          "default": false,
+          "class": "ly-toolbar-flat",
+          "label": "工具栏纯平",
+          "hint": "去掉工具栏底部分隔线与投影，和网页连成一片",
+          "scope": "doc",
+          "probe": {
+            "sel": "#navigator-toolbox",
+            "prop": "border-bottom-style",
+            "off": "solid",
+            "on": "none"
+          }
+        },
+        {
+          "id": "urlbar.tall",
+          "pref": "lianyue.ui.urlbar.tall",
+          "default": false,
+          "class": "ly-urlbar-tall",
+          "label": "地址栏加高",
+          "hint": "地址栏内高 34px，点起来更省力",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar",
+            "prop": "min-height",
+            "off": "32px",
+            "on": "34px"
+          }
+        },
+        {
+          "id": "toolbar.hide-back",
+          "pref": "lianyue.ui.toolbar.hideBack",
+          "default": false,
+          "class": "ly-hide-back",
+          "label": "隐藏后退 / 前进",
+          "hint": "键盘 Alt+← / Alt+→ 仍然可用",
+          "scope": "doc",
+          "probe": {
+            "sel": "#back-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.dim-icons",
+          "pref": "lianyue.ui.toolbar.dimIcons",
+          "default": false,
+          "class": "ly-dim-icons",
+          "label": "图标弱化",
+          "hint": "未被指到的工具栏图标降一档灰度",
+          "scope": "doc",
+          "probe": {
+            "sel": "#back-button > .toolbarbutton-icon",
+            "prop": "opacity",
+            "off": "1",
+            "on": "0.68"
+          }
+        },
+        {
+          "id": "urlbar.center",
+          "pref": "lianyue.ui.urlbar.center",
+          "default": false,
+          "class": "ly-urlbar-center",
+          "label": "地址栏居中",
+          "hint": "地址栏收窄到 780px 并居中，两侧留白",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-container",
+            "prop": "max-width",
+            "off": "none",
+            "on": "780px"
+          }
+        },
+        {
+          "id": "toolbar.hide-forward",
+          "pref": "lianyue.ui.toolbar.hideForward",
+          "default": false,
+          "class": "ly-hide-forward",
+          "label": "隐藏前进键",
+          "hint": "只留后退，前进用 Alt+→",
+          "scope": "doc",
+          "probe": {
+            "sel": "#forward-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.hide-alltabs",
+          "pref": "lianyue.ui.toolbar.hideAllTabs",
+          "default": false,
+          "class": "ly-hide-alltabs",
+          "label": "隐藏标签列表键",
+          "hint": "右上角那个「所有标签」下拉箭头",
+          "scope": "doc",
+          "probe": {
+            "sel": "#alltabs-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.hide-extensions",
+          "pref": "lianyue.ui.toolbar.hideExtensions",
+          "default": false,
+          "class": "ly-hide-extensions",
+          "label": "隐藏扩展键",
+          "hint": "扩展仍在运行，只是不占工具栏位置",
+          "scope": "doc",
+          "probe": {
+            "sel": "#unified-extensions-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.hide-bookmarks",
+          "pref": "lianyue.ui.toolbar.hideBookmarks",
+          "default": false,
+          "class": "ly-hide-bookmarks",
+          "label": "隐藏书签工具栏",
+          "hint": "书签本身不动，Ctrl+B 仍能唤出",
+          "scope": "doc",
+          "probe": {
+            "sel": "#PersonalToolbar",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.hide-menu",
+          "pref": "lianyue.ui.toolbar.hideMenu",
+          "default": false,
+          "class": "ly-hide-menu",
+          "label": "隐藏主菜单键",
+          "hint": "右上角「≡」，Alt 键仍能打开菜单",
+          "scope": "doc",
+          "probe": {
+            "sel": "#PanelUI-menu-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "toolbar.dense-padding",
+          "pref": "lianyue.ui.toolbar.densePadding",
+          "default": false,
+          "class": "ly-dense-padding",
+          "label": "工具区加内距",
+          "hint": "工具区左右各留 4px，图标不贴边",
+          "scope": "doc",
+          "probe": {
+            "sel": "#nav-bar",
+            "prop": "padding-inline-start",
+            "off": "0px",
+            "on": "4px"
+          }
+        },
+        {
+          "id": "toolbar.small-icons",
+          "pref": "lianyue.ui.toolbar.smallIcons",
+          "default": false,
+          "class": "ly-small-icons",
+          "label": "小号工具栏图标",
+          "hint": "图标框从 32px 收到 24px，工具区更清瘦",
+          "scope": "doc",
+          "probe": {
+            "sel": "#back-button > .toolbarbutton-icon",
+            "prop": "height",
+            "off": "32px",
+            "on": "24px"
+          }
+        },
+        {
+          "id": "toolbar.icon-color",
+          "pref": "lianyue.ui.toolbar.iconColor",
+          "default": false,
+          "class": "ly-icon-color",
+          "label": "工具栏图标改色",
+          "hint": "图标从墨灰换成赭红（#b0413a）",
+          "scope": "doc",
+          "probe": {
+            "sel": "#back-button > .toolbarbutton-icon",
+            "prop": "fill",
+            "off": "rgb(58, 69, 80)",
+            "on": "rgb(176, 65, 58)"
+          }
+        },
+        {
+          "id": "toolbar.rounded-icons",
+          "pref": "lianyue.ui.toolbar.roundedIcons",
+          "default": false,
+          "class": "ly-rounded-icons",
+          "label": "图标更圆",
+          "hint": "图标框圆角从 8px 放到 14px",
+          "scope": "doc",
+          "probe": {
+            "sel": "#back-button > .toolbarbutton-icon",
+            "prop": "border-radius",
+            "off": "8px",
+            "on": "14px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urlbar",
+      "label": "地址栏",
+      "hint": "地址栏里的标识、动作键与文字",
+      "items": [
+        {
+          "id": "urlbar.hide-identity",
+          "pref": "lianyue.ui.urlbar.hideIdentity",
+          "default": false,
+          "class": "ly-hide-identity",
+          "label": "隐藏安全标识",
+          "hint": "地址栏左侧的站点信息按钮，点地址栏仍能看到",
+          "scope": "doc",
+          "probe": {
+            "sel": "#identity-box",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "urlbar.hide-actions",
+          "pref": "lianyue.ui.urlbar.hideActions",
+          "default": false,
+          "class": "ly-hide-actions",
+          "label": "隐藏页面动作图标",
+          "hint": "阅读模式、画中画等右侧小图标",
+          "scope": "doc",
+          "probe": {
+            "sel": "#page-action-buttons",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "urlbar.square",
+          "pref": "lianyue.ui.urlbar.square",
+          "default": false,
+          "class": "ly-urlbar-square",
+          "label": "地址栏直角",
+          "hint": "地址栏底框去掉圆角",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "border-radius",
+            "off": "10px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "urlbar.filled",
+          "pref": "lianyue.ui.urlbar.filled",
+          "default": false,
+          "class": "ly-urlbar-filled",
+          "label": "地址栏浅灰填充",
+          "hint": "白底换成浅灰，和工具栏区分更弱",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "background-color",
+            "off": "rgb(255, 255, 255)",
+            "on": "rgb(238, 241, 244)"
+          }
+        },
+        {
+          "id": "urlbar.mono",
+          "pref": "lianyue.ui.urlbar.mono",
+          "default": false,
+          "class": "ly-urlbar-mono",
+          "label": "地址栏等宽字",
+          "hint": "网址用等宽字体显示，斜杠与点更好认",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-input",
+            "prop": "font-family",
+            "off": "!Consolas",
+            "on": "Consolas"
+          }
+        },
+        {
+          "id": "urlbar.small",
+          "pref": "lianyue.ui.urlbar.small",
+          "default": false,
+          "class": "ly-urlbar-small",
+          "label": "地址栏小字",
+          "hint": "地址栏文字固定 12px",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-input",
+            "prop": "font-size",
+            "off": "13.8px",
+            "on": "12px"
+          }
+        },
+        {
+          "id": "urlbar.thick",
+          "pref": "lianyue.ui.urlbar.thickBorder",
+          "default": false,
+          "class": "ly-urlbar-thick",
+          "label": "地址栏粗边",
+          "hint": "外框线从 1px 加粗到 2px",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "border-top-width",
+            "off": "1px",
+            "on": "2px"
+          }
+        },
+        {
+          "id": "urlbar.spacing",
+          "pref": "lianyue.ui.urlbar.spacing",
+          "default": false,
+          "class": "ly-urlbar-spacing",
+          "label": "地址栏字距放宽",
+          "hint": "网址字距加 0.3px，长域名更好读",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-input",
+            "prop": "letter-spacing",
+            "off": "normal",
+            "on": "0.3px"
+          }
+        },
+        {
+          "id": "urlbar.big-results",
+          "pref": "lianyue.ui.urlbar.bigResults",
+          "default": false,
+          "class": "ly-urlbar-big-results",
+          "label": "大号下拉结果",
+          "hint": "地址栏搜索建议字号放大到 15px",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-results",
+            "prop": "font-size",
+            "off": "13.8px",
+            "on": "15px"
+          }
+        },
+        {
+          "id": "urlbar.round",
+          "pref": "lianyue.ui.urlbar.round",
+          "default": false,
+          "class": "ly-urlbar-round",
+          "label": "地址栏更圆",
+          "hint": "圆角从 10px 加到 14px",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "border-radius",
+            "off": "10px",
+            "on": "14px"
+          }
+        },
+        {
+          "id": "urlbar.borderless",
+          "pref": "lianyue.ui.urlbar.borderless",
+          "default": false,
+          "class": "ly-urlbar-borderless",
+          "label": "地址栏无边框",
+          "hint": "只留底色，不画 1px 外框",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "border-top-width",
+            "off": "1px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "urlbar.bold",
+          "pref": "lianyue.ui.urlbar.boldText",
+          "default": false,
+          "class": "ly-urlbar-bold",
+          "label": "地址栏文字加粗",
+          "hint": "网址字重从 400 提到 500",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar-input",
+            "prop": "font-weight",
+            "off": "400",
+            "on": "500"
+          }
+        },
+        {
+          "id": "urlbar.compact",
+          "pref": "lianyue.ui.urlbar.compact",
+          "default": false,
+          "class": "ly-urlbar-compact",
+          "label": "地址栏压扁",
+          "hint": "地址栏内高从 32px 收到 28px",
+          "scope": "doc",
+          "probe": {
+            "sel": "#urlbar",
+            "prop": "min-height",
+            "off": "32px",
+            "on": "28px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "label": "标签页",
+      "hint": "横向标签栏与竖向标签条共用",
+      "items": [
+        {
+          "id": "tabs.square",
+          "pref": "lianyue.ui.tabs.square",
+          "default": false,
+          "class": "ly-tabs-square",
+          "label": "标签页直角",
+          "hint": "标签与选中底色去掉圆角，排得更紧",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tab-background",
+            "prop": "border-radius",
+            "off": "8px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "tabs.compact",
+          "pref": "lianyue.ui.tabs.compact",
+          "default": false,
+          "class": "ly-tabs-compact",
+          "label": "紧凑标签",
+          "hint": "上下内距收窄，同屏多放一行",
+          "scope": "doc",
+          "probe": {
+            "sel": "#main-window",
+            "prop": "--tab-min-height",
+            "off": "max(",
+            "on": "30px"
+          }
+        },
+        {
+          "id": "tabs.no-close",
+          "pref": "lianyue.ui.tabs.noClose",
+          "default": false,
+          "class": "ly-tabs-no-close",
+          "label": "隐藏关闭按钮",
+          "hint": "标签上不显示 ×，用中键点击或 Ctrl+W 关闭",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-close-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "tabs.accent",
+          "pref": "lianyue.ui.tabs.accent",
+          "default": false,
+          "class": "ly-tabs-accent",
+          "label": "选中标签用强调色",
+          "hint": "跟随设置里的强调色（青瓷 / 藕荷 / 墨灰）",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab[selected] .tab-background",
+            "prop": "background-color",
+            "off": "rgb(255, 255, 255)",
+            "on": "rgb(226, 241, 239)"
+          }
+        },
+        {
+          "id": "tabs.hide-new",
+          "pref": "lianyue.ui.tabs.hideNew",
+          "default": false,
+          "class": "ly-hide-newtab",
+          "label": "隐藏「+」新建标签",
+          "hint": "Ctrl+T 仍然可用",
+          "scope": "doc",
+          "probe": {
+            "sel": "#tabs-newtab-button",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "tabs.hide-favicon",
+          "pref": "lianyue.ui.tabs.hideFavicon",
+          "default": false,
+          "class": "ly-tabs-hide-favicon",
+          "label": "隐藏网站图标",
+          "hint": "只留标题，竖标签条更安静",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-icon-image",
+            "prop": "display",
+            "off": "block",
+            "on": "none"
+          }
+        },
+        {
+          "id": "tabs.center-label",
+          "pref": "lianyue.ui.tabs.centerLabel",
+          "default": false,
+          "class": "ly-tabs-center",
+          "label": "标签标题居中",
+          "hint": "标题文字水平居中（默认左对齐）",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-label",
+            "prop": "text-align",
+            "off": "start",
+            "on": "center"
+          }
+        },
+        {
+          "id": "tabs.mono-label",
+          "pref": "lianyue.ui.tabs.monoLabel",
+          "default": false,
+          "class": "ly-tabs-mono",
+          "label": "标签标题等宽字",
+          "hint": "标题用等宽字体，多标签时对齐更整齐",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-label",
+            "prop": "font-family",
+            "off": "!Consolas",
+            "on": "Consolas"
+          }
+        },
+        {
+          "id": "tabs.bold-selected",
+          "pref": "lianyue.ui.tabs.boldSelected",
+          "default": false,
+          "class": "ly-tabs-bold-selected",
+          "label": "选中标签加粗",
+          "hint": "选中的那条标题字重 600",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab[selected] .tab-label",
+            "prop": "font-weight",
+            "off": "400",
+            "on": "600"
+          }
+        },
+        {
+          "id": "tabs.big-label",
+          "pref": "lianyue.ui.tabs.bigLabel",
+          "default": false,
+          "class": "ly-tabs-big-label",
+          "label": "标签标题放大",
+          "hint": "标题字号 12px → 13px",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-label",
+            "prop": "font-size",
+            "off": "12px",
+            "on": "13px"
+          }
+        },
+        {
+          "id": "tabs.flush",
+          "pref": "lianyue.ui.tabs.flush",
+          "default": false,
+          "class": "ly-tabs-flush",
+          "label": "标签贴顶",
+          "hint": "去掉标签上内距，行与行更紧",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab",
+            "prop": "padding-top",
+            "off": "3px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "tabs.tall-rows",
+          "pref": "lianyue.ui.tabs.tallRows",
+          "default": false,
+          "class": "ly-tabs-tall-rows",
+          "label": "标签行加高",
+          "hint": "每行至少 46px，好点也不容易点错",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab",
+            "prop": "min-height",
+            "off": "!46px",
+            "on": "46px"
+          }
+        },
+        {
+          "id": "tabs.indent-guide",
+          "pref": "lianyue.ui.tabs.indentGuide",
+          "default": false,
+          "class": "ly-tabs-indent-guide",
+          "label": "子标签竖线",
+          "hint": "树状嵌套的子标签左侧画一条 2px 引导线",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab[ly-level=\"2\"]",
+            "prop": "border-inline-start-width",
+            "off": "0px",
+            "on": "2px"
+          }
+        },
+        {
+          "id": "tabs.soft-radius",
+          "pref": "lianyue.ui.tabs.softRadius",
+          "default": false,
+          "class": "ly-tabs-soft-radius",
+          "label": "标签小圆角",
+          "hint": "标签底框圆角从 8px 收到 4px",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tab-background",
+            "prop": "border-radius",
+            "off": "8px",
+            "on": "4px"
+          }
+        },
+        {
+          "id": "tabs.dim-inactive",
+          "pref": "lianyue.ui.tabs.dimInactive",
+          "default": false,
+          "class": "ly-tabs-dim-inactive",
+          "label": "未选中标签更淡",
+          "hint": "非当前标签的标题用浅灰 #7a8692",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab:not([selected]) .tab-label",
+            "prop": "color",
+            "off": "rgb(68, 80, 92)",
+            "on": "rgb(122, 134, 146)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sidebar",
+      "label": "侧栏",
+      "hint": "竖向标签所在的左侧栏（含 shadow 内的部件）",
+      "items": [
+        {
+          "id": "sidebar.wide",
+          "pref": "lianyue.ui.sidebar.wide",
+          "default": false,
+          "class": "ly-sidebar-wide",
+          "label": "侧栏加宽",
+          "hint": "从 260px 变 300px，长标题少截断",
+          "scope": "doc",
+          "probe": {
+            "sel": "#sidebar-container",
+            "prop": "width",
+            "off": "260px",
+            "on": "300px"
+          }
+        },
+        {
+          "id": "sidebar.narrow",
+          "pref": "lianyue.ui.sidebar.narrow",
+          "default": false,
+          "class": "ly-sidebar-narrow",
+          "label": "侧栏收窄",
+          "hint": "从 260px 变 220px，把地方让给网页",
+          "scope": "doc",
+          "probe": {
+            "sel": "#sidebar-container",
+            "prop": "width",
+            "off": "260px",
+            "on": "220px"
+          }
+        },
+        {
+          "id": "sidebar.hide-tools",
+          "pref": "lianyue.ui.sidebar.hideTools",
+          "default": false,
+          "class": "ly-sidebar-hide-tools",
+          "label": "隐藏侧栏底部图标条",
+          "hint": "底部那一排工具/扩展按钮不再显示（只能靠 shadow 注入实现）",
+          "scope": "shadow",
+          "probe": {
+            "host": "sidebar-main",
+            "sel": "div.buttons-wrapper",
+            "prop": "display",
+            "off": "flex",
+            "on": "none"
+          }
+        },
+        {
+          "id": "sidebar.row-gap",
+          "pref": "lianyue.ui.sidebar.rowGap",
+          "default": false,
+          "class": "ly-sidebar-row-gap",
+          "label": "标签行间距",
+          "hint": "标签之间留 4px 空隙",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs",
+            "prop": "row-gap",
+            "off": "normal",
+            "on": "4px"
+          }
+        },
+        {
+          "id": "sidebar.top-pad",
+          "pref": "lianyue.ui.sidebar.topPad",
+          "default": false,
+          "class": "ly-sidebar-top-pad",
+          "label": "侧栏顶部留白",
+          "hint": "第一个标签上方留 6px，不贴着工具区",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs",
+            "prop": "padding-top",
+            "off": "0px",
+            "on": "6px"
+          }
+        },
+        {
+          "id": "sidebar.tab-pad-end",
+          "pref": "lianyue.ui.sidebar.tabPadEnd",
+          "default": false,
+          "class": "ly-sidebar-tab-pad-end",
+          "label": "标签右侧留白",
+          "hint": "标签内容离右边多留 8px，别顶到滚动条",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tabbrowser-tab",
+            "prop": "padding-inline-end",
+            "off": "0px",
+            "on": "8px"
+          }
+        },
+        {
+          "id": "sidebar.flat-bg",
+          "pref": "lianyue.ui.sidebar.flatBg",
+          "default": false,
+          "class": "ly-sidebar-flat-bg",
+          "label": "侧栏纯白底",
+          "hint": "侧栏底色从浅灰换成纯白",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs",
+            "prop": "background-color",
+            "off": "rgb(247, 248, 250)",
+            "on": "rgb(255, 255, 255)"
+          }
+        },
+        {
+          "id": "sidebar.hide-splitter",
+          "pref": "lianyue.ui.sidebar.hideSplitter",
+          "default": false,
+          "class": "ly-sidebar-hide-splitter",
+          "label": "隐藏侧栏分隔线",
+          "hint": "图标条上方那条可拖动的线（shadow 内元素）",
+          "scope": "shadow",
+          "probe": {
+            "host": "sidebar-main",
+            "sel": "#sidebar-tools-and-extensions-splitter",
+            "prop": "display",
+            "off": "block",
+            "on": "none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skin",
+      "label": "面板与菜单",
+      "hint": "面板、菜单、滚动条等边角",
+      "items": [
+        {
+          "id": "skin.square-panels",
+          "pref": "lianyue.ui.skin.squarePanels",
+          "default": false,
+          "class": "ly-square-panels",
+          "label": "面板直角",
+          "hint": "菜单、地址栏下拉去掉圆角",
+          "scope": "doc",
+          "probe": {
+            "sel": "#main-window",
+            "prop": "--panel-border-radius",
+            "off": "8px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "skin.thin-scroll",
+          "pref": "lianyue.ui.skin.thinScroll",
+          "default": false,
+          "class": "ly-thin-scroll",
+          "label": "细滚动条",
+          "hint": "标签条等界面滚动条收窄",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs",
+            "prop": "scrollbar-width",
+            "off": "auto",
+            "on": "thin"
+          }
+        },
+        {
+          "id": "skin.no-shadow",
+          "pref": "lianyue.ui.skin.noShadow",
+          "default": false,
+          "class": "ly-no-shadow",
+          "label": "去掉投影",
+          "hint": "面板与地址栏不再有浮起的阴影",
+          "scope": "doc",
+          "probe": {
+            "sel": ".urlbar-background",
+            "prop": "box-shadow",
+            "off": "rgba",
+            "on": "none"
+          }
+        },
+        {
+          "id": "skin.newtab-square",
+          "pref": "lianyue.ui.skin.newtabSquare",
+          "default": false,
+          "class": "ly-newtab-square",
+          "label": "新建标签键直角",
+          "hint": "侧栏底部「+」去掉 8px 圆角",
+          "scope": "doc",
+          "probe": {
+            "sel": "#tabs-newtab-button",
+            "prop": "border-radius",
+            "off": "8px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "skin.menu-hover",
+          "pref": "lianyue.ui.skin.menuHover",
+          "default": false,
+          "class": "ly-menu-hover-teal",
+          "label": "菜单悬停改色",
+          "hint": "鼠标掠过菜单项时的底色换成更淡的柳青",
+          "scope": "doc",
+          "probe": {
+            "sel": "#appMenu-popup",
+            "prop": "--menuitem-hover-background-color",
+            "off": "#eef5f4",
+            "on": "#e3eeec"
+          }
+        },
+        {
+          "id": "skin.no-anim",
+          "pref": "lianyue.ui.skin.noAnim",
+          "default": false,
+          "class": "ly-no-anim",
+          "label": "关掉界面过渡",
+          "hint": "工具栏与地址栏的 0.2s 过渡归零，切换更干脆",
+          "scope": "doc",
+          "probe": {
+            "sel": "#nav-bar",
+            "prop": "transition-duration",
+            "off": "0.2s",
+            "on": "0s"
+          }
+        },
+        {
+          "id": "skin.round-close",
+          "pref": "lianyue.ui.skin.roundClose",
+          "default": false,
+          "class": "ly-round-close",
+          "label": "关闭按钮变圆",
+          "hint": "标签上的 × 从圆角方块变正圆",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-close-button",
+            "prop": "border-radius",
+            "off": "5px",
+            "on": "50%"
+          }
+        },
+        {
+          "id": "skin.menu-big-font",
+          "pref": "lianyue.ui.skin.menuBigFont",
+          "default": false,
+          "class": "ly-menu-big-font",
+          "label": "菜单大字（shadow 内）",
+          "hint": "菜单项字号 12px → 13px，只改 shadow 里的容器才生效",
+          "scope": "shadow",
+          "probe": {
+            "host": "menupopup#tabContextMenu",
+            "sel": ".menupopup-arrowscrollbox",
+            "prop": "font-size",
+            "off": "12px",
+            "on": "13px"
+          }
+        },
+        {
+          "id": "skin.menu-no-scrollbar",
+          "pref": "lianyue.ui.skin.menuNoScrollbar",
+          "default": false,
+          "class": "ly-menu-no-scrollbar",
+          "label": "菜单不显示滚动条",
+          "hint": "长菜单滚动时不再画滚动条（仍在 shadow 内）",
+          "scope": "shadow",
+          "probe": {
+            "host": "menupopup#tabContextMenu",
+            "sel": "scrollbox",
+            "prop": "scrollbar-width",
+            "off": "auto",
+            "on": "none"
+          }
+        },
+        {
+          "id": "skin.menu-tight",
+          "pref": "lianyue.ui.skin.menuTight",
+          "default": false,
+          "class": "ly-menu-tight",
+          "label": "菜单上下贴边",
+          "hint": "菜单内部容器上下内距从 4px 收到 0（shadow 内）",
+          "scope": "shadow",
+          "probe": {
+            "host": "menupopup#tabContextMenu",
+            "sel": ".menupopup-arrowscrollbox",
+            "prop": "padding-top",
+            "off": "4px",
+            "on": "0px"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misc",
+      "label": "界面细节",
+      "hint": "字型、行高、标签的边边框框",
+      "items": [
+        {
+          "id": "misc.ui-font",
+          "pref": "lianyue.ui.misc.uiFont",
+          "default": false,
+          "class": "ly-ui-font",
+          "label": "界面用西文优先",
+          "hint": "菜单、工具区优先 Segoe UI，中文仍走雅黑",
+          "scope": "doc",
+          "probe": {
+            "sel": "#navigator-toolbox",
+            "prop": "font-family",
+            "off": "!Segoe UI",
+            "on": "Segoe UI"
+          }
+        },
+        {
+          "id": "misc.tab-line",
+          "pref": "lianyue.ui.misc.tabLine",
+          "default": false,
+          "class": "ly-tab-line",
+          "label": "标签行紧密",
+          "hint": "标题行高从 20.4px 收到 18px",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-label",
+            "prop": "line-height",
+            "off": "20.4px",
+            "on": "18px"
+          }
+        },
+        {
+          "id": "misc.no-tab-shadow",
+          "pref": "lianyue.ui.misc.noTabShadow",
+          "default": false,
+          "class": "ly-no-tab-shadow",
+          "label": "标签不投影",
+          "hint": "标签底框不再有那两层 1px 阴影",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tab-background",
+            "prop": "box-shadow",
+            "off": "rgba",
+            "on": "none"
+          }
+        },
+        {
+          "id": "misc.flat-tab-border",
+          "pref": "lianyue.ui.misc.flatTabBorder",
+          "default": false,
+          "class": "ly-flat-tab-border",
+          "label": "标签无边框",
+          "hint": "标签底框只留底色，不画 1px 边框",
+          "scope": "doc",
+          "probe": {
+            "sel": "#vertical-tabs .tab-background",
+            "prop": "border-top-width",
+            "off": "1px",
+            "on": "0px"
+          }
+        },
+        {
+          "id": "misc.compact-close",
+          "pref": "lianyue.ui.misc.compactClose",
+          "default": false,
+          "class": "ly-compact-close",
+          "label": "小号关闭按钮",
+          "hint": "标签上的 × 内距从 6px 收到 2px，更不碍眼",
+          "scope": "doc",
+          "probe": {
+            "sel": ".tab-close-button",
+            "prop": "padding-top",
+            "off": "6px",
+            "on": "2px"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# 莲阅浏览器 —— branding/lianyue/content/moz.build
+#
+# 这些文件名是 Firefox/Waterfox 构建系统硬编码要求的，
+# 缺任何一个都会在 package 阶段报错或显示空白图标。
+
+FINAL_TARGET_FILES += [
+    "about-logo.png",
+    "about-wordmark.svg",
+    "default16.png",
+    "default32.png",
+    "default48.png",
+    "default64.png",
+    "default128.png",
+    "document.ico",
+    "lianyue.ico",
+    "newtab.png",
+    "notification-16.png",
+    "notification-32.png",
+    "notification-64.png",
+]

@@ -1,0 +1,36 @@
+# ── 莲阅浏览器 · 1.2 线（line-1.2，官方 Firefox ESR 153 血统）────────────────
+# 1.0 线（Waterfox 6.7.9 血统）在分支 line-1.0，两线交替更新。
+
+# 构建产物与工作区（不要提交）
+dist/
+.cache/
+obj-*/
+*.zip
+*.7z
+*.orig
+
+# 上游解包出来的基座 / mach 编译输出
+.cache/wf-extract/
+build/out/
+
+# 1.0 线快照（已归档在分支 line-1.0，这里不再重复提交）
+publish/
+
+# 1.2 线现生成、可复现的中间产物（build/xpi 是 CI 要用的，保留）
+build/adblock-ext/
+build/xpi-dev/
+build/engine.bin
+build/tracker-domains.txt
+build/engine-report.json
+build/rebuild-report.json
+
+# Python / 节点
+__pycache__/
+*.pyc
+node_modules/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

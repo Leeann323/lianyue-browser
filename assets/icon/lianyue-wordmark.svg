@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 38" width="197" height="38">
+  <!-- 莲阅浏览器 单色字标：跟随 -moz-context-properties: fill（about:privatebrowsing 等） -->
+  <g transform="translate(19 3) scale(0.1085) translate(-256 -274.5)">
+    <g transform="translate(256 432) scale(1.34)">
+      <g transform="rotate(-64)"><path transform="scale(0.58)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
+      <g transform="rotate(64)"><path transform="scale(0.58)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
+      <g transform="rotate(-34)"><path transform="scale(0.80)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
+      <g transform="rotate(34)"><path transform="scale(0.80)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
+      <path fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
+    </g>
+  </g>
+  <text x="52" y="27" fill="context-fill" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="23" font-weight="600" letter-spacing="1.5">莲阅</text>
+</svg>

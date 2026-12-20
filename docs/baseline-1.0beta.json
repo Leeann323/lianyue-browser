@@ -1,0 +1,317 @@
+{
+  "package": "D:\\English_Road\\LianYue-1.0beta-win64",
+  "mode": "lianyue",
+  "versions": {
+    "app.Name": "LianYue",
+    "app.Version": "153.8.0",
+    "app.BuildID": "20261122144342",
+    "app.ID": "{ec8030f7-c20a-464f-9b0e-13a3a9e97384}",
+    "app.Vendor": "LianYue",
+    "app.SourceRepository": "https://github.com/BrowserWorks/waterfox",
+    "app.SourceStamp": "4416ccc3421edf75265e987fa8e693a2639322c4",
+    "platform.Milestone": "153.8.0",
+    "platform.BuildID": "20261122144342",
+    "build-info": {
+      "product": "莲阅浏览器",
+      "brandShort": "莲阅",
+      "appName": "lianyue",
+      "version": "1.0beta",
+      "buildRoute": "A+B (rename + PE resources + omni.ja repack, no compile)",
+      "upstreamProduct": "Waterfox",
+      "upstreamVersion": "153.8.0",
+      "upstreamGecko": "153.8.0",
+      "builtAt": "2026-12-18T16:00:00+08:00",
+      "homepage": "moz-extension://8a015735-e046-4e3a-90e8-519bc860c0a5/newtab.html",
+      "upstreamSource": "https://github.com/BrowserWorks/waterfox",
+      "upstreamGeckoSrc": "https://github.com/mozilla-firefox/firefox",
+      "license": "MPL-2.0",
+      "homepageFile": "newtab/newtab.html",
+      "notes": "内置莲阅新标签页插件已锁死（应用作用域 + 不自动禁用），主页与设置隐私页都带默认搜索引擎切换，主页「管理」可隐藏/显示、排序、添加自定义搜索引擎（支持百度等常用引擎一键添加与搜索地址自动纠正）；面板/下拉菜单字体颜色已按浅色配色统一；隐私浏览页改为莲阅浅莲青设计（莲花 logo、白色搜索框与说明卡片）；隐私浏览相关图标（页面 logo、标签 favicon、窗口/任务栏 VisualElements 图标、隐私指示图标、狐狸尾巴装饰）已全部替换为原创莲花，移除 Waterfox 商标；隐私窗口外壳沿用莲阅白壳与莲青强调色；新增可选 AI 助手（默认关闭）：在 AI 设置里填 OpenAI 兼容服务地址/模型/API Key 后开启，侧栏「莲阅 AI」支持总结当前页、翻译/解释选中文字与自由提问，新标签页出现「✦ 问 AI」，右键菜单增加 AI 项；API Key 只保存在本机扩展存储，不配置不联网；不做自动更新，升级靠作者发新包；不捆绑第三方插件；新增外部 Agent 接入（V1.0beta，默认关闭，设置页「莲阅设置」里介绍并让用户二选一）：① 隐私优先 · 本地 MCP 桥——内置扩展主动连本机回环的 lianyue-mcp.exe（MCP 服务器，随包附带，无需额外下载），令牌校验、三级权限（读取/导航/完全控制）、可选域名白名单、审计日志，浏览器不监听任何端口，切换即时生效；② 开放自动化 · WebDriver BiDi——Firefox 自带 Remote Agent 在 ws://127.0.0.1:9222/session 暴露标准 BiDi 协议（无鉴权），设置页开关写入 profile/lianyue-agent.json，由 lianyue.exe 启动器加 --remote-debugging-port 生效；切换开关会自动重启浏览器一次（正常重启、非闪退，设置页有说明），启动器作为看门人负责重新拉起；内置扩展拆分为两个（V1.0beta）：①「莲阅新标签页」lianyue@lianyue.local（新标签页、主页引擎切换、基础右键菜单），由企业策略 ExtensionSettings + Extensions.Locked 锁死，不可禁用、不可卸载；②「莲阅 AI 助手」lianyue-ai@lianyue.local（AI 侧栏、AI 设置页、外部 Agent 接入），可选，默认关闭，可随时禁用或卸载；新标签页的「✦ 问 AI」按钮通过扩展间消息询问 AI 扩展状态，AI 扩展被禁用或未开启时自动隐藏"
+    }
+  },
+  "layout": {
+    "missing": []
+  },
+  "omni": {
+    "browser": {
+      "total": 12091,
+      "hit": 21,
+      "miss": [],
+      "waterfox_named": 412
+    },
+    "root": {
+      "total": 9153,
+      "hit": 5,
+      "miss": [],
+      "waterfox_named": 1
+    }
+  },
+  "extensions": {
+    "lianyue-ai@lianyue.local.xpi": {
+      "file": "lianyue-ai@lianyue.local.xpi",
+      "bytes": 36980,
+      "files": 11,
+      "id": "lianyue-ai@lianyue.local",
+      "uuid": "lianyue-ai@lianyue.local",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "tabs",
+        "menus",
+        "scripting"
+      ],
+      "host_permissions": [
+        "*://*/*"
+      ]
+    },
+    "lianyue@lianyue.local.xpi": {
+      "file": "lianyue@lianyue.local.xpi",
+      "bytes": 15666,
+      "files": 6,
+      "id": "lianyue@lianyue.local",
+      "uuid": "lianyue@lianyue.local",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "permissions": [
+        "storage",
+        "tabs",
+        "search",
+        "menus"
+      ],
+      "host_permissions": [
+        "https://lianyue-search.invalid/*"
+      ]
+    }
+  },
+  "policies": {
+    "bytes": 7896,
+    "keys": [
+      "Cookies",
+      "DisableAppUpdate",
+      "DisableFeedbackCommands",
+      "DisableFirefoxAccounts",
+      "DisableFirefoxStudies",
+      "DisablePocket",
+      "DisableSetDesktopBackground",
+      "DisableTelemetry",
+      "DontCheckDefaultBrowser",
+      "EnableTrackingProtection",
+      "ExtensionSettings",
+      "Extensions",
+      "FirefoxHome",
+      "NoDefaultBookmarks",
+      "OfferToSaveLogins",
+      "OverrideFirstRunPage",
+      "OverridePostUpdatePage",
+      "PasswordManagerEnabled",
+      "Preferences",
+      "SearchBar",
+      "UserMessaging"
+    ],
+    "locked": [
+      "lianyue@lianyue.local"
+    ],
+    "extension_settings": [
+      "*",
+      "lianyue@lianyue.local",
+      "lianyue-ai@lianyue.local"
+    ],
+    "prefs": [
+      "app.update.auto",
+      "app.update.background.enabled",
+      "app.update.checkInstallTime",
+      "app.update.enabled",
+      "app.update.langpack.enabled",
+      "app.update.service.enabled",
+      "app.update.staging.enabled",
+      "app.update.url",
+      "app.update.url.details",
+      "app.update.url.manual",
+      "browser.aboutwelcome.enabled",
+      "browser.compactmode.show",
+      "browser.discovery.enabled",
+      "browser.messaging-system.whatsNewPanel.enabled",
+      "browser.newtab.preload",
+      "browser.newtabpage.activity-stream.feeds.section.topstories",
+      "browser.newtabpage.activity-stream.showSponsored",
+      "browser.newtabpage.activity-stream.showSponsoredTopSites",
+      "browser.search.suggest.enabled",
+      "browser.startup.firstrunSkipsHomepage",
+      "browser.startup.homepage",
+      "browser.startup.homepage_override.mstone",
+      "browser.tabs.closeWindowWithLastTab",
+      "browser.tabs.drawInTitlebar",
+      "browser.tabs.insertAfterCurrent",
+      "browser.tabs.insertRelatedAfterCurrent",
+      "browser.theme.content-theme",
+      "browser.theme.native-theme",
+      "browser.theme.toolbar-theme",
+      "browser.toolbars.bookmarks.visibility",
+      "browser.uidensity",
+      "browser.urlbar.placeholderName",
+      "browser.urlbar.placeholderName.private",
+      "browser.urlbar.suggest.searches",
+      "browser.urlbar.trimURLs",
+      "extensions.autoDisableScopes",
+      "extensions.pocket.enabled",
+      "identity.fxaccounts.enabled",
+      "intl.accept_languages",
+      "intl.locale.requested",
+      "intl.multilingual.downloadEnabled",
+      "layout.css.prefers-color-scheme.content-override",
+      "lianyue.accent.ink",
+      "lianyue.accent.jade",
+      "lianyue.accent.lotus",
+      "privacy.donottrackheader.enabled",
+      "privacy.globalprivacycontrol.enabled",
+      "privacy.trackingprotection.emailtracking.enabled",
+      "sidebar.autoHide",
+      "sidebar.backupState",
+      "sidebar.revamp",
+      "sidebar.verticalTabs",
+      "sidebar.visibility",
+      "sidebar.width",
+      "startup.homepage_welcome_url",
+      "startup.homepage_welcome_url.additional",
+      "toolkit.legacyUserProfileCustomizations.stylesheets",
+      "trailhead.firstrun.didSeeAboutWelcome",
+      "widget.windows.mica",
+      "xpinstall.signatures.required"
+    ]
+  },
+  "blocker": {
+    "lists": 22,
+    "rules": 206620,
+    "bytes": 8788705
+  },
+  "brand": {
+    "application.ini": 1,
+    "platform.ini": 1,
+    "build-info.json": 3,
+    "lianyue.cfg": 8,
+    "binaries": {
+      "xul.dll": 2115,
+      "lianyue-core.exe": 90
+    }
+  },
+  "api": {
+    "policies_engine": true,
+    "sidebar_verticaltabs": false,
+    "sidebar_engine": true,
+    "builtin_addons_dir": true,
+    "errorpage_security_svg": true
+  },
+  "results": [
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "application.ini 品牌正确（LianYue 153.8.0）"
+    },
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "内核 Milestone=153.8.0"
+    },
+    {
+      "level": "PASS",
+      "section": "版本",
+      "message": "build-info.json：莲阅浏览器 1.0beta / upstream Waterfox 153.8.0"
+    },
+    {
+      "level": "PASS",
+      "section": "结构",
+      "message": "关键文件齐全（8/8）"
+    },
+    {
+      "level": "PASS",
+      "section": "omni",
+      "message": "browser/omni.ja：21 处覆盖全部有落点（共 12091 条目）"
+    },
+    {
+      "level": "PASS",
+      "section": "omni",
+      "message": "root/omni.ja：5 处覆盖全部有落点（共 9153 条目）"
+    },
+    {
+      "level": "PASS",
+      "section": "扩展",
+      "message": "lianyue-ai@lianyue.local.xpi → lianyue-ai@lianyue.local v1.0.0（11 文件, 36980 字节, 权限 4 项）"
+    },
+    {
+      "level": "WARN",
+      "section": "扩展",
+      "message": "lianyue-ai@lianyue.local.xpi 是 MV3：新拦截扩展若也用 MV3，拿不到 blocking webRequest，需走 MV2 或特权 JS"
+    },
+    {
+      "level": "PASS",
+      "section": "扩展",
+      "message": "lianyue@lianyue.local.xpi → lianyue@lianyue.local v1.0.0（6 文件, 15666 字节, 权限 4 项）"
+    },
+    {
+      "level": "WARN",
+      "section": "扩展",
+      "message": "lianyue@lianyue.local.xpi 是 MV3：新拦截扩展若也用 MV3，拿不到 blocking webRequest，需走 MV2 或特权 JS"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "Extensions.Locked = ['lianyue@lianyue.local']"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "ExtensionSettings 覆盖 3 个扩展 ID"
+    },
+    {
+      "level": "PASS",
+      "section": "策略",
+      "message": "锁定 pref 60 项"
+    },
+    {
+      "level": "PASS",
+      "section": "拦截",
+      "message": "22 个清单 / 206,620 条规则 / 8.4 MB"
+    },
+    {
+      "level": "WARN",
+      "section": "品牌",
+      "message": "文本文件残留 waterfox 字样：application.ini×1, platform.ini×1, build-info.json×3, lianyue.cfg×8"
+    },
+    {
+      "level": "WARN",
+      "section": "品牌",
+      "message": "二进制内含 waterfox 字符串（多为构建路径）：xul.dll×2115, lianyue-core.exe×90"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "企业策略引擎 存在（Extensions.Locked 可用）"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "错误页插画路径 存在"
+    },
+    {
+      "level": "WARN",
+      "section": "能力",
+      "message": "原生竖向标签资源 未发现，需自研侧栏"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "侧栏框架存在（chrome/browser/content/browser/sidebar/）"
+    },
+    {
+      "level": "PASS",
+      "section": "能力",
+      "message": "内置扩展目录存在（可消除「未通过验证」提示）"
+    }
+  ],
+  "summary": {
+    "pass": 16,
+    "warn": 5,
+    "fail": 0
+  }
+}

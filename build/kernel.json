@@ -1,0 +1,7 @@
+{
+  "product": "1.2beta",
+  "upstreamProduct": "Firefox ESR",
+  "upstreamVersion": "153.9.0",
+  "updated": "2026-12-19",
+  "note": "当前对外发布版本跟的上游内核。发新版时同步改这里——CI 靠它判断「有没有新 ESR」。"
+}

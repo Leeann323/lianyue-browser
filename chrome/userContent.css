@@ -1,0 +1,16 @@
+/* 莲阅浏览器 —— 内部页面配色固定为浅色
+ *
+ * 背景：设置里「网站外观」已删除，默认跟随系统（content-override=2 / content-theme=2）。
+ * 网页跟着系统深色走没问题，但设置、附加组件、书签管理等 chrome 内部页面
+ * 属于浏览器外壳，应该和莲阅的白壳保持一致，所以在系统深色时把它们钉回浅色。
+ * 只影响 url-prefix(about:) 与 chrome://browser/content/ 的内部页面，不影响网站。
+ */
+
+@-moz-document url-prefix("about:"),
+               url-prefix("chrome://browser/content/"),
+               url-prefix("chrome://mozapps/content/"),
+               url-prefix("chrome://global/content/") {
+  :root {
+    color-scheme: light !important;
+  }
+}

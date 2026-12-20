@@ -1,0 +1,43 @@
+// 莲阅浏览器 —— branding.rc
+// 编译进 exe 的资源：图标 + 版本信息
+// 路径相对本文件，图标都在 content/ 下
+
+#include <winresrc.h>
+
+/////////////////////////////////////////////////////////////////////////////
+// 图标
+
+IDI_APPICON             ICON    "content\\lianyue.ico"
+IDI_DOCUMENT            ICON    "content\\document.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+// 版本信息
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    ${MOZILLA_VERSION_COMMA}
+ PRODUCTVERSION ${MOZILLA_VERSION_COMMA}
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0
+ FILEOS         VOS__WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "CompanyName",      "LianYue"
+            VALUE "FileDescription",  "莲阅浏览器"
+            VALUE "FileVersion",      "${MOZILLA_VERSION}"
+            VALUE "InternalName",     "lianyue"
+            VALUE "LegalCopyright",   "MPL 2.0"
+            VALUE "OriginalFilename", "lianyue.exe"
+            VALUE "ProductName",      "莲阅浏览器"
+            VALUE "ProductVersion",   "${MOZILLA_VERSION}"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END

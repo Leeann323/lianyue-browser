@@ -1,0 +1,22 @@
+<!-- 莲阅 · 隐私浏览页 Logo（原创莲花标识，无第三方商标） -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="lyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57bdb0"/>
+      <stop offset="0.55" stop-color="#3f9e97"/>
+      <stop offset="1" stop-color="#2c6a93"/>
+    </linearGradient>
+    <linearGradient id="lyPetal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e6f7f3"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="46" fill="url(#lyBg)"/>
+  <g transform="translate(48 72) scale(0.185)" fill="url(#lyPetal)">
+    <path transform="rotate(-64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".72"/>
+    <path transform="rotate(64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".72"/>
+    <path transform="rotate(-32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".88"/>
+    <path transform="rotate(32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".88"/>
+    <path d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
+  </g>
+</svg>

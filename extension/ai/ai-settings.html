@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="ai.css">
+  <title>莲阅设置</title>
+</head>
+<body class="ai-settings-body">
+  <div class="ai-settings">
+    <div class="ai-settings-head">
+      <svg class="ai-logo" viewBox="0 0 96 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="lyAiBg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#57bdb0"/>
+            <stop offset="1" stop-color="#2c6a93"/>
+          </linearGradient>
+        </defs>
+        <circle cx="48" cy="48" r="46" fill="url(#lyAiBg2)"/>
+        <g transform="translate(48 72) scale(0.185)" fill="#ffffff">
+          <path transform="rotate(-64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".82"/>
+          <path transform="rotate(64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".82"/>
+          <path transform="rotate(-32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".92"/>
+          <path transform="rotate(32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".92"/>
+          <path d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
+        </g>
+      </svg>
+      <div>
+        <h1>莲阅设置</h1>
+        <p>AI 助手与外部 Agent 接入都是可选功能，默认全部关闭；需要外部接入时默认推荐更安全的隐私路线。</p>
+      </div>
+    </div>
+
+    <!-- ===================== 一、AI 助手 ===================== -->
+    <h2 class="ly-sec-title">一、AI 助手（可选，默认关闭）</h2>
+
+    <section class="ai-card">
+      <h2>开关</h2>
+      <label class="ai-check">
+        <input type="checkbox" id="aiEnabled">
+        <span>开启莲阅 AI 助手（开启后新标签页出现「✦ 问 AI」，右键选中文字出现 AI 菜单）</span>
+      </label>
+      <div class="ai-row">
+        <label for="aiPreset">服务商预设</label>
+        <select id="aiPreset"></select>
+        <div class="ai-hint">选一个预设会自动填好服务地址和模型名；用本地模型选「本地 Ollama」，无需 API Key。</div>
+      </div>
+    </section>
+
+    <section class="ai-card">
+      <h2>服务连接</h2>
+      <div class="ai-row">
+        <label for="aiBaseUrl">服务地址（Base URL）</label>
+        <input type="text" id="aiBaseUrl" spellcheck="false" autocomplete="off" placeholder="例如 https://api.deepseek.com/v1 或 http://127.0.0.1:11434/v1">
+        <div class="ai-hint">只支持 OpenAI 兼容接口（会自动补全 /chat/completions 或 /v1/chat/completions）。</div>
+      </div>
+      <div class="ai-row">
+        <label for="aiModel">模型名称</label>
+        <input type="text" id="aiModel" spellcheck="false" autocomplete="off" placeholder="例如 deepseek-chat / gpt-4o-mini / qwen2.5:7b">
+      </div>
+      <div class="ai-row">
+        <label for="aiKey">API Key</label>
+        <div class="ai-key-row">
+          <input type="password" id="aiKey" spellcheck="false" autocomplete="off" placeholder="sk-…（本地模型可留空）">
+          <button type="button" class="ai-btn" id="aiShowKey">显示</button>
+          <button type="button" class="ai-btn" id="aiClearKey">清空</button>
+        </div>
+        <div class="ai-hint">只保存在本机 profile 的扩展存储里，不同步、不写日志、不会上传到任何地方。</div>
+      </div>
+      <div class="ai-row">
+        <label for="aiMaxChars">发送正文上限（字数）</label>
+        <input type="number" id="aiMaxChars" min="800" max="30000" step="200" value="6000">
+        <div class="ai-hint">读取网页正文时最多截取这么多字，越大越完整、消耗的 token 越多。</div>
+      </div>
+      <div class="ai-btns">
+        <button type="button" class="ai-btn is-primary" id="aiSave">保存</button>
+        <button type="button" class="ai-btn" id="aiTest">测试连接</button>
+      </div>
+      <div class="ai-status" id="aiStatus" role="status"></div>
+    </section>
+
+    <section class="ai-card">
+      <h2>AI 隐私说明</h2>
+      <div class="ai-privacy">
+        <strong>默认关闭</strong>：不开就不会有任何网络请求，也不会读取任何网页。<br>
+        <strong>按动作读取</strong>：只有你在面板里点「总结本页 / 翻译选中 / 解释选中」、右键菜单，或发送问题时，才会读取当前页正文或选中文字。<br>
+        <strong>直连服务</strong>：请求由本浏览器直接发往你填写的服务地址，不经过莲阅的中转服务器；选本地模型时内容不出本机。<br>
+        <strong>不保存对话</strong>：对话只显示在当前面板里，关掉侧栏即清空；密钥存本机 profile，可在上面一键清空。
+      </div>
+    </section>
+
+    <!-- ===================== 二、外部 Agent 接入 ===================== -->
+    <h2 class="ly-sec-title">二、外部 Agent 接入（可选，默认关闭）</h2>
+
+    <section class="ai-card">
+      <h2>让外部 Agent 操作莲阅</h2>
+      <p class="ly-lead">
+        如果你想用 Claude Code / Cursor / Cline / Goose 这类支持 <strong>MCP</strong> 的 Agent，或者用自动化脚本驱动浏览器，
+        可以在这里把一个通道接出来。下面两种方式<strong>二选一</strong>，默认关闭（什么都不开，最安全）。
+      </p>
+
+      <div class="ly-routes">
+        <label class="ly-route" id="routeCardOff">
+          <input type="radio" name="lyAccessMode" value="off" checked>
+          <div class="ly-route-body">
+            <div class="ly-route-title">关闭（默认）<span class="ly-tag">最安全</span></div>
+            <div class="ly-route-desc">不开放任何供外部调用的通道。浏览器只听你自己的操作。</div>
+          </div>
+        </label>
+
+        <label class="ly-route" id="routeCardMcp">
+          <input type="radio" name="lyAccessMode" value="mcp">
+          <div class="ly-route-body">
+            <div class="ly-route-title">隐私优先 · 本地 MCP 桥<span class="ly-tag">推荐</span></div>
+            <div class="ly-route-desc">
+              内置扩展<strong>主动连出去</strong>到本机回环的 <code>lianyue-mcp.exe</code>，浏览器自己不监听任何端口。
+              带令牌校验、三级权限（读取 / 导航 / 完全控制）、可选域名白名单和审计日志；连不上自动重试，关掉浏览器即断开。
+              隐私窗口里的标签页扩展看不到，天然隔离。<br>
+              适合支持 MCP 的 Agent，<strong>切换即时生效，不需要重启</strong>。
+            </div>
+          </div>
+        </label>
+
+        <label class="ly-route" id="routeCardBidi">
+          <input type="radio" name="lyAccessMode" value="bidi">
+          <div class="ly-route-body">
+            <div class="ly-route-title">开放自动化 · WebDriver BiDi<span class="ly-tag ly-tag-warn">能力最全 · 无鉴权</span></div>
+            <div class="ly-route-desc">
+              打开 Firefox 内核自带的 Remote Agent，在 <code>ws://127.0.0.1:9222/session</code> 暴露标准 WebDriver BiDi 协议。
+              导航、点击、输入、执行脚本、截图、网络事件都支持，适合 Selenium / Puppeteer 等自动化工具或自己写脚本。<br>
+              <strong>注意：这个端口没有鉴权，本机任何程序都能连上来控制浏览器。</strong>只在需要自动化时临时打开，用完关掉。<br>
+              切换后<strong>浏览器会自动重启一次</strong>才生效（原因见下方说明）。
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div class="ly-warn" id="bidiWhyRestart">
+        <strong>为什么切到 / 切走 BiDi 都会自动重启？</strong><br>
+        WebDriver BiDi 的调试端口是 Firefox/Gecko 内核的<strong>启动参数</strong>（<code>--remote-debugging-port</code>）决定的，
+        内核没有提供运行时打开或关闭的开关。所以切换这个开关时，莲阅会：① 先保存设置 → ② 正常关闭当前窗口 →
+        ③ 由启动器 <code>lianyue.exe</code> 立刻重新打开（约 2～5 秒，标签页会尽量恢复）。
+        界面上会先出现「正在重启浏览器」的提示，窗口关掉再回来是<strong>正常重启，不是闪退</strong>，稍等它自动回来即可。
+      </div>
+
+      <div class="ly-apply" id="applyArea">
+        <div class="ly-apply-text" id="applyText"></div>
+        <button type="button" class="ai-btn is-primary" id="btnApply">应用</button>
+      </div>
+      <div class="ai-status" id="agentStatus" role="status"></div>
+    </section>
+
+    <!-- MCP 面板 -->
+    <section class="ai-card" id="mcpPanel" hidden>
+      <h2>隐私优先 · 本地 MCP 桥</h2>
+
+      <div class="ai-row">
+        <label for="mcpPort">监听端口（仅 127.0.0.1）</label>
+        <input type="number" id="mcpPort" min="1024" max="65535" step="1" value="18765">
+        <div class="ai-hint">桥只在本机回环地址上监听，局域网和外部网络都访问不到。改了端口，下面的 MCP 配置也要重新复制。</div>
+      </div>
+
+      <div class="ai-row">
+        <label for="mcpToken">访问令牌（Token）</label>
+        <div class="ai-key-row">
+          <input type="text" id="mcpToken" spellcheck="false" autocomplete="off" readonly>
+          <button type="button" class="ai-btn" id="mcpRegen">重新生成</button>
+        </div>
+        <div class="ai-hint">扩展连接桥、桥启动 MCP 都要带上这个令牌；只存在本机，不会上传。怀疑泄露就重新生成。</div>
+      </div>
+
+      <div class="ai-row">
+        <label for="mcpLevel">权限级别</label>
+        <select id="mcpLevel">
+          <option value="read">仅读取（查看标签页、读取正文、读取选中文字）</option>
+          <option value="navigate">读取 + 导航（打开新标签、跳转、切换/关闭标签页、后退）</option>
+          <option value="interact">完全控制（点击、填表、执行脚本）</option>
+        </select>
+        <div class="ai-hint">级别越高能力越强，也越要确认连接的 Agent 可信。默认「仅读取」。</div>
+      </div>
+
+      <div class="ai-row">
+        <label for="mcpDomains">允许操作的域名白名单（可选，每行一个）</label>
+        <textarea id="mcpDomains" rows="3" spellcheck="false" placeholder="例如&#10;example.com&#10;.docs.example.org"></textarea>
+        <div class="ai-hint">只对「完全控制」类工具（点击、输入、执行脚本）生效。留空 = 不限制；填了以后只在匹配的域名下生效（前面加点表示含子域名）。</div>
+      </div>
+
+      <div class="ai-row">
+        <label>当前状态</label>
+        <div class="ly-state" id="mcpState">未启用</div>
+      </div>
+
+      <div class="ai-btns">
+        <button type="button" class="ai-btn" id="mcpCopyCfg">复制 MCP 配置</button>
+      </div>
+      <pre class="ly-pre" id="mcpSnippet"></pre>
+      <div class="ai-hint">
+        把上面这段贴到 Agent 的 MCP 配置里（各工具的位置不同：Claude Code 用 <code>claude mcp add</code> 或项目里的 <code>.mcp.json</code>，Cursor 在 <code>~/.cursor/mcp.json</code>，Cline / Windsurf / Goose 在各自的 MCP 设置里）。
+        记得把 <code>&lt;你的莲阅目录&gt;</code> 换成你解压出来的莲阅文件夹（<code>lianyue.exe</code> 所在目录）。Agent 启动时会自己拉起 <code>lianyue-mcp.exe</code>，浏览器的内置扩展会自动连上。
+      </div>
+
+      <details class="ly-details">
+        <summary>怎么接入？（3 步）</summary>
+        <ol class="ly-steps">
+          <li>在上面选「隐私优先 · 本地 MCP 桥」，按需要设好权限级别，点「应用」。状态变成「等待 lianyue-mcp.exe…」或「已连接」。</li>
+          <li>点「复制 MCP 配置」，把里面的路径改成你的莲阅文件夹，贴到 Agent 的 MCP 配置里。</li>
+          <li>在 Agent 里让它先调用 <code>lianyue_status</code>：返回 <code>bridgeConnected: true</code> 就说明接上了。之后可以试 <code>lianyue_list_tabs</code>、<code>lianyue_read_page</code>。</li>
+        </ol>
+        也可以用命令行手动起桥（调试用）：<code>lianyue-mcp.exe --token &lt;令牌&gt; --port &lt;端口&gt; --serve</code>；
+        加 <code>--http</code> 还能在同一端口的 <code>POST /mcp</code> 上提供 Streamable HTTP（适合只支持 URL 的 Agent，请求头带 <code>Authorization: Bearer &lt;令牌&gt;</code>）。
+      </details>
+
+      <div class="ly-audit-head">
+        <h3>最近审计日志</h3>
+        <button type="button" class="ai-btn" id="mcpAuditClear">清空</button>
+      </div>
+      <div class="ly-audit" id="mcpAudit" role="list"></div>
+    </section>
+
+    <!-- BiDi 面板 -->
+    <section class="ai-card" id="bidiPanel" hidden>
+      <h2>开放自动化 · WebDriver BiDi</h2>
+      <div class="ly-state" id="bidiState">检测中…</div>
+
+      <div class="ai-row">
+        <label>连接端点（本机）</label>
+        <div class="ly-kv"><code>ws://127.0.0.1:9222/session</code></div>
+        <div class="ai-hint">
+          Firefox 内核的 Remote Agent 只提供上面这一个 WebSocket 端点（没有 <code>/json/version</code> 之类的 HTTP 接口）。
+          端口固定 9222，只监听 127.0.0.1，没有鉴权——<strong>只要这个开关开着，本机任何程序都能控制浏览器</strong>（网页里的脚本无法直接访问，但不要在本机运行来路不明的程序）。
+        </div>
+      </div>
+
+      <div class="ai-row">
+        <label>最小示例（Python，<code>pip install websocket-client</code>）</label>
+        <pre class="ly-pre">import json, websocket
+ws = websocket.create_connection("ws://127.0.0.1:9222/session")
+ws.send(json.dumps({"id": 1, "method": "session.new", "params": {"capabilities": {}}}))
+print(ws.recv())
+ws.send(json.dumps({"id": 2, "method": "browsingContext.getTree", "params": {}}))
+print(ws.recv())</pre>
+        <div class="ai-hint">
+          也可以直接用 Puppeteer（Firefox 由 WebDriver BiDi 驱动）或任何会说 WebDriver BiDi 的库。
+          注意：Playwright 用的是自己改过的 Firefox，连不上标准 Firefox 的 BiDi 端口。
+        </div>
+      </div>
+
+      <div class="ly-warn">
+        <strong>安全提醒：</strong>BiDi 是「开放自动化」路线，追求的是能力最全，而不是隔离。不需要自动化时请切回「关闭」或「隐私优先 · 本地 MCP 桥」；
+        切走时会再自动重启一次，把调试端口关掉。
+      </div>
+    </section>
+
+    <!-- 重启遮罩 -->
+    <div class="ly-overlay" id="restartOverlay" hidden>
+      <div class="ly-overlay-card">
+        <div class="ly-spinner" aria-hidden="true"></div>
+        <h2>正在重启莲阅浏览器…</h2>
+        <p>窗口会关闭并在 2～5 秒后自动重新打开，<strong>这不是闪退</strong>。</p>
+        <p class="ly-overlay-small">WebDriver BiDi 调试端口只能由启动参数决定，内核不支持运行时开关，所以切换时要重启一次让它生效。</p>
+      </div>
+    </div>
+  </div>
+  <script src="ai-core.js"></script>
+  <script src="ai-settings.js"></script>
+  <script src="agent-settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* 莲阅 · 竖标签树状嵌套的样式
+ *
+ * 属性由 chrome://lianyue/content/tabs-tree.js 维护：
+ *   ly-level="2..6"      缩进层数
+ *   ly-has-children="1"  有子标签（显示折叠三角）
+ *   ly-expanded="false"  已折叠（三角转向）
+ *   ly-tree-hidden="1"   祖先被折叠，藏起来
+ */
+
+/* 缩进：用 margin-inline-start，整行（含选中底色）一起缩，视觉上才是「挂在父标签下」 */
+#vertical-tabs .tabbrowser-tab[ly-level="2"],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[ly-level="2"] {
+  margin-inline-start: 14px !important;
+}
+
+#vertical-tabs .tabbrowser-tab[ly-level="3"],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[ly-level="3"] {
+  margin-inline-start: 28px !important;
+}
+
+#vertical-tabs .tabbrowser-tab[ly-level="4"],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[ly-level="4"] {
+  margin-inline-start: 42px !important;
+}
+
+#vertical-tabs .tabbrowser-tab[ly-level="5"],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[ly-level="5"] {
+  margin-inline-start: 56px !important;
+}
+
+#vertical-tabs .tabbrowser-tab[ly-level="6"],
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[ly-level="6"] {
+  margin-inline-start: 70px !important;
+}
+
+/* 折叠：整行不占位（不用 tab.hidden，免得动到内核的标签计数与会话） */
+.tabbrowser-tab[ly-tree-hidden="1"] {
+  display: none !important;
+}
+
+/* 折叠三角：绝对定位在行首，给有子标签的行让出 16px 内边距，避免压住网站图标 */
+.tabbrowser-tab[ly-has-children="1"] {
+  position: relative;
+  padding-inline-start: 16px !important;
+}
+
+.ly-twisty {
+  position: absolute;
+  inset-inline-start: 2px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 3px;
+  opacity: 0.55;
+  cursor: pointer;
+  z-index: 2;
+  -moz-context-properties: fill;
+  fill: currentColor;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.ly-twisty:hover {
+  opacity: 1;
+  background-color: rgba(16, 24, 40, 0.1);
+}
+
+.tabbrowser-tab[ly-expanded="false"] > .ly-twisty {
+  transform: rotate(-90deg);
+}

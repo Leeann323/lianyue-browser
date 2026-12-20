@@ -1,0 +1,332 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableAppUpdate": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFeedbackCommands": true,
+    "DisableSetDesktopBackground": true,
+    "DontCheckDefaultBrowser": true,
+    "NoDefaultBookmarks": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "SearchBar": "unified",
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Locked": true,
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "EmailTracking": true
+    },
+    "Cookies": {
+      "Behavior": "reject-tracker-and-partition-foreign",
+      "Locked": true
+    },
+    "OfferToSaveLogins": false,
+    "PasswordManagerEnabled": false,
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "Locked": true
+    },
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "Snippets": false,
+      "Locked": true
+    },
+    "Preferences": {
+      "toolkit.legacyUserProfileCustomizations.stylesheets": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "xpinstall.signatures.required": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "extensions.autoDisableScopes": {
+        "Value": 0,
+        "Status": "locked"
+      },
+      "extensions.pocket.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.newtabpage.activity-stream.showSponsored": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.newtabpage.activity-stream.showSponsoredTopSites": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.newtabpage.activity-stream.feeds.section.topstories": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.theme.toolbar-theme": {
+        "Value": 1,
+        "Status": "locked"
+      },
+      "browser.theme.content-theme": {
+        "Value": 2,
+        "Status": "locked"
+      },
+      "browser.theme.native-theme": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "layout.css.prefers-color-scheme.content-override": {
+        "Value": 2,
+        "Status": "locked"
+      },
+      "widget.windows.mica": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "startup.homepage_welcome_url": {
+        "Value": "",
+        "Status": "locked"
+      },
+      "startup.homepage_welcome_url.additional": {
+        "Value": "",
+        "Status": "locked"
+      },
+      "browser.startup.homepage_override.mstone": {
+        "Value": "ignore",
+        "Status": "locked"
+      },
+      "browser.aboutwelcome.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.messaging-system.whatsNewPanel.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.startup.firstrunSkipsHomepage": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "trailhead.firstrun.didSeeAboutWelcome": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "browser.discovery.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.auto": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.service.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.background.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.tabs.insertAfterCurrent": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.tabs.insertRelatedAfterCurrent": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.tabs.closeWindowWithLastTab": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.search.suggest.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.urlbar.suggest.searches": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.urlbar.trimURLs": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.compactmode.show": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.toolbars.bookmarks.visibility": {
+        "Value": "never",
+        "Status": "default"
+      },
+      "browser.tabs.drawInTitlebar": {
+        "Value": true,
+        "Status": "default"
+      },
+      "privacy.donottrackheader.enabled": {
+        "Value": true,
+        "Status": "default"
+      },
+      "privacy.globalprivacycontrol.enabled": {
+        "Value": true,
+        "Status": "default"
+      },
+      "privacy.trackingprotection.emailtracking.enabled": {
+        "Value": true,
+        "Status": "default"
+      },
+      "intl.locale.requested": {
+        "Value": "zh-CN",
+        "Status": "default"
+      },
+      "intl.accept_languages": {
+        "Value": "zh-CN, zh, en-US, en",
+        "Status": "default"
+      },
+      "sidebar.revamp": {
+        "Value": true,
+        "Status": "default"
+      },
+      "sidebar.visibility": {
+        "Value": "always-show",
+        "Status": "default"
+      },
+      "browser.startup.homepage": {
+        "Value": "moz-extension://4d8de53f-0d9b-5634-bbfc-79336c7bca69/newtab.html",
+        "Status": "locked"
+      },
+      "sidebar.verticalTabs": {
+        "Value": true,
+        "Status": "default"
+      },
+      "sidebar.autoHide": {
+        "Value": false,
+        "Status": "default"
+      },
+      "sidebar.width": {
+        "Value": 260,
+        "Status": "default"
+      },
+      "browser.newtab.preload": {
+        "Value": false,
+        "Status": "default"
+      },
+      "sidebar.backupState": {
+        "Value": "{\"command\":\"\",\"panelOpen\":false,\"bookmarksExpandedFolders\":[],\"launcherExpanded\":true,\"launcherVisible\":true,\"launcherWidth\":260,\"expandedLauncherWidth\":260}",
+        "Status": "default"
+      },
+      "browser.startup.preXulSkeletonUI": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.ml.chat.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.ml.enable": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "sidebar.main.tools": {
+        "Value": "lianyue-ai@lianyue.local,bookmarks,history,syncedtabs",
+        "Status": "default"
+      },
+      "sidebar.installed.extensions": {
+        "Value": "lianyue-ai@lianyue.local",
+        "Status": "default"
+      },
+      "sidebar.expandOnHover": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.urlbar.placeholderName": {
+        "Value": "莲阅",
+        "Status": "locked"
+      },
+      "browser.urlbar.placeholderName.private": {
+        "Value": "莲阅",
+        "Status": "locked"
+      },
+      "identity.fxaccounts.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "intl.multilingual.downloadEnabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.uidensity": {
+        "Value": 0,
+        "Status": "default"
+      },
+      "lianyue.accent.jade": {
+        "Value": true,
+        "Status": "default"
+      },
+      "lianyue.accent.lotus": {
+        "Value": false,
+        "Status": "default"
+      },
+      "lianyue.accent.ink": {
+        "Value": false,
+        "Status": "default"
+      },
+      "app.update.url": {
+        "Value": "",
+        "Status": "locked"
+      },
+      "app.update.url.manual": {
+        "Value": "",
+        "Status": "locked"
+      },
+      "app.update.url.details": {
+        "Value": "",
+        "Status": "locked"
+      },
+      "app.update.staging.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.langpack.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "app.update.checkInstallTime": {
+        "Value": false,
+        "Status": "locked"
+      }
+    },
+    "ExtensionSettings": {
+      "*": {
+        "installation_mode": "blocked"
+      },
+      "lianyue@lianyue.local": {
+        "installation_mode": "allowed"
+      },
+      "lianyue-ai@lianyue.local": {
+        "installation_mode": "allowed"
+      },
+      "lianyue-adblock@lianyue.local": {
+        "installation_mode": "allowed"
+      }
+    },
+    "Extensions": {
+      "Locked": [
+        "lianyue@lianyue.local"
+      ]
+    }
+  }
+}

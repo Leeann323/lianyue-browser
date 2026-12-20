@@ -1,0 +1,471 @@
+/* ===========================================================
+   莲阅浏览器 —— 外观开关层（appearance.css）
+   -----------------------------------------------------------
+   为什么不是纯 CSS 开关：
+     ESR 153 实测 `@media (-moz-bool-pref: "...")` 在 chrome 文档里
+     永远不匹配（连 toolkit.legacyUserProfileCustomizations 这类为 true
+     的 pref 都是 false），所以没法用媒体查询直接读 pref。
+   怎么做的：
+     lianyue.cfg 里的 AutoConfig 读 profile/chrome/lianyue/ui-registry.json，
+     把每个开关的 pref 状态写成 <html> 上的 class（如 .ly-tabs-square），
+     并观察 lianyue.ui.* 分支，改了立刻重刷 —— 不用重启。
+   加一个开关的步骤：
+     1) ui-registry.json 加一条（pref / default / class / label / probe）
+     2) 本文件加规则：:root#main-window.<class> ...（scope=doc）
+        或 chrome://lianyue/content/ui-shadow.css 加规则（scope=shadow，由
+        ui-inject.js 往 shadow root 里注入，写法是 :host(.<class>) ...）
+   为什么选择器要写 :root#main-window.<class>（两个 id/class 叠着）：
+     userChrome.css 里已有的白壳规则有些带 #vertical-tabs / #urlbar 甚至
+     `#urlbar:is([focused],[open]) > .urlbar-background` 这种优先级，
+     而且 @import 的位置在本文件之后 —— 只用 :root.<class> 会被压回去
+     （P3-5 首轮对拍里 urlbar.filled / misc.flat-tab-border 就是这么丢的）。
+     叠上 #main-window 之后优先级稳定高过它们。
+   每条规则上方注释的最后一段就是登记表里的 id，方便两头对拍。
+   同时打开互相矛盾的开关时，文件里靠后的那条赢（标签直角 vs 小圆角）。
+   =========================================================== */
+
+/* ============================ 工具栏 ============================ */
+
+/* toolbar.flat —— 工具栏纯平 */
+:root#main-window.ly-toolbar-flat #navigator-toolbox {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+:root#main-window.ly-toolbar-flat #nav-bar {
+  border-top: none !important;
+  box-shadow: none !important;
+}
+:root#main-window.ly-toolbar-flat #browser {
+  border-top: none !important;
+}
+
+/* urlbar.tall —— 地址栏加高 */
+:root#main-window.ly-urlbar-tall {
+  --urlbar-min-height: 34px !important;
+}
+:root#main-window.ly-urlbar-tall #urlbar,
+:root#main-window.ly-urlbar-tall #urlbar-container,
+:root#main-window.ly-urlbar-tall #searchbar {
+  min-height: 34px !important;
+}
+
+/* urlbar.center —— 地址栏居中 */
+:root#main-window.ly-urlbar-center #urlbar-container {
+  max-width: 780px !important;
+  margin-inline: auto !important;
+  flex: 0 1 780px !important;
+}
+:root#main-window.ly-urlbar-center #nav-bar-customization-target,
+:root#main-window.ly-urlbar-center #urlbar {
+  max-width: 780px !important;
+}
+
+/* toolbar.hide-back —— 隐藏后退 / 前进 */
+:root#main-window.ly-hide-back #back-button,
+:root#main-window.ly-hide-back #forward-button {
+  display: none !important;
+}
+
+/* toolbar.hide-forward —— 隐藏前进键 */
+:root#main-window.ly-hide-forward #forward-button {
+  display: none !important;
+}
+
+/* toolbar.hide-alltabs —— 隐藏标签列表键 */
+:root#main-window.ly-hide-alltabs #alltabs-button {
+  display: none !important;
+}
+
+/* toolbar.hide-extensions —— 隐藏扩展键 */
+:root#main-window.ly-hide-extensions #unified-extensions-button {
+  display: none !important;
+}
+
+/* toolbar.hide-bookmarks —— 隐藏书签工具栏 */
+:root#main-window.ly-hide-bookmarks #PersonalToolbar {
+  display: none !important;
+}
+
+/* toolbar.hide-menu —— 隐藏主菜单键 */
+:root#main-window.ly-hide-menu #PanelUI-menu-button {
+  display: none !important;
+}
+
+/* toolbar.dense-padding —— 工具区加内距 */
+:root#main-window.ly-dense-padding #nav-bar {
+  padding-inline: 4px !important;
+}
+
+/* toolbar.small-icons —— 小号工具栏图标 */
+:root#main-window.ly-small-icons #nav-bar toolbarbutton > .toolbarbutton-icon {
+  height: 24px !important;
+  width: 24px !important;
+}
+
+/* toolbar.icon-color —— 工具栏图标改色 */
+:root#main-window.ly-icon-color #nav-bar toolbarbutton > .toolbarbutton-icon {
+  fill: #b0413a !important;
+}
+
+/* toolbar.rounded-icons —— 图标更圆 */
+:root#main-window.ly-rounded-icons #nav-bar toolbarbutton > .toolbarbutton-icon {
+  border-radius: 14px !important;
+}
+
+/* toolbar.dim-icons —— 图标弱化 */
+:root#main-window.ly-dim-icons #nav-bar toolbarbutton:not(:hover):not([open]):not([checked]) > .toolbarbutton-icon,
+:root#main-window.ly-dim-icons #nav-bar toolbarbutton:not(:hover):not([open]):not([checked]) > .toolbarbutton-badge-stack {
+  opacity: 0.68 !important;
+}
+
+/* ============================ 地址栏 ============================ */
+
+/* urlbar.hide-identity —— 隐藏安全标识 */
+:root#main-window.ly-hide-identity #identity-box {
+  display: none !important;
+}
+
+/* urlbar.hide-actions —— 隐藏页面动作图标 */
+:root#main-window.ly-hide-actions #page-action-buttons {
+  display: none !important;
+}
+
+/* urlbar.square —— 地址栏直角 */
+:root#main-window.ly-urlbar-square #urlbar .urlbar-background,
+:root#main-window.ly-urlbar-square #urlbar-background,
+:root#main-window.ly-urlbar-square .urlbar-background {
+  border-radius: 0 !important;
+}
+
+/* urlbar.round —— 地址栏更圆 */
+:root#main-window.ly-urlbar-round #urlbar .urlbar-background,
+:root#main-window.ly-urlbar-round #urlbar-background,
+:root#main-window.ly-urlbar-round .urlbar-background {
+  border-radius: 14px !important;
+}
+
+/* urlbar.filled —— 地址栏浅灰填充 */
+:root#main-window.ly-urlbar-filled #urlbar .urlbar-background,
+:root#main-window.ly-urlbar-filled #urlbar-background,
+:root#main-window.ly-urlbar-filled .urlbar-background {
+  background-color: #eef1f4 !important;
+  background-image: none !important;
+}
+
+/* urlbar.thick —— 地址栏粗边 */
+:root#main-window.ly-urlbar-thick #urlbar .urlbar-background,
+:root#main-window.ly-urlbar-thick #urlbar-background,
+:root#main-window.ly-urlbar-thick .urlbar-background {
+  border-width: 2px !important;
+}
+
+/* urlbar.borderless —— 地址栏无边框 */
+:root#main-window.ly-urlbar-borderless #urlbar .urlbar-background,
+:root#main-window.ly-urlbar-borderless #urlbar-background,
+:root#main-window.ly-urlbar-borderless .urlbar-background {
+  border-color: transparent !important;
+  border-width: 0 !important;
+}
+
+/* urlbar.mono —— 地址栏等宽字 */
+:root#main-window.ly-urlbar-mono #urlbar-input {
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace !important;
+}
+
+/* urlbar.small —— 地址栏小字 */
+:root#main-window.ly-urlbar-small #urlbar-input {
+  font-size: 12px !important;
+}
+
+/* urlbar.bold —— 地址栏文字加粗 */
+:root#main-window.ly-urlbar-bold #urlbar-input {
+  font-weight: 500 !important;
+}
+
+/* urlbar.spacing —— 地址栏字距 */
+:root#main-window.ly-urlbar-spacing #urlbar-input {
+  letter-spacing: 0.3px !important;
+}
+
+/* urlbar.compact —— 地址栏压扁 */
+:root#main-window.ly-urlbar-compact {
+  --urlbar-min-height: 28px !important;
+}
+:root#main-window.ly-urlbar-compact #urlbar,
+:root#main-window.ly-urlbar-compact #urlbar-container {
+  min-height: 28px !important;
+}
+:root#main-window.ly-urlbar-compact #urlbar-container {
+  padding-block: 0 !important;
+}
+
+/* urlbar.big-results —— 大号下拉结果 */
+:root#main-window.ly-urlbar-big-results #urlbar-results {
+  font-size: 15px !important;
+}
+
+/* ============================ 标签页 ============================ */
+
+/* tabs.square —— 标签页直角 */
+:root#main-window.ly-tabs-square {
+  --tab-border-radius: 0px !important;
+}
+:root#main-window.ly-tabs-square #vertical-tabs .tabbrowser-tab .tab-background,
+:root#main-window.ly-tabs-square #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background,
+:root#main-window.ly-tabs-square .tabbrowser-tab .tab-background {
+  border-radius: 0 !important;
+}
+
+/* tabs.soft-radius —— 标签小圆角（放在直角之后：两个都开时以小圆角为准） */
+:root#main-window.ly-tabs-soft-radius #vertical-tabs .tabbrowser-tab .tab-background,
+:root#main-window.ly-tabs-soft-radius #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  border-radius: 4px !important;
+}
+
+/* tabs.compact —— 紧凑标签 */
+:root#main-window.ly-tabs-compact {
+  --tab-min-height: 30px !important;
+}
+:root#main-window.ly-tabs-compact #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab,
+:root#main-window.ly-tabs-compact #tabbrowser-tabs[orient="horizontal"] .tab-content {
+  padding-block: 0 !important;
+}
+:root#main-window.ly-tabs-compact #vertical-tabs .tabbrowser-tab,
+:root#main-window.ly-tabs-compact #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  min-height: 28px !important;
+  padding-block: 0 !important;
+}
+
+/* 关闭按钮默认在竖向模式里本来就是淡的：这里给一个「彻底不显示」的硬开关 */
+/* tabs.no-close —— 隐藏关闭按钮 */
+:root#main-window.ly-tabs-no-close #vertical-tabs .tabbrowser-tab .tab-close-button,
+:root#main-window.ly-tabs-no-close .tabbrowser-tab .tab-close-button {
+  display: none !important;
+}
+
+/* tabs.accent —— 选中标签用强调色 */
+:root#main-window.ly-tabs-accent #vertical-tabs .tabbrowser-tab[selected] .tab-background,
+:root#main-window.ly-tabs-accent #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-background {
+  background-color: var(--ly-accent-soft) !important;
+  border: 1px solid var(--ly-accent) !important;
+  box-shadow: inset 2px 0 0 0 var(--ly-accent) !important;
+}
+:root#main-window.ly-tabs-accent #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected] .tab-background {
+  background-color: var(--ly-accent-soft) !important;
+  border: 1px solid var(--ly-accent) !important;
+  box-shadow: inset 0 2px 0 0 var(--ly-accent) !important;
+}
+
+/* tabs.hide-new —— 隐藏「+」新建标签 */
+:root#main-window.ly-hide-newtab #tabs-newtab-button,
+:root#main-window.ly-hide-newtab #new-tab-button {
+  display: none !important;
+}
+
+/* tabs.hide-favicon —— 隐藏网站图标 */
+:root#main-window.ly-tabs-hide-favicon #vertical-tabs .tabbrowser-tab .tab-icon-image,
+:root#main-window.ly-tabs-hide-favicon .tabbrowser-tab .tab-icon-image {
+  display: none !important;
+}
+
+/* tabs.center-label —— 标签标题居中 */
+:root#main-window.ly-tabs-center #vertical-tabs .tabbrowser-tab .tab-label,
+:root#main-window.ly-tabs-center .tabbrowser-tab .tab-label {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+/* tabs.mono-label —— 标签标题等宽字 */
+:root#main-window.ly-tabs-mono #vertical-tabs .tabbrowser-tab .tab-label,
+:root#main-window.ly-tabs-mono .tabbrowser-tab .tab-label {
+  font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace !important;
+}
+
+/* tabs.bold-selected —— 选中标签加粗 */
+:root#main-window.ly-tabs-bold-selected #vertical-tabs .tabbrowser-tab[selected] .tab-label,
+:root#main-window.ly-tabs-bold-selected #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-label {
+  font-weight: 600 !important;
+}
+
+/* tabs.big-label —— 标签标题放大 */
+:root#main-window.ly-tabs-big-label #vertical-tabs .tabbrowser-tab .tab-label,
+:root#main-window.ly-tabs-big-label .tabbrowser-tab .tab-label {
+  font-size: 13px !important;
+}
+
+/* tabs.tall-rows —— 标签行加高 */
+:root#main-window.ly-tabs-tall-rows #vertical-tabs .tabbrowser-tab,
+:root#main-window.ly-tabs-tall-rows #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  min-height: 46px !important;
+}
+
+/* tabs.flush —— 标签贴顶 */
+:root#main-window.ly-tabs-flush #vertical-tabs .tabbrowser-tab {
+  padding-top: 0 !important;
+}
+
+/* tabs.indent-guide —— 子标签竖线 */
+:root#main-window.ly-tabs-indent-guide #vertical-tabs .tabbrowser-tab[ly-level="2"],
+:root#main-window.ly-tabs-indent-guide #vertical-tabs .tabbrowser-tab[ly-level="3"],
+:root#main-window.ly-tabs-indent-guide #vertical-tabs .tabbrowser-tab[ly-level="4"],
+:root#main-window.ly-tabs-indent-guide #vertical-tabs .tabbrowser-tab[ly-level="5"],
+:root#main-window.ly-tabs-indent-guide #vertical-tabs .tabbrowser-tab[ly-level="6"] {
+  border-inline-start: 2px solid var(--ly-accent-soft) !important;
+}
+
+/* tabs.dim-inactive —— 未选中标签更淡 */
+:root#main-window.ly-tabs-dim-inactive #vertical-tabs .tabbrowser-tab:not([selected]) .tab-label {
+  color: #7a8692 !important;
+}
+
+/* ============================ 侧栏 ============================
+   ESR 153 的结构和旧版不同：侧栏不是 #sidebar-main / #sidebar-box，
+   而是 #sidebar-container（box.chrome-block）> <sidebar-main>（自定义元素，
+   没有 id，图标条在它的 shadow root 里，光靠 CSS 改不到）> #vertical-tabs
+   > #tabbrowser-tabs。所以宽度要打 #sidebar-container 和 sidebar-main。
+   sidebar.hide-tools / sidebar.hide-splitter 走 shadow 通道，
+   规则在 chrome://lianyue/content/ui-shadow.css 里。 */
+
+/* sidebar.wide —— 侧栏加宽 */
+:root#main-window.ly-sidebar-wide {
+  --sidebar-width: 300px !important;
+}
+:root#main-window.ly-sidebar-wide #sidebar-container,
+:root#main-window.ly-sidebar-wide sidebar-main {
+  inline-size: 300px !important;
+  min-inline-size: 300px !important;
+  max-inline-size: 300px !important;
+  width: 300px !important;
+}
+
+/* sidebar.narrow —— 侧栏收窄 */
+:root#main-window.ly-sidebar-narrow #sidebar-container,
+:root#main-window.ly-sidebar-narrow sidebar-main {
+  inline-size: 220px !important;
+  min-inline-size: 220px !important;
+  max-inline-size: 220px !important;
+  width: 220px !important;
+}
+
+/* sidebar.row-gap —— 标签行间距 */
+:root#main-window.ly-sidebar-row-gap #vertical-tabs {
+  row-gap: 4px !important;
+}
+
+/* sidebar.top-pad —— 侧栏顶部留白 */
+:root#main-window.ly-sidebar-top-pad #vertical-tabs {
+  padding-top: 6px !important;
+}
+
+/* sidebar.tab-pad-end —— 标签右侧留白 */
+:root#main-window.ly-sidebar-tab-pad-end #vertical-tabs .tabbrowser-tab {
+  padding-inline-end: 8px !important;
+}
+
+/* sidebar.flat-bg —— 侧栏纯白底 */
+:root#main-window.ly-sidebar-flat-bg #vertical-tabs,
+:root#main-window.ly-sidebar-flat-bg #tabbrowser-tabs[orient="vertical"] {
+  background-color: #ffffff !important;
+}
+
+/* ============================ 面板与菜单 ============================
+   ESR 153 的面板圆角/投影在 shadow 里的 ::part(content) 上：
+     panel > shadowRoot > slot[part="content"]  radius 8px  shadow rgba(0,0,0,.2) 0 0 4px
+   圆角走设计令牌 --panel-border-radius（根元素上 8px），投影得直接打 ::part(content)。
+   地址栏底色同理是 class .urlbar-background（这一版没有 #urlbar-background 这个 id）。 */
+
+/* skin.square-panels —— 面板直角 */
+:root#main-window.ly-square-panels {
+  --panel-border-radius: 0px !important;
+}
+:root#main-window.ly-square-panels panel,
+:root#main-window.ly-square-panels panel::part(content),
+:root#main-window.ly-square-panels menupopup,
+:root#main-window.ly-square-panels #urlbar-results,
+:root#main-window.ly-square-panels .urlbar-background,
+:root#main-window.ly-square-panels .browserContainer {
+  border-radius: 0 !important;
+}
+
+/* skin.thin-scroll —— 细滚动条 */
+:root#main-window.ly-thin-scroll {
+  scrollbar-width: thin !important;
+}
+:root#main-window.ly-thin-scroll #sidebar-main,
+:root#main-window.ly-thin-scroll #vertical-tabs,
+:root#main-window.ly-thin-scroll #sidebar-box,
+:root#main-window.ly-thin-scroll #urlbar-results,
+:root#main-window.ly-thin-scroll .menupopup-arrowscrollbox {
+  scrollbar-width: thin !important;
+}
+
+/* skin.no-shadow —— 去掉投影 */
+:root#main-window.ly-no-shadow panel,
+:root#main-window.ly-no-shadow panel::part(content),
+:root#main-window.ly-no-shadow menupopup,
+:root#main-window.ly-no-shadow .urlbar-background,
+:root#main-window.ly-no-shadow .browserContainer,
+:root#main-window.ly-no-shadow #urlbar-results {
+  box-shadow: none !important;
+}
+
+/* skin.newtab-square —— 新建标签键直角 */
+:root#main-window.ly-newtab-square #tabs-newtab-button,
+:root#main-window.ly-newtab-square #vertical-tabs-newtab-button {
+  border-radius: 0 !important;
+}
+
+/* skin.menu-hover —— 菜单悬停改色 */
+:root#main-window.ly-menu-hover-teal :is(panel, menupopup, #urlbar-results) {
+  --menuitem-hover-background-color: #e3eeec !important;
+}
+
+/* skin.no-anim —— 关掉界面过渡 */
+:root#main-window.ly-no-anim,
+:root#main-window.ly-no-anim #nav-bar,
+:root#main-window.ly-no-anim #TabsToolbar,
+:root#main-window.ly-no-anim #urlbar,
+:root#main-window.ly-no-anim .tabbrowser-tab {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+}
+
+/* skin.round-close —— 关闭按钮变圆 */
+:root#main-window.ly-round-close #vertical-tabs .tabbrowser-tab .tab-close-button,
+:root#main-window.ly-round-close .tabbrowser-tab .tab-close-button {
+  border-radius: 50% !important;
+}
+
+/* ============================ 界面细节 ============================ */
+
+/* misc.ui-font —— 界面用西文优先 */
+:root#main-window.ly-ui-font,
+:root#main-window.ly-ui-font #navigator-toolbox,
+:root#main-window.ly-ui-font panel,
+:root#main-window.ly-ui-font menupopup {
+  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif !important;
+}
+
+/* misc.tab-line —— 标签行紧密 */
+:root#main-window.ly-tab-line #vertical-tabs .tabbrowser-tab .tab-label,
+:root#main-window.ly-tab-line .tabbrowser-tab .tab-label {
+  line-height: 18px !important;
+}
+
+/* misc.no-tab-shadow —— 标签不投影 */
+:root#main-window.ly-no-tab-shadow #vertical-tabs .tabbrowser-tab .tab-background,
+:root#main-window.ly-no-tab-shadow #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  box-shadow: none !important;
+}
+
+/* misc.flat-tab-border —— 标签无边框 */
+:root#main-window.ly-flat-tab-border #vertical-tabs .tabbrowser-tab .tab-background,
+:root#main-window.ly-flat-tab-border #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  border-width: 0 !important;
+}
+
+/* misc.compact-close —— 小号关闭按钮 */
+:root#main-window.ly-compact-close #vertical-tabs .tabbrowser-tab .tab-close-button,
+:root#main-window.ly-compact-close .tabbrowser-tab .tab-close-button {
+  padding: 2px !important;
+}

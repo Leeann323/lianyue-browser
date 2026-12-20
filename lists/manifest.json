@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "note": "内置拦截清单。enabled=false 的清单不参与编译；category 决定命中后归到哪一类统计。",
+  "lists": [
+    { "file": "easylist.txt", "name": "EasyList", "category": "ad", "license": "CC BY-SA 3.0 / GPL-3.0", "url": "https://easylist.to/easylist/easylist.txt", "enabled": true },
+    { "file": "easyprivacy.txt", "name": "EasyPrivacy", "category": "tracker", "license": "CC BY-SA 3.0 / GPL-3.0", "url": "https://easylist.to/easylist/easyprivacy.txt", "enabled": true },
+    { "file": "adguard-tracking-protection.txt", "name": "AdGuard Tracking Protection", "category": "tracker", "license": "GPL-3.0", "url": "https://filters.adtidy.org/extension/ublock/filters/3.txt", "enabled": true },
+    { "file": "peter-lowe-adservers.txt", "name": "Peter Lowe's Ad and tracking server list", "category": "ad", "license": "free (pcv-l) ", "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus", "enabled": true },
+    { "file": "easylist-cookie.txt", "name": "EasyList Cookie", "category": "annoyance", "license": "CC BY-SA 3.0 / GPL-3.0", "url": "https://secure.fanboy.co.nz/fanboy-cookiemonster.txt", "enabled": true },
+    { "file": "ublock-annoyances-cookies.txt", "name": "uBlock Annoyances - Cookie notices", "category": "annoyance", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/annoyances-cookies.txt", "enabled": true },
+    { "file": "ublock-filters.txt", "name": "uBlock filters", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt", "enabled": true },
+    { "file": "ublock-filters-general.txt", "name": "uBlock filters - General", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-general.txt", "enabled": true },
+    { "file": "ublock-privacy.txt", "name": "uBlock filters - Privacy", "category": "tracker", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/privacy.txt", "enabled": true },
+    { "file": "ublock-badware.txt", "name": "uBlock filters - Badware risks", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/badware.txt", "enabled": true },
+    { "file": "ublock-quick-fixes.txt", "name": "uBlock filters - Quick fixes", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt", "enabled": true },
+    { "file": "ublock-unbreak.txt", "name": "uBlock filters - Unbreak", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt", "enabled": true },
+    { "file": "ublock-resource-abuse.txt", "name": "uBlock filters - Resource abuse", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt", "enabled": true },
+    { "file": "ublock-link-shorteners.txt", "name": "uBlock filters - Link shorteners", "category": "annoyance", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/ubo-link-shorteners.txt", "enabled": true },
+    { "file": "ublock-filters-2020.txt", "name": "uBlock filters - 2020", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2020.txt", "enabled": true },
+    { "file": "ublock-filters-2021.txt", "name": "uBlock filters - 2021", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2021.txt", "enabled": true },
+    { "file": "ublock-filters-2022.txt", "name": "uBlock filters - 2022", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2022.txt", "enabled": true },
+    { "file": "ublock-filters-2023.txt", "name": "uBlock filters - 2023", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2023.txt", "enabled": true },
+    { "file": "ublock-filters-2024.txt", "name": "uBlock filters - 2024", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2024.txt", "enabled": true },
+    { "file": "ublock-filters-2025.txt", "name": "uBlock filters - 2025", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2025.txt", "enabled": true },
+    { "file": "ublock-filters-2026.txt", "name": "uBlock filters - 2026", "category": "ad", "license": "GPL-3.0", "url": "https://ublockorigin.github.io/uAssets/filters/filters-2026.txt", "enabled": true },
+    { "file": "waterfox-unbreak.txt", "name": "Waterfox Unbreak（已停用：上游遗留，仅 1 条规则）", "category": "ad", "license": "MPL-2.0", "url": "local", "enabled": false }
+  ]
+}

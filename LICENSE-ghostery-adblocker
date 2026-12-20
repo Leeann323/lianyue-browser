@@ -1,0 +1,105 @@
+# 第三方组件与许可：莲阅拦截（lianyue-adblock）
+
+本文件覆盖随包分发的拦截扩展 `profile/extensions/lianyue-adblock@lianyue.local.xpi`。
+它**不含**任何闭源组件：拦截引擎是 `@ghostery/adblocker`（MPL-2.0），
+过滤规则来自下面列出的公开清单，编译成 `engine.bin` 的过程在本仓库里可复现。
+
+> 本文件由 `python scripts/gen-notices.py` 生成，手改会被覆盖。
+
+## 1. 运行时依赖（被打进扩展的 JS）
+
+| 包 | 版本 | 许可 | 上游 |
+| --- | --- | --- | --- |
+| `@ghostery/adblocker` | 2.20.3 | MPL-2.0 | <https://github.com/ghostery/adblocker> |
+| `@ghostery/adblocker-content` | 2.20.3 | MPL-2.0 | <https://github.com/ghostery/adblocker> |
+| `@ghostery/adblocker-extended-selectors` | 2.20.3 | MPL-2.0 | <https://github.com/ghostery/adblocker> |
+| `@ghostery/url-parser` | 1.3.1 | MPL-2.0 | <https://github.com/ghostery/adblocker> |
+| `@remusao/guess-url-type` | 2.1.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `@remusao/small` | 2.1.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `@remusao/smaz` | 2.2.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `@remusao/smaz-compress` | 2.2.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `@remusao/smaz-decompress` | 2.2.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `@remusao/trie` | 2.1.0 | MPL-2.0 | <https://github.com/remusao/mono> |
+| `tldts-core` | 7.6.9 | MIT | <https://github.com/remusao/tldts> |
+| `tldts-experimental` | 7.6.9 | MIT | <https://github.com/remusao/tldts> |
+
+构建期工具（不进包）：`esbuild`（MIT，JSON 打包）。
+
+## 2. 过滤规则清单
+
+当前引擎：21 条清单 / 206,619 条规则 / `engine.bin` 9.0 MB（sha256 `452366a682d54d70…`）。
+
+| 清单 | 分类 | 许可 | 来源 |
+| --- | --- | --- | --- |
+| EasyList | 广告 | CC BY-SA 3.0 / GPL-3.0 | <https://easylist.to/easylist/easylist.txt> |
+| EasyPrivacy | 跟踪 | CC BY-SA 3.0 / GPL-3.0 | <https://easylist.to/easylist/easyprivacy.txt> |
+| AdGuard Tracking Protection | 跟踪 | GPL-3.0 | <https://filters.adtidy.org/extension/ublock/filters/3.txt> |
+| Peter Lowe's Ad and tracking server list | 广告 | free (pcv-l)  | <https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus> |
+| EasyList Cookie | 骚扰 | CC BY-SA 3.0 / GPL-3.0 | <https://secure.fanboy.co.nz/fanboy-cookiemonster.txt> |
+| uBlock Annoyances - Cookie notices | 骚扰 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/annoyances-cookies.txt> |
+| uBlock filters | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters.txt> |
+| uBlock filters - General | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-general.txt> |
+| uBlock filters - Privacy | 跟踪 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/privacy.txt> |
+| uBlock filters - Badware risks | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/badware.txt> |
+| uBlock filters - Quick fixes | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt> |
+| uBlock filters - Unbreak | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/unbreak.txt> |
+| uBlock filters - Resource abuse | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/resource-abuse.txt> |
+| uBlock filters - Link shorteners | 骚扰 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/ubo-link-shorteners.txt> |
+| uBlock filters - 2020 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2020.txt> |
+| uBlock filters - 2021 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2021.txt> |
+| uBlock filters - 2022 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2022.txt> |
+| uBlock filters - 2023 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2023.txt> |
+| uBlock filters - 2024 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2024.txt> |
+| uBlock filters - 2025 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2025.txt> |
+| uBlock filters - 2026 | 广告 | GPL-3.0 | <https://ublockorigin.github.io/uAssets/filters/filters-2026.txt> |
+
+另有 **13 个 `$redirect=` 资源**（`noopjs` / `google-ima.js` / `chartbeat.js` 这类「假脚本」），
+取自 uBlock Origin 的 `resources.json`（**GPL-3.0**），由 `scripts/fetch-resources.py` 按
+清单里真正用到的目标裁剪后编进 `engine.bin`（约 12 KB，不是整包 180 KB）。
+
+同一份 `engine.bin` 用的是**上面这些清单的编译产物**。清单正文不进包（包里只有编译后的
+二进制），要复现就按 `lists/manifest.json` 里的 URL 取回同样的文件，再跑
+`node scripts/build-engine.mjs`。
+
+## 3. MPL-2.0 相关说明
+
+- `@ghostery/adblocker` 系列及 `@remusao/*` 是 **Mozilla Public License 2.0**。
+  我们**没有修改**这些包的源码，只是在构建时用 esbuild 把它们打包进扩展；
+  对应源码可从上表的上游地址或 npm 上同版本 tarball 取得。
+- MPL-2.0 全文随包提供：安装目录的 `license.txt`，运行中也可打开 `about:license`。
+- 如果按 MPL-2.0 第 3.2 条需要「可执行形式的源码位置」，就是上面那张表 +
+  本仓库的 `scripts/build-adblock-ext.mjs`（打包方式）。
+
+## 4. MIT 许可全文（`tldts` / `tldts-core`）
+
+```
+MIT License
+
+Copyright (c) 2017-present Remusao and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 5. 我们不声称拥有的东西
+
+- 清单版权归各自作者（EasyList / EasyPrivacy 由 EasyList 社区维护；uBlock 系列由
+  uBlock Origin 维护；AdGuard 由 AdGuard 维护；Peter Lowe 的清单由其作者维护）。
+- 「莲阅拦截」这个名字、图标与设置页界面是本项目的；拦截引擎的能力来自上游。
+- 若某条清单的许可要求署名方式与此不同，以清单自带的头部注释为准（`lists/*.txt` 开头）。
+
