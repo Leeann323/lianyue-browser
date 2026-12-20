@@ -1,5 +1,8 @@
 # 莲阅浏览器 / LianYue Browser
 
+> **支线**：1.0 线「莲阅·源」（LianYuan）—— Waterfox 6.7.9 血统，版本号 `1.0beta` 系列；另一条 0.1 线「莲阅·清」（LianQing，官方 Firefox ESR 血统）在分支 `line-0.1`，两条线交替更新、互不合并（见 `main` 分支的 `docs/LINES.md`）。
+
+
 基于 **Waterfox（Gecko / Firefox ESR 血统）** 的 Windows 优先生产力 + 隐私浏览器。
 品牌名 **莲阅浏览器**，可执行文件 **`lianyue.exe`**，配色「清莲青 + 静谧深蓝」，全白主题（不用亚克力 / Mica）。
 自有莲花图标与自有名称，不涉及 Firefox / Waterfox 商标。
