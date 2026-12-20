@@ -81,10 +81,11 @@
     ],
   ];
 
+  // 莲阅·清（0.1 线）：青碧三色（与 1.0 线的青瓷/藕荷/墨灰区分）
   const ACCENTS = [
-    ["lianyue.accent.jade", "青瓷", "#2f8f86"],
-    ["lianyue.accent.lotus", "藕荷", "#a86b8f"],
-    ["lianyue.accent.ink", "墨灰", "#4a5560"],
+    ["lianyue.accent.jade", "清碧", "#1b7f7a"],
+    ["lianyue.accent.lotus", "荷青", "#2a9690"],
+    ["lianyue.accent.ink", "墨碧", "#134a4f"],
   ];
 
   // ---------------------------------------------------------------- 小工具
@@ -219,14 +220,20 @@
     .lianyue-pane select { padding: 4px 8px; }
     .lianyue-pane .ly-foot { color: var(--text-color-deemphasized, #6b7d88); font-size: .88em; line-height: 1.7; }
     .lianyue-pane .ly-filter { width: 100%; padding: 6px 10px; margin: 0 0 12px; box-sizing: border-box; }
+    .lianyue-pane .ly-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+      padding: 6px 12px; border-radius: 999px; font-size: .86em; font-weight: 600;
+      color: #0f3d3a; background: linear-gradient(90deg, #d9f0eb, #e7f7f4); border: 1px solid #b7e2da; }
+    .lianyue-pane .ly-badge::before { content: ''; width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #9ff0e1, #1b7f7a); }
   `;
   (document.head || document.documentElement).appendChild(style);
-  pane.appendChild(el("h1", {}, "莲阅"));
+  pane.appendChild(el("h1", {}, "莲阅·清"));
+  pane.appendChild(el("div", { class: "ly-badge" }, "莲阅·清 · 0.1 线 · 官方 Firefox ESR 153.9.0"));
   pane.appendChild(
     el(
       "p",
       { class: "ly-sub" },
-      "外观与界面。所有改动立即生效并写入偏好设置（about:config 里以 lianyue.* 开头）。"
+      "莲阅·清（0.1 线）外观与界面。所有改动立即生效并写入偏好设置（about:config 里以 lianyue.* 开头）。"
     )
   );
 
@@ -578,9 +585,9 @@
       const st = el("style", { id: "lianyue-privacy-style" });
       st.textContent = [
         "#lianyue-privacy-notice{margin:0 0 18px;padding:14px 18px;border-radius:10px;",
-        "border:1px solid var(--card-outline-color,#e3ebee);border-inline-start:4px solid #2f8f86;",
+        "border:1px solid var(--card-outline-color,#d5e7e3);border-inline-start:4px solid #1b7f7a;",
         "background:var(--card-background-color,#fff);max-width:720px}",
-        "#lianyue-privacy-notice .ly-nhead{font-weight:700;font-size:1.02em;margin:0 0 6px;color:#2f8f86}",
+        "#lianyue-privacy-notice .ly-nhead{font-weight:700;font-size:1.02em;margin:0 0 6px;color:#1b7f7a}",
         "#lianyue-privacy-notice p{margin:0 0 6px;font-size:.94em;line-height:1.7;",
         "color:var(--text-color,#15141a)}",
         "#lianyue-privacy-notice p:last-child{margin-bottom:0}",
