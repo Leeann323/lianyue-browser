@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 38" width="197" height="38">
-  <!-- 莲阅浏览器 单色字标：跟随 -moz-context-properties: fill（about:privatebrowsing 等） -->
-  <g transform="translate(19 3) scale(0.1085) translate(-256 -274.5)">
-    <g transform="translate(256 432) scale(1.34)">
-      <g transform="rotate(-64)"><path transform="scale(0.58)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
-      <g transform="rotate(64)"><path transform="scale(0.58)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
-      <g transform="rotate(-34)"><path transform="scale(0.80)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
-      <g transform="rotate(34)"><path transform="scale(0.80)" fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/></g>
-      <path fill="context-fill" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-    </g>
-  </g>
-  <text x="52" y="27" fill="context-fill" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="23" font-weight="600" letter-spacing="1.5">莲阅</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs>
+    <linearGradient id="lyqText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E9C8E"/>
+      <stop offset="1" stop-color="#165968"/>
+    </linearGradient>
+  </defs>
+  <!-- 莲阅·清 字标：清（水）用青碧；中间为实心点 -->
+  <text x="16" y="112" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif"
+        font-size="108" font-weight="700" fill="url(#lyqText)">莲阅<tspan fill="#2E9C8E">·</tspan>清</text>
 </svg>
