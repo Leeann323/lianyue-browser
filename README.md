@@ -24,7 +24,7 @@
 
 ## 现在到哪一步了
 
-- 当前产物：`LianYue-0.1beta-win64\` + `LianYue-0.1beta-win64.zip`（**135.57 MB / 142,163,237 字节**，sha256 `1E82F071…`，便携，解压双击 `lianyue.exe` 即用）。目录与 zip 是同一产物两种形态：zip 是 `scripts/rebuild-portable.py` 的 `zip` 步骤从目录直接打包，所以解开后逐文件一致。旧版本目录（1.0beta / 1.1beta）保留不动，回滚就是继续用旧包。
+- 当前产物：`LianYue-0.1beta-win64\` + `LianYue-0.1beta-win64.zip`（**135.83 MB / 142,429,262 字节**，sha256 `B4A76826…`，便携，解压双击 `lianyue.exe` 即用）。目录与 zip 是同一产物两种形态：zip 是 `scripts/rebuild-portable.py` 的 `zip` 步骤从目录直接打包，所以解开后逐文件一致。旧版本目录（1.0beta / 1.1beta）保留不动，回滚就是继续用旧包。
 - **没有自动更新**（设计如此）：上游更新通道三层锁死，自己也不做更新器；升级靠作者手动发新的完整包，用户解压覆盖程序文件、`profile\` 原地保留即可。原因见 [`CHANGELOG.md`](CHANGELOG.md) 的 v0.9 一节
 - zip 打包规则：在应用目录内打包（根目录扁平，不会多套一层 `dist\LianYue-<版本>\`）；`zip` 步骤跳过 `*.orig` / `*.ly` 与 `startupCache`（`patch-omni.py` 的 jar 备份不进发布包），`profile\` 是流水线现生成的出厂配置，不含构建机的历史、收藏、Cookie、密码
 - 基座：**官方 Firefox ESR 153.9.0**（一年一更）。不编译，只做 rename + `omni.ja` 覆盖 + `policies.json` + 出厂 `profile\`，所以内核能跟着 Mozilla 的 ESR 安全更新走
