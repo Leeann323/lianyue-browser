@@ -1,43 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8CEBD9"/>
-      <stop offset="0.5" stop-color="#4FB3A8"/>
-      <stop offset="1" stop-color="#2C6A93"/>
+    <!-- 莲阅·清（0.1 线）商标：清荷。与 1.0 线「莲阅·源」的五瓣尖莲区分 -->
+    <linearGradient id="lyqBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C2028"/>
+      <stop offset="1" stop-color="#091316"/>
     </linearGradient>
-    <linearGradient id="petalOuter" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#57BDB0" stop-opacity="0.8"/>
-      <stop offset="1" stop-color="#2A5F8F" stop-opacity="0.8"/>
+    <linearGradient id="lyqPetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9F7EA"/>
+      <stop offset="0.42" stop-color="#45C3B1"/>
+      <stop offset="1" stop-color="#16626F"/>
+    </linearGradient>
+    <linearGradient id="lyqLeaf" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#124E5C"/>
+      <stop offset="1" stop-color="#3FB3A6"/>
+    </linearGradient>
+    <linearGradient id="lyqWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3FB8A8" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#EAFBF6"/>
+      <stop offset="1" stop-color="#3FB8A8" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
 
-  <!-- 背景：深色圆角方块（适配 Windows 圆角 + Android 自适应） -->
-  <rect x="0" y="0" width="512" height="512" rx="112" fill="#101418"/>
+  <!-- 深墨青圆角底 -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#lyqBg)"/>
 
-  <!-- 莲花：五瓣，以底部同一点为根向外扇开 -->
-  <g transform="translate(256 432) scale(1.34)">
-    <!-- 最外两瓣 -->
-    <g transform="rotate(-64)">
-      <path transform="scale(0.58)" fill="url(#petalOuter)"
-            d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-    </g>
-    <g transform="rotate(64)">
-      <path transform="scale(0.58)" fill="url(#petalOuter)"
-            d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-    </g>
+  <!-- 左侧圆叶 -->
+  <path d="M 256 300 C 176 300, 98 262, 76 206 C 140 176, 222 196, 256 300 Z"
+        fill="url(#lyqLeaf)" opacity="0.92"/>
+  <!-- 右侧圆叶 -->
+  <path d="M 256 300 C 336 300, 414 262, 436 206 C 372 176, 290 196, 256 300 Z"
+        fill="url(#lyqLeaf)" opacity="0.92"/>
 
-    <!-- 次外两瓣 -->
-    <g transform="rotate(-34)">
-      <path transform="scale(0.80)" fill="url(#petal)"
-            d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-    </g>
-    <g transform="rotate(34)">
-      <path transform="scale(0.80)" fill="url(#petal)"
-            d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-    </g>
+  <!-- 中央尖荷瓣 -->
+  <path d="M 256 318 C 196 250, 206 132, 256 78 C 306 132, 316 250, 256 318 Z"
+        fill="url(#lyqPetal)"/>
+  <!-- 荷瓣中线（细白） -->
+  <path d="M 256 106 C 248 172, 250 240, 256 296" fill="none" stroke="#F0FDF9"
+        stroke-width="5" stroke-linecap="round" opacity="0.75"/>
 
-    <!-- 中央主瓣 -->
-    <path fill="url(#petal)"
-          d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-  </g>
+  <!-- 水面两道清波 -->
+  <path d="M 92 372 C 150 348, 214 396, 256 372 C 298 348, 362 348, 420 372"
+        fill="none" stroke="url(#lyqWave)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 140 428 C 190 408, 236 444, 256 428 C 276 412, 322 412, 372 428"
+        fill="none" stroke="url(#lyqWave)" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
 </svg>
