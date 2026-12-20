@@ -81,7 +81,7 @@
 
 这份数据是 **2026-12-19 21:10–22:05** 用当时的包测的：`engine.bin` 9.04 MB /
 sha256 `a150104e…`，`lianyue-adblock` 还没有 `$redirect=` 支持、也没有通用第一方广告位清理。
-之后的 1.2beta 正式包把这两层加上了（engine.bin 变成 9.05 MB / `452366a6…`），
+之后的 0.1beta 正式包把这两层加上了（engine.bin 变成 9.05 MB / `452366a6…`），
 
 所以**这份基线只用于「同一条件复跑比对」**：以后换清单或改拦截层，用同样的命令再跑一遍，
 数字才有可比性；不要拿它跟别的浏览器/别的工具比。
@@ -112,7 +112,7 @@ sha256 `a150104e…`，`lianyue-adblock` 还没有 `$redirect=` 支持、也没�
 ## 复跑
 
 ```powershell
-python -X utf8 scripts\bench-adblock.py --package "D:\English_Road\LianYue-1.2beta-win64" --refresh
+python -X utf8 scripts\bench-adblock.py --package "D:\English_Road\LianYue-0.1beta-win64" --refresh
 python -X utf8 scripts\bench-adblock.py --runs 2 --sites 3 --tag selftest   # 快速自检
 ```
 

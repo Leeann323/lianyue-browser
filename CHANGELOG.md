@@ -1,9 +1,11 @@
 # 变更记录
 
-## v1.2beta — 过滤清单换血 · 通用第一方广告位清理 · `$redirect=` · 拦截对拍基线
+## v0.1beta — 过滤清单换血 · 通用第一方广告位清理 · `$redirect=` · 拦截对拍基线
 
 这一版**不动内核**（仍是官方 Firefox ESR 153.9.0），只换过滤引擎那一层：清单、引擎、许可说明，外加把「拦截到底有没有用」
 从口头说法变成可复跑的测量。
+
+> **名称与版本号（本版起）**：官方 ESR 血统这条线定名 **「莲清」（LianQing）**，分支 `line-0.1`，版本号从 **0.1** 起编（本版 = 0.1beta，tag `v0.1beta`）；Waterfox 血统的 1.0 线（`line-1.0`）定名 **「莲源」（LianYuan）**，版本号仍为 1.0beta 系列不变。
 
 ### 过滤清单：停用 Waterfox 遗留表，引擎重编
 - `lists/manifest.json` 里 `waterfox-unbreak.txt` 改为 `enabled: false`（Waterfox 时代遗留，整张表只有 **1 条规则**，
@@ -213,9 +215,9 @@ DCL 跨站中位数 **1064 → 851 ms（-20%）**，20 站里只有 2 站变慢�
   不是一堆上报开关。）
 
 ### 本版产物
-- `LianYue-1.2beta-win64.zip`：**135.57 MB / 142,163,241 字节**，sha256 `6129ABFE7A5247EA81BD56432F814233B930948D775A265F6E4CFAE50B95779C`（75 文件 / 12 目录；比上一版少了 14 个安装版零件）。
+- `LianYue-0.1beta-win64.zip`：**135.57 MB / 142,163,237 字节**，sha256 `1E82F071133C47E2AB12850146875B2DB2F4CC5D6C432C0C47E4CCCC51AE1FD2`（75 文件 / 12 目录；比上一版少了 14 个安装版零件）。
 - `engine.bin` 9.05 MB（`452366a682d54d70…`）、拦截 XPI 4.39 MB（v0.3.0）；`check-upgrade`：**PASS 30 / WARN 4 / FAIL 0**（多的一项就是「内核命名」）；`smoke-8`：**8/8**。
-- 旧版本不覆盖：`LianYue-1.0beta-win64\`、`LianYue-1.1beta-win64\` 原样保留，1.2beta 是新目录新包。
+- 旧版本不覆盖：`LianYue-1.0beta-win64\`、`LianYue-1.1beta-win64\` 原样保留，0.1beta 是新目录新包。
 
 ## v1.1beta — 设置页重写 · 外观开关层 · 竖标签树状嵌套 · 65 项外观开关
 

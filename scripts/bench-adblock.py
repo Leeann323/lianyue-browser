@@ -333,7 +333,7 @@ return (async () => {
 
 
 def core_exe(pkg: str) -> str | None:
-    """成品包里的内核：1.2beta 起叫 lianyue-core.exe，退回旧包的 firefox.exe。"""
+    """成品包里的内核：0.1beta 起叫 lianyue-core.exe，退回旧包的 firefox.exe。"""
     for name in ("lianyue-core.exe", "firefox.exe"):
         p = os.path.join(pkg, name)
         if os.path.exists(p):
@@ -402,7 +402,7 @@ def med(xs):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--package", default=r"D:\English_Road\LianYue-1.2beta-win64")
+    ap.add_argument("--package", default=r"D:\English_Road\LianYue-0.1beta-win64")
     ap.add_argument("--workdir", default=os.path.join(ROOT, ".cache", "p8-bench", "pkg"))
     ap.add_argument("--in-place", action="store_true")
     ap.add_argument("--refresh", action="store_true", help="强制把包副本再同步一次（包刚重建过就必须带）")
@@ -827,7 +827,7 @@ def write_report(path: str, p: dict) -> None:
         L.append("")
     L.append("## 怎么复跑\n")
     L.append("```")
-    L.append("python scripts/bench-adblock.py --package \"D:\\English_Road\\LianYue-1.2beta-win64\" --refresh")
+    L.append("python scripts/bench-adblock.py --package \"D:\\English_Road\\LianYue-0.1beta-win64\" --refresh")
     L.append("python scripts/bench-adblock.py --runs 2 --sites 2 --tag selftest   # 自检")
     L.append("```")
     L.append("")

@@ -9,7 +9,7 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root      = Split-Path -Parent $scriptDir
 if (-not $App) { $App = Join-Path $root "dist\LianYue-0.1.0" }
 
-# 内核 exe：1.2beta 起叫 lianyue-core.exe，老包是 firefox.exe
+# 内核 exe：0.1beta 起叫 lianyue-core.exe，老包是 firefox.exe
 $coreExe = Join-Path $App "lianyue-core.exe"
 if (-not (Test-Path $coreExe)) { $coreExe = Join-Path $App "firefox.exe" }
 if (-not (Test-Path $coreExe)) {

@@ -1,8 +1,8 @@
-# 莲阅浏览器 / LianYue Browser —— 1.2 线「莲源」（`line-1.2`）
+# 莲阅浏览器 / LianYue Browser —— 0.1 线「莲清」（`line-0.1`）
 
 > **两条支线**（交替更新、互不合并，详见 [`docs/LINES.md`](docs/LINES.md)）：
-> - **1.0 线「莲渡」** → 分支 [`line-1.0`](https://github.com/Leeann323/lianyue-browser/tree/line-1.0)：Waterfox 6.7.9 血统，内核自带 Rust 拦截引擎 + 树形标签 + Feeds + iCloud 密码 + 外部 Agent（MCP 桥 / BiDi）。
-> - **1.2 线「莲源」** → **本分支 `line-1.2`**：官方 Firefox ESR 153.9.0 血统，便携重打包（不编译内核），自研 WebExtension 拦截 + 竖标签树 + 65 项外观开关。
+> - **1.0 线「莲源」** → 分支 [`line-1.0`](https://github.com/Leeann323/lianyue-browser/tree/line-1.0)：Waterfox 6.7.9 血统，内核自带 Rust 拦截引擎 + 树形标签 + Feeds + iCloud 密码 + 外部 Agent（MCP 桥 / BiDi）。
+> - **0.1 线「莲清」** → **本分支 `line-0.1`**：官方 Firefox ESR 153.9.0 血统，便携重打包（不编译内核），自研 WebExtension 拦截 + 竖标签树 + 65 项外观开关。
 
 基于 **官方 Firefox ESR 153.9.0** 的 Windows 优先生产力 + 隐私浏览器（便携重打包，不编译内核）。
 品牌名 **莲阅浏览器**，可执行文件 **`lianyue.exe`**（内核改名 `lianyue-core.exe`），配色「清莲青 + 静谧深蓝」，全白主题（不用亚克力 / Mica）。
@@ -10,7 +10,7 @@
 
 ---
 
-## 历史路线（1.0 线「莲渡」的 A / B / P2；1.2 线走的是「官方 ESR 便携重打包」，见下方「当前路线」）
+## 历史路线（1.0 线「莲源」的 A / B / P2；0.1 线「莲清」走的是「官方 ESR 便携重打包」，见下方「当前路线」）
 
 | 路线 | 做法 | 状态 |
 |---|---|---|
@@ -24,7 +24,7 @@
 
 ## 现在到哪一步了
 
-- 当前产物：`LianYue-1.2beta-win64\` + `LianYue-1.2beta-win64.zip`（**135.57 MB / 142,163,241 字节**，sha256 `6129ABFE…`，便携，解压双击 `lianyue.exe` 即用）。目录与 zip 是同一产物两种形态：zip 是 `scripts/rebuild-portable.py` 的 `zip` 步骤从目录直接打包，所以解开后逐文件一致。旧版本目录（1.0beta / 1.1beta）保留不动，回滚就是继续用旧包。
+- 当前产物：`LianYue-0.1beta-win64\` + `LianYue-0.1beta-win64.zip`（**135.57 MB / 142,163,237 字节**，sha256 `1E82F071…`，便携，解压双击 `lianyue.exe` 即用）。目录与 zip 是同一产物两种形态：zip 是 `scripts/rebuild-portable.py` 的 `zip` 步骤从目录直接打包，所以解开后逐文件一致。旧版本目录（1.0beta / 1.1beta）保留不动，回滚就是继续用旧包。
 - **没有自动更新**（设计如此）：上游更新通道三层锁死，自己也不做更新器；升级靠作者手动发新的完整包，用户解压覆盖程序文件、`profile\` 原地保留即可。原因见 [`CHANGELOG.md`](CHANGELOG.md) 的 v0.9 一节
 - zip 打包规则：在应用目录内打包（根目录扁平，不会多套一层 `dist\LianYue-<版本>\`）；`zip` 步骤跳过 `*.orig` / `*.ly` 与 `startupCache`（`patch-omni.py` 的 jar 备份不进发布包），`profile\` 是流水线现生成的出厂配置，不含构建机的历史、收藏、Cookie、密码
 - 基座：**官方 Firefox ESR 153.9.0**（一年一更）。不编译，只做 rename + `omni.ja` 覆盖 + `policies.json` + 出厂 `profile\`，所以内核能跟着 Mozilla 的 ESR 安全更新走
@@ -82,7 +82,7 @@ lianyue/
    ├─ P2-SETUP.md                   P2 编译手册
    ├─ RELEASE-0.9.2.md              0.9.2 的发布说明
    ├─ RELEASE-1.0beta.md            1.0beta 的发布说明
-   ├─ RELEASE-1.2beta.md            当前版本（1.2beta）的发布说明
+   ├─ RELEASE-0.1beta.md            当前版本（0.1beta）的发布说明
    └─ RUNBOOK-QUARTERLY.md          季度更新 Runbook（5 步 / 常见失败处置）
 ```
 
@@ -100,7 +100,7 @@ lianyue/
 | `fetch-resources.py` | 按清单里真正用到的 `$redirect=` 目标裁 uBO 资源 → `build/resources.json`（13 份，约 12 KB） |
 | `gen-notices.py` | 生成 `LICENSE-ghostery-adblocker`（`--check` 判过期） |
 
-`docs/` 里跟当前路线相关的：`RELEASE-1.2beta.md`（发版说明）、`RUNBOOK-QUARTERLY.md`（换内核 + 清单更新 8 节）、
+`docs/` 里跟当前路线相关的：`RELEASE-0.1beta.md`（发版说明）、`RUNBOOK-QUARTERLY.md`（换内核 + 清单更新 8 节）、
 `P2-M4-REPORT.md` + `baseline-adblock-20x5.json`（拦截对拍结果与基线）。
 
 ---
@@ -111,18 +111,18 @@ lianyue/
 
 ```powershell
 # 查有没有新 ESR（退出码 0 最新 / 3 有新版 / 2 查网络）
-python -X utf8 scripts\check-esr.py --package "D:\English_Road\LianYue-1.2beta-win64"
+python -X utf8 scripts\check-esr.py --package "D:\English_Road\LianYue-0.1beta-win64"
 
 # 取一份干净内核源（9 步流水线的 --source）
 python -X utf8 scripts\fetch-esr.py --version 153.9.0
 
 # 重建：prepare / brand / kernel / launcher / omni / icons / policy / profile / zip
 python -X utf8 scripts\rebuild-portable.py --source ".cache\esr\firefox-153.9.0-win64" `
-  --out "D:\English_Road\LianYue-1.2beta-win64" --version 1.2beta --ext-dir build\xpi --force
+  --out "D:\English_Road\LianYue-0.1beta-win64" --version 0.1beta --ext-dir build\xpi --force
 
 # 两道闸：静态结构 + 跑起来的 8 项冒烟
-python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-1.2beta-win64"
-python -X utf8 scripts\smoke-8.py       --package "D:\English_Road\LianYue-1.2beta-win64"
+python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-0.1beta-win64"
+python -X utf8 scripts\smoke-8.py       --package "D:\English_Road\LianYue-0.1beta-win64"
 ```
 
 - 换内核 / 季度更新的完整流程与常见失败处置：`docs/RUNBOOK-QUARTERLY.md`（第 1–7 节）。

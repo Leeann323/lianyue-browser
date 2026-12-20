@@ -415,7 +415,7 @@ def pin_uuids(prof: str) -> None:
 # 出厂 profile 用**白名单**收拾：构建机只要跑过一遍浏览器，profile 里就会长出几十个
 # 运行时文件（prefs.js / places.sqlite / logins.db / parent.lock / gmp-widevinecdm …）。
 # 最坑的是 prefs.js —— 它会把「侧栏被收起了 / 已经纠正过了 / 上次停在哪一页」这类
-# 一次性状态一起发给用户（1.2beta「侧栏展开没有」就是这么来的）。
+# 一次性状态一起发给用户（0.1beta「侧栏展开没有」就是这么来的）。
 # 所以只保留这三样，其余一律删掉：
 PROFILE_KEEP = ("chrome", "extensions", "user.js")
 

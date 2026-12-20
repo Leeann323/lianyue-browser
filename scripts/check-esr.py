@@ -11,7 +11,7 @@
 本地版本取自包里的 `build-info.json.upstreamVersion`，或 `--current`，或 `.cache/esr/source.json`。
 
 用法：
-  python scripts/check-esr.py --package "D:\\English_Road\\LianYue-1.2beta-win64"
+  python scripts/check-esr.py --package "D:\\English_Road\\LianYue-0.1beta-win64"
   python scripts/check-esr.py --current 153.9.0
   python scripts/check-esr.py --json out.json
 """

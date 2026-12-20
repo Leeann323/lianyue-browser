@@ -44,7 +44,7 @@ OK, BAD = "PASS", "FAIL"
 
 
 def core_exe(pkg: str) -> str | None:
-    """成品包里的内核路径：lianyue-core.exe（1.2beta 起），退回旧包的 firefox.exe。"""
+    """成品包里的内核路径：lianyue-core.exe（0.1beta 起），退回旧包的 firefox.exe。"""
     for name in ("lianyue-core.exe", "firefox.exe"):
         p = os.path.join(pkg, name)
         if os.path.exists(p):

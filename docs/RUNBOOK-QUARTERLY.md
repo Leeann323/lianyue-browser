@@ -2,7 +2,7 @@
 
 内核是**官方 Firefox ESR**，Mozilla 每月给 ESR 推一个小版本（`.N`），安全修复都在里面。
 我们的规矩：**季度整包更新**；遇到「已在野利用」级别的公告 → 48 小时内插队发一次。
-产品版本号**不跟着内核升**（`1.2beta` → `1.2beta r2` 这种），内核版本写在 `build-info.json` 与「关于莲阅」里。
+产品版本号**不跟着内核升**（`0.1beta` → `0.1beta r2` 这种），内核版本写在 `build-info.json` 与「关于莲阅」里。
 
 ---
 
@@ -22,7 +22,7 @@ CI（`.github/workflows/esr-monthly.yml`）每月 1 日自动做前四步并挂�
 ## 1. 查有没有新版（1 分钟）
 
 ```powershell
-python -X utf8 scripts\check-esr.py --package "D:\English_Road\LianYue-1.2beta-win64"
+python -X utf8 scripts\check-esr.py --package "D:\English_Road\LianYue-0.1beta-win64"
 python -X utf8 scripts\check-esr.py            # 读 build\kernel.json（仓库里跟版本走）
 ```
 
@@ -46,8 +46,8 @@ python -X utf8 scripts\fetch-esr.py --version 153.10.0
 ```powershell
 python -X utf8 scripts\rebuild-portable.py `
   --source ".cache\esr\firefox-153.10.0-win64" `
-  --out    "D:\English_Road\LianYue-1.2beta-win64" `
-  --version "1.2beta" --force
+  --out    "D:\English_Road\LianYue-0.1beta-win64" `
+  --version "0.1beta" --force
 ```
 
 9 步：`prepare → brand → kernel → launcher → omni → icons → policy → profile → zip`。
@@ -59,8 +59,8 @@ python -X utf8 scripts\rebuild-portable.py `
 ## 4. 静态检查 + 动态冒烟（20 分钟）
 
 ```powershell
-python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-1.2beta-win64"
-python -X utf8 scripts\smoke-8.py       --package "D:\English_Road\LianYue-1.2beta-win64"
+python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-0.1beta-win64"
+python -X utf8 scripts\smoke-8.py       --package "D:\English_Road\LianYue-0.1beta-win64"
 ```
 
 - `check-upgrade` 期望：**FAIL 0**。WARN 里 4 条是老面孔（MV3 说明 ×2、无内置过滤清单、无原生竖标签资源），
@@ -129,7 +129,7 @@ node scripts\build-adblock-ext.mjs                 # 重打拦截扩展 XPI
 python -X utf8 scripts\gen-notices.py              # 刷新 LICENSE-ghostery-adblocker
 python -X utf8 scripts\gen-notices.py --check      # 期望 0（不然包里许可说明是旧条数）
 python -X utf8 scripts\rebuild-portable.py --in build\xpi --only profile,zip
-python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-1.2beta-win64"
+python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-0.1beta-win64"
 ```
 
 - 前置：`.cache\p2\node_modules` 里要有 `@ghostery/adblocker` 与 `esbuild`（跑过 `scripts\build-p2.ps1` 就有；
@@ -138,7 +138,7 @@ python -X utf8 scripts\check-upgrade.py --package "D:\English_Road\LianYue-1.2be
   XPI 里确实打进了新的 `engine.bin`；`check-upgrade` 仍然 **FAIL 0**。
 - `fetch-lists.py` 只碰 `lists\*.txt`，不替你重编引擎——这是故意的：让「清单变了」和「引擎重编了」
   在你的操作记录里是两步，漏了哪一步一眼能看出来。
-- 1.2beta 已做掉的旧待办：`waterfox-unbreak.txt` 从 `enabled: true` 改成 `false`（只有 1 条规则，
+- 0.1beta 已做掉的旧待办：`waterfox-unbreak.txt` 从 `enabled: true` 改成 `false`（只有 1 条规则，
   是 Waterfox 时代的遗留），清单从 22 张降到 21 张、规则 206,620 → 206,619，`LICENSE-ghostery-adblocker`
   与 `NOTICE.md` 里那张表跟着少了一行。
 - **`fetch-lists.py` 会替你盯体积**：某张表新版体积 ≥1.5 倍或 ≤0.5 倍时打一行「体积异动」提示。

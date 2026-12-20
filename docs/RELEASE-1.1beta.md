@@ -1,6 +1,6 @@
 # 莲阅浏览器 1.1beta（Windows x64 · 便携版）
 
-> **本版已归档**：1.1beta 的目录与 zip 保留不动（旧版本不覆盖），后续版本见 `docs/RELEASE-1.2beta.md`。
+> **本版已归档**：1.1beta 的目录与 zip 保留不动（旧版本不覆盖），后续版本见 `docs/RELEASE-0.1beta.md`。
 
 - **版本**：1.1beta（上游 **官方 Firefox ESR 153.9.0**，BuildID 20261202012535）
 - **形态**：便携版，解压即用；双击目录下的 `lianyue.exe`，数据只写在 `profile\`

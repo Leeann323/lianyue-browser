@@ -16,7 +16,7 @@
   8 扩展        3 个莲阅扩展都在且已启用，新标签页那个不可禁用（policies 锁死生效）
 
 用法：
-  python scripts/smoke-8.py --package "D:\\English_Road\\LianYue-1.2beta-win64"
+  python scripts/smoke-8.py --package "D:\\English_Road\\LianYue-0.1beta-win64"
   python scripts/smoke-8.py --package <dir> --in-place     # 不复制（调试用，会写 profile）
   python scripts/smoke-8.py --package <dir> --json out.json
 
