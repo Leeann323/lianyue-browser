@@ -8,12 +8,12 @@
     控件也必须保持「白底 + 可见描边」，绝不允许再退回「和背景同一个颜色」。
   -->
   <style>
-    html, body { background: #eef3f5; color: #1f2937; }
+    html, body { background: #e7f3f1; color: #0f2a2c; }
     #q, a.tile, button {
       background: #fff;
       border: 1px solid #b6c2cc;
-      border-radius: 10px;
-      color: #334155;
+      border-radius: 14px;
+      color: #1c4747;
     }
   </style>
   <link rel="stylesheet" href="newtab.css">
@@ -24,23 +24,23 @@
     <div class="mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="62" height="62">
         <defs>
-          <linearGradient id="lyTile" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="1" stop-color="#e9f5f3"/>
+          <linearGradient id="lyqMarkBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0c2028"/><stop offset="1" stop-color="#091316"/>
           </linearGradient>
-          <linearGradient id="lyPetal" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#2c6a93"/>
-            <stop offset="1" stop-color="#3fb3a6"/>
+          <linearGradient id="lyqMarkPetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b9f7ea"/><stop offset="0.42" stop-color="#45c3b1"/>
+            <stop offset="1" stop-color="#16626f"/>
+          </linearGradient>
+          <linearGradient id="lyqMarkLeaf" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#124e5c"/><stop offset="1" stop-color="#3fb3a6"/>
           </linearGradient>
         </defs>
-        <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lyTile)" stroke="#dbece9" stroke-width="1"/>
-        <g transform="translate(32 55) scale(0.16)" fill="url(#lyPetal)">
-          <path transform="rotate(-64) scale(0.58)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".8"/>
-          <path transform="rotate(64) scale(0.58)"  d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".8"/>
-          <path transform="rotate(-32) scale(0.82)" d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".9"/>
-          <path transform="rotate(32) scale(0.82)"  d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z" opacity=".9"/>
-          <path d="M0 0 C -62 -60, -80 -160, 0 -235 C 80 -160, 62 -60, 0 0 Z"/>
-        </g>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#lyqMarkBg)"/>
+        <path d="M32 37 C22 37, 13 33, 10 26 C18 22, 28 25, 32 37 Z" fill="url(#lyqMarkLeaf)"/>
+        <path d="M32 37 C42 37, 51 33, 54 26 C46 22, 36 25, 32 37 Z" fill="url(#lyqMarkLeaf)"/>
+        <path d="M32 40 C25 32, 27 17, 32 10 C37 17, 39 32, 32 40 Z" fill="url(#lyqMarkPetal)"/>
+        <path d="M12 47 C19 44, 26 50, 32 47 C38 44, 45 44, 52 47" fill="none" stroke="#c9f5ec" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M19 54 C25 51, 30 56, 32 54 C34 52, 39 52, 45 54" fill="none" stroke="#c9f5ec" stroke-width="2" stroke-linecap="round" opacity=".7"/>
       </svg>
     </div>
 
