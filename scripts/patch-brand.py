@@ -49,7 +49,7 @@ _spec.loader.exec_module(omni)
 
 ROOT = os.path.dirname(_HERE)
 ICON_DIR = os.path.join(ROOT, "assets", "icon")
-MASTER = os.path.join(ICON_DIR, "preview-512.png")     # 512x512 RGBA 主图（莲阅莲花）
+MASTER = os.path.join(ICON_DIR, "preview-512.png")     # 512x512 RGBA 主图（0.1 线莲阅·清「清荷」商标；1.0 线是五瓣尖莲）
 ICO = os.path.join(ICON_DIR, "lianyue.ico")
 SVG_LOGO = os.path.join(ICON_DIR, "lianyue.svg")
 SVG_WORD = os.path.join(ICON_DIR, "lianyue-wordmark.svg")
